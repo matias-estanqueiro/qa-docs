@@ -1,0 +1,6 @@
+/* Mermaid mide las etiquetas fuera de .vp-doc; sin esto, los estilos de
+   párrafo de VitePress las agrandan y el texto queda cortado. */
+.vp-doc .mermaid p {
+  margin: 0;
+  line-height: 1.5;
+}
