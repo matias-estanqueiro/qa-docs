@@ -1,8 +1,8 @@
-# 06 · Requisitos, historias de usuario y criterios de aceptación
+# Requisitos, historias de usuario y criterios de aceptación
 
 > **Capítulo CTFL:** 4.5 — Enfoques de prueba basados en la colaboración (FL-4.5.1 a FL-4.5.3) · también 3.2.1 (retroalimentación temprana)
-> **Fuentes:** Talento Tech Clase 3 (completa) · IFTS 29 Semana 2 (§4 a §6: historias de usuario, plantilla, pruebas de usuario) · Programa de estudio CTFL v4.0 (ES) / v4.0.1
-> **Convenciones:** ver [00-indice-y-guia.md](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
+> **Fuentes:** Talento Tech Clase 3 (completa) · IFTS 29 Semana 2 (secciones 4 a 6: historias de usuario, plantilla, pruebas de usuario) · Programa de estudio CTFL v4.0 (ES) / v4.0.1
+> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 ---
 
@@ -63,7 +63,7 @@ La plantilla facilita la comunicación y la priorización, y ayuda a todos los i
 
 Además de la frase, las historias de usuario tienen:
 
-- **Criterios de aceptación:** criterios que el usuario final usará para decidir si **acepta o no** una funcionalidad desarrollada (ver §5).
+- **Criterios de aceptación:** criterios que el usuario final usará para decidir si **acepta o no** una funcionalidad desarrollada (ver la sección 5).
 - **Notas:** información adicional que no necesariamente se expresa en los criterios de aceptación.
 
 **Ejemplo del material IFTS — Empresa potabilizadora de agua.** Es el caso de estudio que recorre las semanas 2 y 3 de la cursada (particiones, valores frontera y caja blanca). Primero, el contexto completo del negocio:
@@ -98,7 +98,7 @@ La funcionalidad a probar está descrita en esta historia de usuario:
 
 Tenemos que desarrollar una funcionalidad para generar estadísticas de consumo de agua por un período. Para hacerlo vamos a necesitar **hablar con el cliente** y pedir más información: **de eso se tratan las historias de usuario**.
 
-> Esta historia se retoma en [07-tecnicas-caja-negra.md](07-tecnicas-caja-negra.md) §2.6 (particiones de equivalencia y casos de prueba, con la resolución original de la cátedra) y en [08-tecnicas-caja-blanca.md](08-tecnicas-caja-blanca.md) §5 (su pseudocódigo como ejemplo de caja blanca).
+> Esta historia se retoma en [Caja negra](07-tecnicas-caja-negra.md), sección 2.6 (particiones de equivalencia y casos de prueba, con la resolución original de la cátedra) y en [Caja blanca](08-tecnicas-caja-blanca.md), sección 5 (su pseudocódigo como ejemplo de caja blanca).
 >
 > 📌 **El caso tiene mucho más para probar** que esta historia. Algunas reglas que darían buenas particiones y valores frontera: la contraseña de **8 o más caracteres con letras y números**; el máximo de **3 lecturas estimadas por año** (¿qué pasa con la cuarta?); la **lectura estimada** como promedio editable; una propiedad en **una única ruta**; y los **permisos por perfil**. Sirven para practicar con el mismo dominio.
 
@@ -195,7 +195,7 @@ Como analistas de calidad, nuestro trabajo preventivo empieza acá. Antes de apr
 
 📚 *TT C3*
 
-> 📌 **Ampliación.** El acrónimo INVEST lo propuso **Bill Wake** (2003). El CTFL lo menciona como criterio de calidad de las historias de usuario. Cuando una historia cumple INVEST y tiene criterios de aceptación acordados, suele considerarse que cumple la **Definición de Preparado** (*Definition of Ready*, DoR), ver [11-gestion-de-pruebas.md](11-gestion-de-pruebas.md).
+> 📌 **Ampliación.** El acrónimo INVEST lo propuso **Bill Wake** (2003). El CTFL lo menciona como criterio de calidad de las historias de usuario. Cuando una historia cumple INVEST y tiene criterios de aceptación acordados, suele considerarse que cumple la **Definición de Preparado** (*Definition of Ready*, DoR), ver [Gestión de pruebas](11-gestion-de-pruebas.md).
 
 ---
 
@@ -253,7 +253,7 @@ Para QA, los criterios de aceptación son **la fuente de la verdad**:
 
 1. **Eliminan la ambigüedad y los supuestos.** Evitan que el programador invente cómo debería funcionar algo. En lugar de un vago "que la contraseña sea segura", un buen AC dice: *"La contraseña debe requerir un mínimo de 8 caracteres, incluyendo una mayúscula y un número"*.
 2. **Separan los bugs de los "nuevos requisitos".** Si el cliente se queja de que la web no tiene modo oscuro, pero eso nunca se escribió en los AC, **no es un bug**: es una funcionalidad nueva para el próximo sprint. Te protege de discusiones interminables.
-3. **Son el mapa de nuestras pruebas.** Tomamos cada criterio y lo transformamos en casos de prueba (ver [10-casos-de-prueba.md](10-casos-de-prueba.md)). Si una historia llega **sin criterios de aceptación, no se puede probar**, porque no sabés contra qué comparar el resultado.
+3. **Son el mapa de nuestras pruebas.** Tomamos cada criterio y lo transformamos en casos de prueba (ver [Casos de prueba](10-casos-de-prueba.md)). Si una historia llega **sin criterios de aceptación, no se puede probar**, porque no sabés contra qué comparar el resultado.
 
 Los AC representan **la tercera C (confirmación)**: la lista de verificación que transforma una charla en algo concreto.
 
@@ -280,7 +280,7 @@ Para escribirlos se suele usar un formato universal llamado **Gherkin**. Es como
 
 📚 *TT C3*
 
-> 📌 **Ampliación — el mismo AC en un archivo `.feature`.** Gherkin es también un lenguaje **ejecutable**: herramientas como Cucumber.js lo conectan con código de automatización (ver [18-tdd-atdd-bdd.md](18-tdd-atdd-bdd.md)). Gherkin admite palabras clave en español con la directiva `# language: es`:
+> 📌 **Ampliación — el mismo AC en un archivo `.feature`.** Gherkin es también un lenguaje **ejecutable**: herramientas como Cucumber.js lo conectan con código de automatización (ver [TDD, ATDD y BDD](18-tdd-atdd-bdd.md)). Gherkin admite palabras clave en español con la directiva `# language: es`:
 >
 > ```gherkin
 > # language: es
@@ -333,7 +333,7 @@ Para escribirlos se suele usar un formato universal llamado **Gherkin**. Es como
 >    - primero, **casos positivos** que confirmen el comportamiento correcto sin excepciones ni errores (el camino feliz);
 >    - después, **casos negativos**;
 >    - por último, casos sobre **características no funcionales** (rendimiento, usabilidad).
-> 4. Al aplicar técnicas como **partición de equivalencia, valores frontera o tablas de decisión** (ver [07-tecnicas-caja-negra.md](07-tecnicas-caja-negra.md)), los casos cubren todas las características de la historia **sin ir más allá** de ella. **No deben repetirse**: dos casos no deben describir las mismas características.
+> 4. Al aplicar técnicas como **partición de equivalencia, valores frontera o tablas de decisión** (ver [Caja negra](07-tecnicas-caja-negra.md)), los casos cubren todas las características de la historia **sin ir más allá** de ella. **No deben repetirse**: dos casos no deben describir las mismas características.
 > 5. Cuando están en un formato soportado por un *framework* de automatización (por ejemplo, Gherkin con Cucumber), los desarrolladores pueden **automatizarlos** al implementar la funcionalidad, y los casos se convierten en **especificaciones ejecutables**.
 >
 > **Ejemplo aplicado a "recuperar contraseña":**
@@ -347,7 +347,7 @@ Para escribirlos se suele usar un formato universal llamado **Gherkin**. Es como
 > | 5 | Negativo | Enlace usado una vez → al reusarlo, mensaje "enlace vencido" |
 > | 6 | No funcional | El email llega en menos de 2 minutos |
 >
-> Desarrollo completo de TDD, ATDD y BDD: [18-tdd-atdd-bdd.md](18-tdd-atdd-bdd.md).
+> Desarrollo completo de TDD, ATDD y BDD: [TDD, ATDD y BDD](18-tdd-atdd-bdd.md).
 
 ---
 
@@ -379,7 +379,7 @@ Las historias de usuario cuentan con **pruebas de usuario**, que **no deben conf
 
 📚 *IFTS S2*
 
-> 📌 **Ampliación — pruebas de usuario, AC y casos de prueba.** En la práctica ágil actual, las "pruebas de usuario" del material IFTS cumplen el mismo papel que los **criterios de aceptación orientados a reglas** (§8.4) o los **ejemplos** de ATDD (§9): una lista breve, en lenguaje del negocio, que el cliente puede verificar. De cada una se derivan luego uno o varios **casos de prueba** detallados (ver [10-casos-de-prueba.md](10-casos-de-prueba.md)). Observá además cómo esta lista mezcla escenarios **positivos** y **negativos**, incluyendo uno de **seguridad** (sin el rol adecuado) y uno de **datos límite** (período sin consumos).
+> 📌 **Ampliación — pruebas de usuario, AC y casos de prueba.** En la práctica ágil actual, las "pruebas de usuario" del material IFTS cumplen el mismo papel que los **criterios de aceptación orientados a reglas** (sección 8.4) o los **ejemplos** de ATDD (sección 9): una lista breve, en lenguaje del negocio, que el cliente puede verificar. De cada una se derivan luego uno o varios **casos de prueba** detallados (ver [Casos de prueba](10-casos-de-prueba.md)). Observá además cómo esta lista mezcla escenarios **positivos** y **negativos**, incluyendo uno de **seguridad** (sin el rol adecuado) y uno de **datos límite** (período sin consumos).
 
 ---
 
@@ -430,7 +430,7 @@ Las historias de usuario cuentan con **pruebas de usuario**, que **no deben conf
 2. "¿Qué problema le resolvemos al postulante con el registro? ¿Que no tenga que cargar sus datos y su CV en cada postulación, que pueda seguir el estado de sus postulaciones, o que reciba alertas de búsquedas nuevas?"
 3. *(Adicional)* "¿Qué datos son imprescindibles para registrarse y cuáles puede completar después? ¿Qué debería pasar si el email ya está registrado?"
 
-**Respuestas de la PO** (las que se obtuvieron en la cursada, ver 11 §9): es solo para postulantes; el valor principal es **no volver a cargar los datos** en cada postulación; los obligatorios son nombre, apellido, email, contraseña, CV y la aceptación de los términos; el email no puede repetirse; al terminar, se redirige al inicio de sesión.
+**Respuestas de la PO** (las que se obtuvieron en la cursada, ver [Gestión de pruebas](11-gestion-de-pruebas.md), sección 9): es solo para postulantes; el valor principal es **no volver a cargar los datos** en cada postulación; los obligatorios son nombre, apellido, email, contraseña, CV y la aceptación de los términos; el email no puede repetirse; al terminar, se redirige al inicio de sesión.
 
 **3. La tarjeta refinada**
 
@@ -439,7 +439,7 @@ Las historias de usuario cuentan con **pruebas de usuario**, que **no deben conf
 > **quiero** crear una cuenta en el portal con mis datos personales y mi CV
 > **para** postularme a varias búsquedas sin volver a cargar mis datos cada vez.
 >
-> *Notas:* el email debe ser único. La contraseña tiene entre 8 y 16 caracteres, con al menos una mayúscula, una minúscula y un número. El CV debe ser PDF o DOCX de menos de 5 MB. Al registrarse, se redirige a la pantalla de inicio de sesión. (Especificación completa en §12.1.)
+> *Notas:* el email debe ser único. La contraseña tiene entre 8 y 16 caracteres, con al menos una mayúscula, una minúscula y un número. El CV debe ser PDF o DOCX de menos de 5 MB. Al registrarse, se redirige a la pantalla de inicio de sesión. (Especificación completa en la sección 12.1.)
 
 **4. La confirmación (criterios de aceptación)**
 
@@ -470,7 +470,7 @@ Escenario: Registro con un email ya registrado
 
 ### 12.1 Ficha de referencia de TL-01 (la especificación que usa toda la base)
 
-La historia TL-01 del portal de empleo **Talento Lab** se usa como ejemplo en muchos archivos de esta base (casos de prueba, defectos, Jira, automatización). Esta es la especificación de referencia, armada con las **fuentes reales de la cursada**: la plantilla de Jira de la Clase 10 y las respuestas de la PO en la pre-entrega (archivo 11, §9).
+La historia TL-01 del portal de empleo **Talento Lab** se usa como ejemplo en muchos archivos de esta base (casos de prueba, defectos, Jira, automatización). Esta es la especificación de referencia, armada con las **fuentes reales de la cursada**: la plantilla de Jira de la Clase 10 y las respuestas de la PO en la pre-entrega (archivo 11, sección 9).
 
 | Elemento | Regla |
 |---|---|
@@ -485,7 +485,7 @@ La historia TL-01 del portal de empleo **Talento Lab** se usa como ejemplo en mu
 | **Registro exitoso** | Se guardan los datos y se redirige a la pantalla de inicio de sesión, `login.html`. |
 | **Portal de práctica** | `https://talento-lab-test-web.netlify.app/register` (entorno de pruebas de la cursada, con defectos **sembrados a propósito**). |
 
-> ⚠️ **Una contradicción real entre fuentes, para practicar.** La plantilla de Jira dice "CV PDF/DOCX **máximo** 5 MB" (5 MB incluido) y la PO respondió "el peso debe ser **menor a** 5 MB" (5 MB excluido). Para un archivo de exactamente 5 MB, las dos fuentes esperan resultados **opuestos**. En esta base vale la **regla de la PO**, que es la dueña del requisito; pero el hallazgo en sí es un ejemplo de **prueba estática** (archivo 05): la contradicción se detectó leyendo, antes de ejecutar nada, y se resuelve **preguntando**, no eligiendo por cuenta propia. Otra pregunta que conviene hacer: ¿"5 MB" son 5.000.000 bytes o 5.242.880 bytes (5 MiB)? El valor frontera exacto depende de la respuesta (ver 07 §3).
+> ⚠️ **Una contradicción real entre fuentes, para practicar.** La plantilla de Jira dice "CV PDF/DOCX **máximo** 5 MB" (5 MB incluido) y la PO respondió "el peso debe ser **menor a** 5 MB" (5 MB excluido). Para un archivo de exactamente 5 MB, las dos fuentes esperan resultados **opuestos**. En esta base vale la **regla de la PO**, que es la dueña del requisito; pero el hallazgo en sí es un ejemplo de **prueba estática** (archivo 05): la contradicción se detectó leyendo, antes de ejecutar nada, y se resuelve **preguntando**, no eligiendo por cuenta propia. Otra pregunta que conviene hacer: ¿"5 MB" son 5.000.000 bytes o 5.242.880 bytes (5 MiB)? El valor frontera exacto depende de la respuesta (ver [Caja negra](07-tecnicas-caja-negra.md), sección 3).
 
 📚 *TT C3 (ejercicio) · TT C10 (plantilla de Jira "Módulo de registro") · TT pre-entrega 1 (respuestas de la PO) · TT C9 (portal de práctica)*
 
@@ -504,4 +504,4 @@ La historia TL-01 del portal de empleo **Talento Lab** se usa como ejemplo en mu
 
 ---
 
-📚 **Fuentes de este archivo:** Talento Tech — Clase 3 (completa) · IFTS 29 — Semana 2 (§4 Historias de usuario, §5 Plantilla, §6 Pruebas de usuario y caso de la empresa potabilizadora de agua) · ISTQB CTFL v4.0 Programa de Estudio (ES) / v4.0.1, sección 4.5 · Bill Wake, "INVEST in Good Stories" (2003) · Documentación de Gherkin (Cucumber)
+📚 **Fuentes de este archivo:** Talento Tech — Clase 3 (completa) · IFTS 29 — Semana 2 (sección 4 Historias de usuario, sección 5 Plantilla, sección 6 Pruebas de usuario y caso de la empresa potabilizadora de agua) · ISTQB CTFL v4.0 Programa de Estudio (ES) / v4.0.1, sección 4.5 · Bill Wake, "INVEST in Good Stories" (2003) · Documentación de Gherkin (Cucumber)

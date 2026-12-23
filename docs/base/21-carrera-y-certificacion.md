@@ -1,8 +1,8 @@
-# 21 · Carrera en QA y certificación ISTQB
+# Carrera en QA y certificación ISTQB
 
 > **Capítulo CTFL:** — (orientación profesional). Incluye una **guía de estudio para el examen CTFL v4.0** que remite a cada archivo de esta base.
 > **Fuentes:** Talento Tech Clase 16 ("Tu carrera como profesional de QA", completa) · [ISTQB — CTFL v4.0](https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0) · [ISTQB — Exam Structure and Rules Tables v1.18 (mayo de 2026)](https://istqb.org/wp-content/uploads/2026/05/ISTQB_Exam-Structure-and-Rules-Tables_v1.18.pdf)
-> **Convenciones:** ver [00-indice-y-guia.md](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
+> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 ---
 
@@ -25,12 +25,12 @@ Al terminar el trayecto, ya no sos la misma persona que empezó: sos un **analis
 
 | Competencia | Qué significa | Dónde repasarla |
 |---|---|---|
-| **Pensamiento crítico** | Cuestionar el "camino feliz" y buscar los puntos débiles de un sistema | [02](02-fundamentos-calidad-y-testing.md) §13 · [09](09-tecnicas-basadas-en-experiencia.md) |
-| **Análisis de requisitos** | Extraer criterios de aceptación para entender qué valor se le da al negocio | [06](06-requisitos-e-historias-de-usuario.md) |
-| **Diseño de pruebas con estrategia** | Usar técnicas del ISTQB (particiones, valores frontera, tablas de decisión) para no probar a ciegas | [07](07-tecnicas-caja-negra.md) · [10](10-casos-de-prueba.md) |
-| **Gestión de defectos** | Reportar bugs de forma impecable en Jira, diferenciando severidad y prioridad | [12](12-gestion-de-defectos.md) · [13](13-jira-y-zephyr.md) |
-| **Prueba de APIs** | Ir "detrás de la pantalla" y verificar la lógica con Postman | [15](15-testing-de-apis.md) |
-| **Comunicación con datos** | Calcular métricas y presentar un informe de calidad profesional | [11](11-gestion-de-pruebas.md) §4 |
+| **Pensamiento crítico** | Cuestionar el "camino feliz" y buscar los puntos débiles de un sistema | [Fundamentos](02-fundamentos-calidad-y-testing.md), sección 13 · [Basadas en la experiencia](09-tecnicas-basadas-en-experiencia.md) |
+| **Análisis de requisitos** | Extraer criterios de aceptación para entender qué valor se le da al negocio | [Requisitos e historias](06-requisitos-e-historias-de-usuario.md) |
+| **Diseño de pruebas con estrategia** | Usar técnicas del ISTQB (particiones, valores frontera, tablas de decisión) para no probar a ciegas | [Caja negra](07-tecnicas-caja-negra.md) · [Casos de prueba](10-casos-de-prueba.md) |
+| **Gestión de defectos** | Reportar bugs de forma impecable en Jira, diferenciando severidad y prioridad | [Gestión de defectos](12-gestion-de-defectos.md) · [Jira y Zephyr](13-jira-y-zephyr.md) |
+| **Prueba de APIs** | Ir "detrás de la pantalla" y verificar la lógica con Postman | [APIs y Postman](15-testing-de-apis.md) |
+| **Comunicación con datos** | Calcular métricas y presentar un informe de calidad profesional | [Gestión de pruebas](11-gestion-de-pruebas.md), sección 4 |
 
 No son teorías de un libro: son exactamente las competencias prácticas que las empresas piden hoy en las búsquedas laborales.
 
@@ -54,11 +54,11 @@ La carrera en QA no es una línea recta: es una **autopista que se divide** en v
 > - **Rendimiento** (*performance*): carga, estrés, escalabilidad (JMeter, k6, Gatling). Certificación: ISTQB CT-PT.
 > - **Seguridad**: pruebas de seguridad de aplicaciones (OWASP, ZAP, Burp Suite). Certificación: ISTQB CT-SEC.
 > - **Accesibilidad**: WCAG 2.2, lectores de pantalla; cada vez más exigida por normas (por ejemplo, la Ley Europea de Accesibilidad, aplicable desde junio de 2025). El ISTQB tiene programas especialistas de **usabilidad** (CT-UT) y de **accesibilidad**.
-> - **Móvil**: Appium, granjas de dispositivos ([14](14-testing-mobile-y-responsive.md)). Certificación: ISTQB CT-MAT.
+> - **Móvil**: Appium, granjas de dispositivos ([Mobile y responsive](14-testing-mobile-y-responsive.md)). Certificación: ISTQB CT-MAT.
 > - **Datos e IA**: probar sistemas con inteligencia artificial y **usar IA para probar** (generación de casos, análisis de fallos, agentes que ejecutan pruebas). Certificaciones: ISTQB **CT-AI** y **CT-GenAI** (*Testing with Generative AI*).
 > - **Calidad en DevOps**: *pipelines*, observabilidad, pruebas en producción.
 >
-> Las rutas **no son excluyentes**: muchos perfiles combinan conocimiento de negocio (ruta 1) con automatización (ruta 2), y el liderazgo (ruta 3) suele llegar después de años en una de las otras dos. En el mercado actual, incluso los puestos de QA manual valoran **nociones de automatización, API y SQL**, y el uso **crítico** de herramientas de IA: la IA puede proponer casos de prueba, pero **el criterio para decidir qué probar y evaluar si el resultado es correcto sigue siendo humano** (principio de la falacia de la ausencia de defectos, [02](02-fundamentos-calidad-y-testing.md) §10).
+> Las rutas **no son excluyentes**: muchos perfiles combinan conocimiento de negocio (ruta 1) con automatización (ruta 2), y el liderazgo (ruta 3) suele llegar después de años en una de las otras dos. En el mercado actual, incluso los puestos de QA manual valoran **nociones de automatización, API y SQL**, y el uso **crítico** de herramientas de IA: la IA puede proponer casos de prueba, pero **el criterio para decidir qué probar y evaluar si el resultado es correcto sigue siendo humano** (principio de la falacia de la ausencia de defectos, [Fundamentos](02-fundamentos-calidad-y-testing.md), sección 10).
 
 ---
 
@@ -72,7 +72,7 @@ El **ISTQB** (*International Software Testing Qualifications Board*) es la organ
 
 📚 *TT C16*
 
-> ⚠️ **Matiz honesto:** la certificación **no reemplaza la práctica**. Muchos reclutadores la valoran como filtro inicial, pero en las entrevistas técnicas se pide **demostrar**: diseñar casos para un formulario, redactar un reporte de bug, explicar severidad vs. prioridad. La combinación ganadora es **certificación + portafolio** (§5).
+> ⚠️ **Matiz honesto:** la certificación **no reemplaza la práctica**. Muchos reclutadores la valoran como filtro inicial, pero en las entrevistas técnicas se pide **demostrar**: diseñar casos para un formulario, redactar un reporte de bug, explicar severidad vs. prioridad. La combinación ganadora es **certificación + portafolio** (sección 5).
 
 ### 3.2 El examen CTFL v4.0 en datos
 
@@ -93,12 +93,12 @@ Fuente: [ISTQB Exam Structure and Rules Tables v1.18](https://istqb.org/wp-conte
 
 | Capítulo del programa | Preguntas | Archivos de esta base |
 |---|---|---|
-| 1. Fundamentos de la prueba | 8 | [02](02-fundamentos-calidad-y-testing.md) |
-| 2. La prueba a lo largo del ciclo de vida del desarrollo de software | 6 | [03](03-testing-en-el-ciclo-de-vida.md), [04](04-niveles-y-tipos-de-prueba.md), [18](18-tdd-atdd-bdd.md) |
-| 3. Prueba estática | 4 | [05](05-pruebas-estaticas.md) |
-| 4. Análisis y diseño de la prueba | **11** | [06](06-requisitos-e-historias-de-usuario.md), [07](07-tecnicas-caja-negra.md), [08](08-tecnicas-caja-blanca.md), [09](09-tecnicas-basadas-en-experiencia.md) |
-| 5. Gestión de las actividades de prueba | 9 | [10](10-casos-de-prueba.md), [11](11-gestion-de-pruebas.md), [12](12-gestion-de-defectos.md) |
-| 6. Herramientas de prueba | 2 | [13](13-jira-y-zephyr.md) §7, [16](16-fundamentos-automatizacion.md) |
+| 1. Fundamentos de la prueba | 8 | [Fundamentos](02-fundamentos-calidad-y-testing.md) |
+| 2. La prueba a lo largo del ciclo de vida del desarrollo de software | 6 | [Ciclo de vida](03-testing-en-el-ciclo-de-vida.md), [Niveles y tipos](04-niveles-y-tipos-de-prueba.md), [TDD, ATDD y BDD](18-tdd-atdd-bdd.md) |
+| 3. Prueba estática | 4 | [Pruebas estáticas](05-pruebas-estaticas.md) |
+| 4. Análisis y diseño de la prueba | **11** | [Requisitos e historias](06-requisitos-e-historias-de-usuario.md), [Caja negra](07-tecnicas-caja-negra.md), [Caja blanca](08-tecnicas-caja-blanca.md), [Basadas en la experiencia](09-tecnicas-basadas-en-experiencia.md) |
+| 5. Gestión de las actividades de prueba | 9 | [Casos de prueba](10-casos-de-prueba.md), [Gestión de pruebas](11-gestion-de-pruebas.md), [Gestión de defectos](12-gestion-de-defectos.md) |
+| 6. Herramientas de prueba | 2 | [Jira y Zephyr](13-jira-y-zephyr.md), sección 7, [Fundamentos de automatización](16-fundamentos-automatizacion.md) |
 
 **Por nivel cognitivo (K):** las preguntas K1 (**recordar**) son las más simples; las K2 (**entender**) piden explicar, comparar o clasificar, y son la mayoría; las K3 (**aplicar**) son **ejercicios**: calcular particiones y fronteras, armar una tabla de decisión, recorrer un diagrama de transición de estados, calcular la cobertura de sentencias o ramas, priorizar casos, clasificar un riesgo, redactar o evaluar un informe de defecto. Los objetivos de cada archivo de esta base indican el **nivel K** de cada tema.
 
@@ -131,11 +131,11 @@ flowchart TB
 
 | Semana | Estudiar | Practicar |
 |---|---|---|
-| 1 | Capítulo 1: [02](02-fundamentos-calidad-y-testing.md) completo (los 7 principios, error/defecto/fallo, proceso de prueba, roles) + [01](01-glosario.md) | Preguntas de reflexión de 02 |
-| 2 | Capítulos 2 y 3: [03](03-testing-en-el-ciclo-de-vida.md), [04](04-niveles-y-tipos-de-prueba.md), [05](05-pruebas-estaticas.md) | Ejercicios de 04 y 05 |
-| 3 | Capítulo 4 (parte 1): [07](07-tecnicas-caja-negra.md) — particiones, valores frontera (2 y 3 valores), tablas de decisión, transición de estados | **Todos** los ejercicios de 07, cronometrando |
-| 4 | Capítulo 4 (parte 2): [08](08-tecnicas-caja-blanca.md), [09](09-tecnicas-basadas-en-experiencia.md), [06](06-requisitos-e-historias-de-usuario.md) (colaboración, ATDD) | Cálculo de coberturas; derivar casos de AC |
-| 5 | Capítulos 5 y 6: [11](11-gestion-de-pruebas.md), [12](12-gestion-de-defectos.md), [16](16-fundamentos-automatizacion.md) §2–§3, [13](13-jira-y-zephyr.md) §7 | Estimación de tres puntos, priorización por riesgo, informe de defecto |
+| 1 | Capítulo 1: [Fundamentos](02-fundamentos-calidad-y-testing.md) completo (los 7 principios, error/defecto/fallo, proceso de prueba, roles) + [Glosario](01-glosario.md) | Preguntas de reflexión de [Fundamentos](02-fundamentos-calidad-y-testing.md) |
+| 2 | Capítulos 2 y 3: [Ciclo de vida](03-testing-en-el-ciclo-de-vida.md), [Niveles y tipos](04-niveles-y-tipos-de-prueba.md), [Pruebas estáticas](05-pruebas-estaticas.md) | Ejercicios de [Niveles y tipos](04-niveles-y-tipos-de-prueba.md) y [Pruebas estáticas](05-pruebas-estaticas.md) |
+| 3 | Capítulo 4 (parte 1): [Caja negra](07-tecnicas-caja-negra.md) — particiones, valores frontera (2 y 3 valores), tablas de decisión, transición de estados | **Todos** los ejercicios de [Caja negra](07-tecnicas-caja-negra.md), cronometrando |
+| 4 | Capítulo 4 (parte 2): [Caja blanca](08-tecnicas-caja-blanca.md), [Basadas en la experiencia](09-tecnicas-basadas-en-experiencia.md), [Requisitos e historias](06-requisitos-e-historias-de-usuario.md) (colaboración, ATDD) | Cálculo de coberturas; derivar casos de AC |
+| 5 | Capítulos 5 y 6: [Gestión de pruebas](11-gestion-de-pruebas.md), [Gestión de defectos](12-gestion-de-defectos.md), [Fundamentos de automatización](16-fundamentos-automatizacion.md), secciones 2 a 3, [Jira y Zephyr](13-jira-y-zephyr.md), sección 7 | Estimación de tres puntos, priorización por riesgo, informe de defecto |
 | 6 | Repaso con el glosario y los **exámenes de muestra oficiales** | Exámenes A, B, C y D del ISTQB, en 60 minutos cada uno; revisar **cada** error contra el programa |
 
 **Consejos para el examen:**
@@ -151,7 +151,7 @@ flowchart TB
 
 ## 4. La automatización en la carrera
 
-La automatización **no reemplaza** al probador manual: lo potencia, como la procesadora al chef. El desarrollo completo (qué automatizar, beneficios y riesgos, *frameworks*) está en [16](16-fundamentos-automatizacion.md).
+La automatización **no reemplaza** al probador manual: lo potencia, como la procesadora al chef. El desarrollo completo (qué automatizar, beneficios y riesgos, *frameworks*) está en [Fundamentos de automatización](16-fundamentos-automatizacion.md).
 
 **El siguiente salto técnico.** Si te interesa combinar pruebas con programación, el camino natural después de QA manual es avanzar hacia **automation testing**. La ruta sugerida por Talento Tech:
 
@@ -163,7 +163,7 @@ No se trata solo de aprender Selenium o escribir *scripts*: un automatizador pri
 
 📚 *TT C16*
 
-> 📌 **La misma ruta en JavaScript** (el lenguaje elegido en esta base): **JavaScript moderno** (funciones, promesas, `async/await`) → **Git/GitHub** → **Jest** ([17](17-pruebas-unitarias-y-dobles.md)) → **Cypress o Playwright** ([20](20-cypress.md), [20b](20b-comparativa-selenium-cypress-playwright.md)) o **Selenium** ([19](19-selenium-webdriver.md)) → **API** con Jest/Postman ([15](15-testing-de-apis.md)) → **BDD con Cucumber.js** ([18](18-tdd-atdd-bdd.md)) → **CI/CD con GitHub Actions** ([16](16-fundamentos-automatizacion.md) §9). Python y JavaScript son igual de válidos; conviene elegir según **las ofertas de tu zona** y el lenguaje que use el equipo de desarrollo donde querés trabajar. Sumá **SQL** básico en cualquier ruta: casi todos los puestos de QA lo piden para verificar datos.
+> 📌 **La misma ruta en JavaScript** (el lenguaje elegido en esta base): **JavaScript moderno** (funciones, promesas, `async/await`) → **Git/GitHub** → **Jest** ([Pruebas unitarias](17-pruebas-unitarias-y-dobles.md)) → **Cypress o Playwright** ([Cypress](20-cypress.md), [Comparativa de herramientas](20b-comparativa-selenium-cypress-playwright.md)) o **Selenium** ([Selenium WebDriver](19-selenium-webdriver.md)) → **API** con Jest/Postman ([APIs y Postman](15-testing-de-apis.md)) → **BDD con Cucumber.js** ([TDD, ATDD y BDD](18-tdd-atdd-bdd.md)) → **CI/CD con GitHub Actions** ([Fundamentos de automatización](16-fundamentos-automatizacion.md), sección 9). Python y JavaScript son igual de válidos; conviene elegir según **las ofertas de tu zona** y el lenguaje que use el equipo de desarrollo donde querés trabajar. Sumá **SQL** básico en cualquier ruta: casi todos los puestos de QA lo piden para verificar datos.
 
 ---
 
@@ -179,7 +179,7 @@ No se trata solo de aprender Selenium o escribir *scripts*: un automatizador pri
 - Subir los **documentos de casos de prueba** diseñados en el curso, **capturas de los tickets** de bug en Jira y los **archivos exportados** de las colecciones de Postman.
 - Elegir una **aplicación conocida** que te guste (por ejemplo, Spotify o Mercado Libre), hacerle una **"auditoría de calidad"** por tu cuenta y subir el reporte. Demuestra **pasión y proactividad**.
 
-**Qué incluir** (lo hecho en el curso ya es evidencia concreta): casos de prueba, reportes de bugs, evidencias de ejecución, pruebas de APIs, informes de cierre y el **Proyecto Integrador Final** ([15](15-testing-de-apis.md) §13). El objetivo es poder mostrarle a un reclutador: **"Esto es lo que sé hacer como QA"**.
+**Qué incluir** (lo hecho en el curso ya es evidencia concreta): casos de prueba, reportes de bugs, evidencias de ejecución, pruebas de APIs, informes de cierre y el **Proyecto Integrador Final** ([APIs y Postman](15-testing-de-apis.md), sección 13). El objetivo es poder mostrarle a un reclutador: **"Esto es lo que sé hacer como QA"**.
 
 📚 *TT C16*
 
@@ -216,16 +216,16 @@ No se trata solo de aprender Selenium o escribir *scripts*: un automatizador pri
 Terminar el curso no significa tener que aprender diez herramientas nuevas mañana. El objetivo es **consolidar**, sumar **práctica** y elegir **hacia dónde** llevar el perfil.
 
 1. **Consolidar los fundamentos de QA manual** (checklist de autoevaluación, con dónde repasar cada punto):
-   - [ ] Análisis de requisitos y criterios de aceptación — [06](06-requisitos-e-historias-de-usuario.md)
-   - [ ] Diseño y ejecución de casos de prueba — [10](10-casos-de-prueba.md)
-   - [ ] Técnicas de caja negra — [07](07-tecnicas-caja-negra.md)
-   - [ ] Prueba exploratoria y funcional — [09](09-tecnicas-basadas-en-experiencia.md), [04](04-niveles-y-tipos-de-prueba.md)
-   - [ ] Gestión y reporte profesional de defectos — [12](12-gestion-de-defectos.md)
-   - [ ] Jira y Zephyr — [13](13-jira-y-zephyr.md)
-   - [ ] Prueba de APIs con Postman — [15](15-testing-de-apis.md)
-   - [ ] Métricas e informes de cierre — [11](11-gestion-de-pruebas.md) §4
-2. **Armar el portafolio** (§5).
-3. **El siguiente salto técnico: automatización** (§4), si te interesa combinar pruebas con programación.
+   - [ ] Análisis de requisitos y criterios de aceptación — [Requisitos e historias](06-requisitos-e-historias-de-usuario.md)
+   - [ ] Diseño y ejecución de casos de prueba — [Casos de prueba](10-casos-de-prueba.md)
+   - [ ] Técnicas de caja negra — [Caja negra](07-tecnicas-caja-negra.md)
+   - [ ] Prueba exploratoria y funcional — [Basadas en la experiencia](09-tecnicas-basadas-en-experiencia.md), [Niveles y tipos](04-niveles-y-tipos-de-prueba.md)
+   - [ ] Gestión y reporte profesional de defectos — [Gestión de defectos](12-gestion-de-defectos.md)
+   - [ ] Jira y Zephyr — [Jira y Zephyr](13-jira-y-zephyr.md)
+   - [ ] Prueba de APIs con Postman — [APIs y Postman](15-testing-de-apis.md)
+   - [ ] Métricas e informes de cierre — [Gestión de pruebas](11-gestion-de-pruebas.md), sección 4
+2. **Armar el portafolio** (sección 5).
+3. **El siguiente salto técnico: automatización** (sección 4), si te interesa combinar pruebas con programación.
 
 📚 *TT C16*
 
@@ -237,7 +237,7 @@ Terminar el curso no significa tener que aprender diez herramientas nuevas maña
 
 > 📌 **Ejercicio de práctica (ampliación)**, que aplica los objetivos de la clase.
 
-**Enunciado.** Elegí una ruta (§2) y armá:
+**Enunciado.** Elegí una ruta (sección 2) y armá:
 
 1. Un **plan de desarrollo de 90 días** con objetivos concretos y verificables.
 2. Tu **titular** y tu **"Acerca de"** de LinkedIn.
@@ -249,7 +249,7 @@ Terminar el curso no significa tener que aprender diez herramientas nuevas maña
 
 | Período | Objetivo | Entregable verificable |
 |---|---|---|
-| Días 1–30 | Consolidar fundamentos y preparar el CTFL | Checklist de §6 completo; 2 exámenes de muestra con ≥ 30/40 |
+| Días 1–30 | Consolidar fundamentos y preparar el CTFL | Checklist de la sección 6 completo; 2 exámenes de muestra con ≥ 30/40 |
 | Días 31–45 | Rendir el **CTFL v4.0** | Certificado (enlace de verificación en LinkedIn) |
 | Días 31–60 | Portafolio: auditoría de calidad de una app pública + reordenar los trabajos del curso | Repositorio `qa-portfolio` con README y 6 carpetas |
 | Días 46–75 | SQL básico y API | 10 consultas SQL de práctica; colección de Postman con pruebas `pm.test` y Newman |
@@ -262,7 +262,7 @@ Terminar el curso no significa tener que aprender diez herramientas nuevas maña
 >
 > **Acerca de:** Durante seis años trabajé en logística, donde aprendí que un error pequeño en un proceso se multiplica en cada paso. Hoy aplico esa mirada como QA: analizo requisitos para encontrar ambigüedades antes de que se conviertan en defectos, diseño casos de prueba con técnicas del ISTQB (particiones de equivalencia, valores frontera, tablas de decisión) y documento los hallazgos para que el equipo pueda corregirlos rápido. Me formé en Talento Tech y en la Tecnicatura en Desarrollo de Software (IFTS N.° 29), donde además trabajé con Selenium y Cypress. En mi portafolio hay casos de prueba, reportes de bugs, una colección de Postman y una auditoría de calidad propia. Busco sumarme a un equipo ágil donde la calidad sea responsabilidad de todos.
 
-**3. Índice del README:** la estructura de §5.1, con una línea por carpeta que diga **qué problema resolviste** ("Encontré 4 ambigüedades en la HU de registro y las convertí en criterios de aceptación verificables").
+**3. Índice del README:** la estructura de la sección 5.1, con una línea por carpeta que diga **qué problema resolviste** ("Encontré 4 ambigüedades en la HU de registro y las convertí en criterios de aceptación verificables").
 
 ---
 
@@ -276,4 +276,4 @@ Terminar el curso no significa tener que aprender diez herramientas nuevas maña
 
 ---
 
-📚 **Fuentes de este archivo:** Talento Tech — Clase 16 (completa: recapitulación, tres rutas, certificación ISTQB, introducción a la automatización, portafolio, LinkedIn, cierre y próximos pasos; el proyecto integrador final está en [15](15-testing-de-apis.md) §13) · [ISTQB — CTFL v4.0](https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0) · [ISTQB — Exam Structure and Rules Tables v1.18](https://istqb.org/wp-content/uploads/2026/05/ISTQB_Exam-Structure-and-Rules-Tables_v1.18.pdf) · [ISTQB — HASTQB](https://www.istqb.org/directory/member-boards/hastqb) · [Pearson VUE — Brightest](https://www.pearsonvue.com/mx/es/brightest.html) · [Pearson VUE — iSQI](https://www.pearsonvue.com/mx/es/isqi.html)
+📚 **Fuentes de este archivo:** Talento Tech — Clase 16 (completa: recapitulación, tres rutas, certificación ISTQB, introducción a la automatización, portafolio, LinkedIn, cierre y próximos pasos; el proyecto integrador final está en [APIs y Postman](15-testing-de-apis.md), sección 13) · [ISTQB — CTFL v4.0](https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0) · [ISTQB — Exam Structure and Rules Tables v1.18](https://istqb.org/wp-content/uploads/2026/05/ISTQB_Exam-Structure-and-Rules-Tables_v1.18.pdf) · [ISTQB — HASTQB](https://www.istqb.org/directory/member-boards/hastqb) · [Pearson VUE — Brightest](https://www.pearsonvue.com/mx/es/brightest.html) · [Pearson VUE — iSQI](https://www.pearsonvue.com/mx/es/isqi.html)

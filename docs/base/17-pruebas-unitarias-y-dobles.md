@@ -1,8 +1,8 @@
-# 17 · Pruebas unitarias, frameworks y dobles de prueba
+# Pruebas unitarias, frameworks y dobles de prueba
 
-> **Capítulo CTFL:** se relaciona con la **prueba de componente** (FL-2.2.1, ver [04](04-niveles-y-tipos-de-prueba.md) §2.3), con el enfoque de **pruebas primero** (FL-2.1.3, ver [18](18-tdd-atdd-bdd.md)) y con las herramientas de prueba (FL-6.1.1). ⚠️ El detalle de frameworks, *stubs* y *mocks* excede el nivel básico.
+> **Capítulo CTFL:** se relaciona con la **prueba de componente** (FL-2.2.1, ver [Niveles y tipos](04-niveles-y-tipos-de-prueba.md), sección 2.3), con el enfoque de **pruebas primero** (FL-2.1.3, ver [TDD, ATDD y BDD](18-tdd-atdd-bdd.md)) y con las herramientas de prueba (FL-6.1.1). ⚠️ El detalle de frameworks, *stubs* y *mocks* excede el nivel básico.
 > **Fuentes:** IFTS 29 Semana 6 ("S6. Frameworks para automatizar pruebas unitarias", completa) · IFTS 29 Semana 7 ("S7. Herramientas de pruebas unitarias", completa) · Osherove, *The Art of Unit Testing* · Meszaros, *xUnit Test Patterns* · documentación de Jest y NUnit
-> **Convenciones:** ver [00-indice-y-guia.md](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
+> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 > **Sobre el código.** El material original usa **C# con NUnit y NSubstitute**. Como acordamos, la versión principal está en **JavaScript con Jest**; el código original se conserva, transcripto de las imágenes del PDF, en los bloques desplegables "Ver versión original del material". Los conceptos (estructura AAA, aserciones, parametrización, *stubs*, *mocks*, inyección de dependencias) son idénticos en ambos lenguajes.
 
@@ -25,9 +25,9 @@
 
 | Código | Objetivo del programa | Nivel K | Dónde |
 |---|---|---|---|
-| FL-2.2.1 | Distinguir los distintos niveles de prueba (prueba de componente) | K2 | §1 |
-| FL-2.1.3 | Recordar los ejemplos de enfoques de "pruebas primero" (TDD) | K1 | §10 · [18](18-tdd-atdd-bdd.md) |
-| FL-6.1.1 | Explicar cómo distintos tipos de herramientas de prueba apoyan la prueba | K2 | §3 |
+| FL-2.2.1 | Distinguir los distintos niveles de prueba (prueba de componente) | K2 | Sección 1 |
+| FL-2.1.3 | Recordar los ejemplos de enfoques de "pruebas primero" (TDD) | K1 | Sección 10 · [TDD, ATDD y BDD](18-tdd-atdd-bdd.md) |
+| FL-6.1.1 | Explicar cómo distintos tipos de herramientas de prueba apoyan la prueba | K2 | Sección 3 |
 
 ---
 
@@ -45,7 +45,7 @@ En la Semana 1 vimos que los **niveles de prueba** se asocian a **qué** se prue
 - **Pruebas de sistema:** ven el sistema como un todo. Pueden hacerse de forma granular (casos de uso o funcionalidades individuales) o combinando flujos completos de punta a punta. Debería hacerlas alguien distinto de quien desarrolló el software. Buscan determinar si el sistema opera satisfactoriamente en cuanto a funcionalidad, recuperación ante fallos, seguridad, estrés y rendimiento.
 - **Pruebas de aceptación:** el sistema como un todo, pero **en condiciones reales de uso**. Son las más costosas, es más difícil encontrar el lugar exacto del código donde se originó el error, y en la mayoría de los casos las realizan el cliente o los usuarios.
 
-📚 *IFTS S6* · desarrollo completo de los niveles en [04](04-niveles-y-tipos-de-prueba.md) §2.
+📚 *IFTS S6* · desarrollo completo de los niveles en [Niveles y tipos](04-niveles-y-tipos-de-prueba.md), sección 2.
 
 > Mientras que las técnicas de las semanas 2 a 5 suelen aplicarse en etapas más tardías y las realizan probadores, la prueba unitaria es una práctica de la **etapa de desarrollo**, implementada normalmente por **los propios desarrolladores**. Para un QA es igual de importante entenderla: le permite **revisar** las pruebas de componente, proponer casos que falten, automatizar y conversar de igual a igual con desarrollo.
 
@@ -76,7 +76,7 @@ Ambas son válidas y complementarias; la elección depende de qué se quiera des
 
 ### 2.2 Criterios de una buena prueba unitaria
 
-Lo más difícil no es definir una prueba unitaria sino definir una **buena** prueba unitaria. Mucha gente que intenta probar su código abandona en algún punto y confía en las pruebas de integración y de sistema (más tardías) o en los métodos estáticos (inspecciones, *walkthroughs*, pruebas de escritorio, ver [05](05-pruebas-estaticas.md)). Una buena prueba unitaria debe:
+Lo más difícil no es definir una prueba unitaria sino definir una **buena** prueba unitaria. Mucha gente que intenta probar su código abandona en algún punto y confía en las pruebas de integración y de sistema (más tardías) o en los métodos estáticos (inspecciones, *walkthroughs*, pruebas de escritorio, ver [Pruebas estáticas](05-pruebas-estaticas.md)). Una buena prueba unitaria debe:
 
 1. Ser **automatizada y repetible**.
 2. Ser **fácil de implementar**.
@@ -96,7 +96,7 @@ Lo más difícil no es definir una prueba unitaria sino definir una **buena** pr
 
 📚 *IFTS S6*
 
-> 🔄 **Matiz de terminología.** El material dice que las técnicas de las semanas 2 a 5 "son parte de las pruebas de integración". En el vocabulario del CTFL, las **técnicas** de prueba (caja negra, caja blanca, experiencia) son independientes del **nivel**: las particiones de equivalencia o la cobertura de decisión se aplican tanto en la prueba de componente como en la de sistema. Lo que el material quiere remarcar es que, en la cursada, esas técnicas se aplicaron **manualmente** sobre **funcionalidades completas**, que no es lo mismo que una prueba unitaria automatizada y aislada. De hecho, el propio material recomienda usar **técnicas de caja blanca para decidir qué pruebas unitarias escribir** (§2.3).
+> 🔄 **Matiz de terminología.** El material dice que las técnicas de las semanas 2 a 5 "son parte de las pruebas de integración". En el vocabulario del CTFL, las **técnicas** de prueba (caja negra, caja blanca, experiencia) son independientes del **nivel**: las particiones de equivalencia o la cobertura de decisión se aplican tanto en la prueba de componente como en la de sistema. Lo que el material quiere remarcar es que, en la cursada, esas técnicas se aplicaron **manualmente** sobre **funcionalidades completas**, que no es lo mismo que una prueba unitaria automatizada y aislada. De hecho, el propio material recomienda usar **técnicas de caja blanca para decidir qué pruebas unitarias escribir** (sección 2.3).
 
 ### 2.3 Una prueba unitaria sin framework
 
@@ -151,7 +151,7 @@ SimpleParserTests.testReturnsZeroWhenEmptyString();
 
 **Cómo funciona:** pasa un *string* vacío a `parseAndSum` y compara el resultado con 0 mediante un `if`. Si es distinto, imprime un mensaje que incluye el **nombre del método de prueba**, para saber exactamente cuál falló cuando hay muchas. El nombre describe el **escenario** evaluado: debe devolver cero con una cadena vacía. Si todo está bien, no imprime nada. El programa principal es solo un **ejecutor de pruebas**: invoca todas las pruebas sin intervención humana.
 
-**¿Te recuerda a algo?** Se usa más código para probar que la propia variable que se evalúa... y es exactamente lo que hicimos con las **pruebas de caja blanca** de la Semana 3 ([08](08-tecnicas-caja-blanca.md)). Así como antes usamos caja blanca para probar manualmente y reportar con *Bug Advocacy*, ahora la usamos para **armar las pruebas unitarias**: antes de escribirlas, conviene aplicar una técnica de caja blanca para saber **qué pruebas hacer**.
+**¿Te recuerda a algo?** Se usa más código para probar que la propia variable que se evalúa... y es exactamente lo que hicimos con las **pruebas de caja blanca** de la Semana 3 ([Caja blanca](08-tecnicas-caja-blanca.md)). Así como antes usamos caja blanca para probar manualmente y reportar con *Bug Advocacy*, ahora la usamos para **armar las pruebas unitarias**: antes de escribirlas, conviene aplicar una técnica de caja blanca para saber **qué pruebas hacer**.
 
 📚 *IFTS S6*
 
@@ -212,7 +212,7 @@ public static void Main(string[] args)
 }
 ```
 
-> Nota: el texto del material menciona el método como "TestReturnSezoWhenEmptyString" (errata de "Zero"). Y aunque la especificación dice que con varios números "los suma", esta primera versión del código **todavía no lo hace**: lanza una excepción, como indica su mensaje "por ahora". Es un código intencionalmente incompleto (ver el ejercicio de §11).
+> Nota: el texto del material menciona el método como "TestReturnSezoWhenEmptyString" (errata de "Zero"). Y aunque la especificación dice que con varios números "los suma", esta primera versión del código **todavía no lo hace**: lanza una excepción, como indica su mensaje "por ahora". Es un código intencionalmente incompleto (ver el ejercicio de la sección 11).
 
 </details>
 
@@ -222,7 +222,7 @@ public static void Main(string[] args)
 
 Las pruebas manuales son necesarias pero laboriosas; verificar funcionalidades nuevas (y sobre todo **la regresión**) consume mucho tiempo, y la repetición y el aburrimiento provocan errores: valores mal cargados y fallos en las propias pruebas. Los frameworks y herramientas de pruebas unitarias **automatizan** el proceso: simplifican la creación de pruebas, las ejecutan automáticamente y dan retroalimentación eficiente.
 
-Las pruebas caseras de §2.3 son limitadas porque:
+Las pruebas caseras de la sección 2.3 son limitadas porque:
 
 - **No son estructuradas:** para cada unidad hay que "reinventar la rueda": cómo interactuar, cómo mostrar resultados (¿una consola? ¿una GUI? ¿un formulario web?). Falla el criterio de "fácil de implementar".
 - **No son repetibles:** ni nosotros ni el equipo podemos correrlas fácilmente si hay que instalar y conectar varias aplicaciones.
@@ -298,7 +298,7 @@ Para aprender a usar el framework, el material usa una aplicación sencilla llam
 
 **Escenario ficticio:** trabajamos en una organización con muchos productos internos que monitorean aplicaciones de clientes. Todos escriben **archivos de log** en un directorio especial de su servidor, en un **formato propietario** que ninguna aplicación de terceros puede interpretar. La tarea es construir **LogAn** para analizar esos archivos, encontrar casos y eventos especiales y **alertar** a quien corresponda. Empezamos con algo pequeño: una sola clase.
 
-📚 *IFTS S6* · La versión final y sin defectos del código, publicada como anexo, está en §4.9.
+📚 *IFTS S6* · La versión final y sin defectos del código, publicada como anexo, está en la sección 4.9.
 
 ### 4.1 Parte 1: la clase a probar (con un defecto intencional)
 
@@ -359,7 +359,7 @@ La primera prueba envía un archivo con una extensión **inválida** y espera `f
   - **cambiar el estado** del sistema (por ejemplo, agregar un usuario);
   - **llamar a un tercero** (por ejemplo, a una API web).
 
-> 📌 Estas tres posibilidades son la clave de §6 y §7: cuando el resultado es **un valor** o **un cambio de estado**, la aserción se hace sobre la unidad probada (y, si hay dependencias, se usan *stubs*); cuando el resultado es **una llamada a un tercero**, la aserción se hace sobre un **mock**.
+> 📌 Estas tres posibilidades son la clave de las secciones 6 y 7: cuando el resultado es **un valor** o **un cambio de estado**, la aserción se hace sobre la unidad probada (y, si hay dependencias, se usan *stubs*); cuando el resultado es **una llamada a un tercero**, la aserción se hace sobre un **mock**.
 
 **¿Dónde van las pruebas?** Hay dos posturas: en **otro proyecto**, o en el **mismo proyecto** en una carpeta separada. El material adopta la primera: las pruebas quedan juntas y organizadas, y **no se envían a producción** (si no son código de producción, no deberían estar junto a él). Ambos proyectos van en la misma carpeta y el de pruebas **referencia** al de producción.
 
@@ -428,7 +428,7 @@ test('isValidLogFileName_BadExtension_ReturnsFalse', () => {
 });
 ```
 
-> 📌 En BDD (ver [18](18-tdd-atdd-bdd.md)) el mismo patrón se llama ***Given–When–Then*** (Dado–Cuando–Entonces).
+> 📌 En BDD (ver [TDD, ATDD y BDD](18-tdd-atdd-bdd.md)) el mismo patrón se llama ***Given–When–Then*** (Dado–Cuando–Entonces).
 
 <details>
 <summary>Ver versión original del material (C#)</summary>
@@ -727,7 +727,7 @@ namespace LogAn
 ```
 
 ```csharp
-// Archivo LogAnalyzerTests.cs (extracto: las pruebas de extensión son las de §4.7 y §4.8)
+// Archivo LogAnalyzerTests.cs (extracto: las pruebas de extensión son las de las secciones 4.7 y 4.8)
 [Test]
 [ExpectedException(typeof(ArgumentException),
     ExpectedMessage = "filename has to be provided")]
@@ -797,7 +797,7 @@ Las primeras pruebas eran para un sistema simple que devolvía valores. En la vi
 
 **Definición 2 — *stub*:** un **reemplazo controlable** de una dependencia existente en el sistema. Con un *stub* se puede probar el código **sin lidiar directamente** con la dependencia.
 
-La diferencia con los *mocks* (§6) es que **las aserciones se hacen contra el *mock*, pero nunca contra el *stub***.
+La diferencia con los *mocks* (sección 6) es que **las aserciones se hacen contra el *mock*, pero nunca contra el *stub***.
 
 📚 *IFTS S7*
 
@@ -916,7 +916,7 @@ public bool IsValidLogFileName(string fileName)
 }
 ```
 
-El material presenta el diseño con dos figuras (antes: `IsValidFileName(string)` → `FileExtensionManager` → `Filesystem`; después: `IsValidFileName(string)` → `IExtensionManager` ← `FileExtensionManager` y `StubExtensionManager`). El código completo del *stub*, tal como lo desarrolla el anexo "Tipos de refactories que rompen dependencias" (ver §5.4):
+El material presenta el diseño con dos figuras (antes: `IsValidFileName(string)` → `FileExtensionManager` → `Filesystem`; después: `IsValidFileName(string)` → `IExtensionManager` ← `FileExtensionManager` y `StubExtensionManager`). El código completo del *stub*, tal como lo desarrolla el anexo "Tipos de refactories que rompen dependencias" (ver la sección 5.4):
 
 ```csharp
 public interface IExtensionManager
@@ -953,7 +953,7 @@ internal class FakeExtensionManager : IExtensionManager
 | **A** | **Abstraer** objetos concretos en interfaces o delegados | Extraer una interfaz para poder reemplazar la implementación subyacente |
 | **B** | Permitir **inyectar** implementaciones falsas en esas interfaces o delegados | Inyectar un *stub* en la clase de prueba · inyectar un objeto falso **por el constructor** · inyectar un objeto falso **como propiedad** (*get/set*) · inyectar un objeto falso **justo antes de la llamada** a un método |
 
-📚 *IFTS S7* · El detalle de cada técnica, con su código, está en §5.4.
+📚 *IFTS S7* · El detalle de cada técnica, con su código, está en la sección 5.4.
 
 > 📌 **Las técnicas de inyección en JavaScript:**
 >
@@ -997,7 +997,7 @@ class AlwaysValidFakeExtensionManager { // el falso: siempre devuelve true
 }
 ```
 
-**El nombre del falso importa.** La cátedra lo llama ***fake*** y no *stub* ni *mock*, porque el mismo objeto falso puede usarse como cualquiera de los dos según la prueba (ver §6.2). Y el nombre dice **qué hace** (`AlwaysValid...`): quien lea la prueba no necesita abrir el *fake* para entenderla. La desventaja de los *fakes* manuales es la **explosión de clases**: una por cada comportamiento que se quiera simular (ver §7.1).
+**El nombre del falso importa.** La cátedra lo llama ***fake*** y no *stub* ni *mock*, porque el mismo objeto falso puede usarse como cualquiera de los dos según la prueba (ver la sección 6.2). Y el nombre dice **qué hace** (`AlwaysValid...`): quien lea la prueba no necesita abrir el *fake* para entenderla. La desventaja de los *fakes* manuales es la **explosión de clases**: una por cada comportamiento que se quiera simular (ver la sección 7.1).
 
 **Inyección de dependencias.** Con la costura creada, falta decirle al código que use el *fake* en lugar de la implementación real. Hay tres lugares para hacerlo (los tres son refactorizaciones de tipo B):
 
@@ -1088,7 +1088,7 @@ describe('LogAnalyzer con fábrica', () => {
 });
 ```
 
-⚠️ **La fábrica es estado compartido.** Si una prueba configura la fábrica y no la restaura, **todas las pruebas que se ejecuten después** recibirán el *fake*: las pruebas dejan de ser independientes y el resultado depende del orden (criterio de §2.2). Por eso el `afterEach` es parte de la técnica, no un detalle.
+⚠️ **La fábrica es estado compartido.** Si una prueba configura la fábrica y no la restaura, **todas las pruebas que se ejecuten después** recibirán el *fake*: las pruebas dejan de ser independientes y el resultado depende del orden (criterio de la sección 2.2). Por eso el `afterEach` es parte de la técnica, no un detalle.
 
 📚 *IFTS S7 · anexo "Tipos de refactories que rompen dependencias"*
 
@@ -1256,7 +1256,7 @@ class ExtensionManagerFactory
 > 1. **La fábrica no compila tal como está:** la prueba y `LogAnalyzer` la usan como **estática** (`ExtensionManagerFactory.Create()`, `ExtensionManagerFactory.SetManager(...)`), pero la clase declara el campo y los métodos **de instancia**. Hay que declararlos `static` (`private static IExtensionManager customManager;`, `public static IExtensionManager Create()`, `public static void SetManager(...)`).
 > 2. **`If`** con mayúscula no es una palabra clave de C#: es `if`. Lo mismo con `Public void` en la prueba de la inyección por propiedad: es `public`.
 > 3. En el PDF, el comentario `//create analyzer and inject stub` y la declaración `LogAnalyzer log =` quedaron en la **misma línea**: así, la declaración queda comentada y la prueba no compila. Aquí se separaron.
-> 4. **No es una refactorización pura:** en el ejemplo de la fábrica, `IsValidLogFileName` agrega una condición nueva (el nombre sin extensión debe tener **más de 5 caracteres**). Eso **cambia la funcionalidad**, y por definición una refactorización no debe hacerlo (§5.3). Para el ejemplo de JavaScript se mantuvo la lógica original; si el negocio quisiera la regla de la longitud, sería un **cambio de requisito** con sus propias pruebas.
+> 4. **No es una refactorización pura:** en el ejemplo de la fábrica, `IsValidLogFileName` agrega una condición nueva (el nombre sin extensión debe tener **más de 5 caracteres**). Eso **cambia la funcionalidad**, y por definición una refactorización no debe hacerlo (sección 5.3). Para el ejemplo de JavaScript se mantuvo la lógica original; si el negocio quisiera la regla de la longitud, sería un **cambio de requisito** con sus propias pruebas.
 > 5. **Falta restaurar la fábrica** después de cada prueba (ver la advertencia sobre el estado compartido). En NUnit se hace con un método `[TearDown]` que llame a `ExtensionManagerFactory.SetManager(null)`.
 > 6. Los fragmentos `...` del original son pseudocódigo: indican dónde va el código de preparación y la aserción.
 
@@ -1570,7 +1570,7 @@ test('returns_AnyArgument_Throws', () => {
 - En NSub, la clase `Arg` (`Arg.Any<string>()`) es un ***argument matcher***: indica que **no importa** la entrada. En Jest, `mockReturnValue` ignora los argumentos por defecto; si importan, se usa `mockImplementation((nombre) => ...)` o `expect.any(String)` al verificar.
 - Simular excepciones permite probar los **caminos de error** sin provocar el error real (disco lleno, red caída).
 
-> 📌 Estas dos pruebas del material verifican **el propio doble** (sirven para aprender la sintaxis), no código de producción. En una prueba real, el doble se inyecta en la clase bajo prueba, como en §7.5.
+> 📌 Estas dos pruebas del material verifican **el propio doble** (sirven para aprender la sintaxis), no código de producción. En una prueba real, el doble se inyecta en la clase bajo prueba, como en la sección 7.5.
 
 📚 *IFTS S7*
 
@@ -1677,7 +1677,7 @@ test('analyze_LoggerThrows_CallsWebService', () => {
 
 Un solo *mock* (el *web service*) y un *stub* (el logger): la prueba verifica **una sola cosa**.
 
-📚 *IFTS S7* · El anexo "Utilizando mocks y stubs juntos" desarrolla una variante de este caso (§7.6).
+📚 *IFTS S7* · El anexo "Utilizando mocks y stubs juntos" desarrolla una variante de este caso (sección 7.6).
 
 <details>
 <summary>Ver versión original del material (C#)</summary>
@@ -1762,7 +1762,7 @@ public void Analyze_LoggerThrows_CallsWebService()
 }
 ```
 
-> 🔄 **Notas sobre el código original:** (1) en §6.3 la interfaz `IWebService` declara `LogError`, pero aquí se usa `Write`: es otra versión de la interfaz para este ejemplo. (2) `Is.StringContaining` ya no existe en NUnit 3/4; hoy: `Assert.That(..., Does.Contain("fake exception"))`. (3) El material dice que la versión NSub es más difícil de leer "debido a las expresiones regulares": en realidad son **expresiones lambda** (`s => s.Contains(...)`), no expresiones regulares.
+> 🔄 **Notas sobre el código original:** (1) en la sección 6.3 la interfaz `IWebService` declara `LogError`, pero aquí se usa `Write`: es otra versión de la interfaz para este ejemplo. (2) `Is.StringContaining` ya no existe en NUnit 3/4; hoy: `Assert.That(..., Does.Contain("fake exception"))`. (3) El material dice que la versión NSub es más difícil de leer "debido a las expresiones regulares": en realidad son **expresiones lambda** (`s => s.Contains(...)`), no expresiones regulares.
 
 </details>
 
@@ -2018,7 +2018,7 @@ test('registra en consola cuando falla', () => {
 
 **1. ¿Cuál es el beneficio de automatizar las pruebas unitarias frente a las manuales?** *(IFTS S6)*
 
-> **Velocidad** (cientos de pruebas en segundos), **repetibilidad** (mismo resultado siempre, sin errores humanos por cansancio), **regresión barata** (se ejecutan en cada cambio, incluso en cada guardado o en CI) y **documentación viva** del comportamiento esperado. Además habilitan la **refactorización segura** (§5.3): sin ellas, cambiar código existente es arriesgado.
+> **Velocidad** (cientos de pruebas en segundos), **repetibilidad** (mismo resultado siempre, sin errores humanos por cansancio), **regresión barata** (se ejecutan en cada cambio, incluso en cada guardado o en CI) y **documentación viva** del comportamiento esperado. Además habilitan la **refactorización segura** (sección 5.3): sin ellas, cambiar código existente es arriesgado.
 
 **2. ¿Cómo agilizan las herramientas y los frameworks el proceso de desarrollo?** *(IFTS S6)*
 
@@ -2032,17 +2032,17 @@ test('registra en consola cuando falla', () => {
 
 ## 10. Relación con el resto de la base de conocimiento
 
-- **Caja blanca → pruebas unitarias:** las técnicas de [08](08-tecnicas-caja-blanca.md) (cobertura de sentencias y de decisión, camino básico) dicen **qué** pruebas unitarias escribir; `jest --coverage` mide la cobertura lograda. Ver el ejemplo verificado de [08](08-tecnicas-caja-blanca.md) §5.
-- **Caja negra → parametrización:** cada fila de un `test.each` puede ser una partición o un valor frontera ([07](07-tecnicas-caja-negra.md)).
-- **TDD:** escribir la prueba **antes** del código (prueba que falla → código mínimo → refactorizar) se desarrolla en [18](18-tdd-atdd-bdd.md).
-- **Integración:** lo que aquí se reemplaza con *stubs* (sistema de archivos, *web service*) se prueba de verdad en la **prueba de integración** ([04](04-niveles-y-tipos-de-prueba.md) §2.4). Los *stubs* y *drivers* también son la base de las estrategias **descendente** y **ascendente**.
-- **Automatización en general:** beneficios, riesgos y pirámide en [16](16-fundamentos-automatizacion.md).
+- **Caja blanca → pruebas unitarias:** las técnicas de [Caja blanca](08-tecnicas-caja-blanca.md) (cobertura de sentencias y de decisión, camino básico) dicen **qué** pruebas unitarias escribir; `jest --coverage` mide la cobertura lograda. Ver el ejemplo verificado de [Caja blanca](08-tecnicas-caja-blanca.md), sección 5.
+- **Caja negra → parametrización:** cada fila de un `test.each` puede ser una partición o un valor frontera ([Caja negra](07-tecnicas-caja-negra.md)).
+- **TDD:** escribir la prueba **antes** del código (prueba que falla → código mínimo → refactorizar) se desarrolla en [TDD, ATDD y BDD](18-tdd-atdd-bdd.md).
+- **Integración:** lo que aquí se reemplaza con *stubs* (sistema de archivos, *web service*) se prueba de verdad en la **prueba de integración** ([Niveles y tipos](04-niveles-y-tipos-de-prueba.md), sección 2.4). Los *stubs* y *drivers* también son la base de las estrategias **descendente** y **ascendente**.
+- **Automatización en general:** beneficios, riesgos y pirámide en [Fundamentos de automatización](16-fundamentos-automatizacion.md).
 
 ---
 
 ## 11. Ejercicio práctico: completar `SimpleParser`
 
-> 📌 **Ejercicio de práctica (ampliación).** El material no trae una consigna formal para estas semanas; este ejercicio aplica sus contenidos al ejemplo `SimpleParser` de §2.3, cuyo código quedó "incompleto a propósito".
+> 📌 **Ejercicio de práctica (ampliación).** El material no trae una consigna formal para estas semanas; este ejercicio aplica sus contenidos al ejemplo `SimpleParser` de la sección 2.3, cuyo código quedó "incompleto a propósito".
 
 **Enunciado:** según la especificación, `parseAndSum` debe devolver 0 con un *string* vacío, el número si hay uno solo y **la suma** si hay varios separados por coma.
 
@@ -2110,7 +2110,7 @@ Con esta versión, los seis casos pasan. **Siguiente paso** (nuevas particiones 
 
 ## 12. Ejercicio resuelto: TP2 — Sistema de gestión de productos
 
-Trabajo práctico de la cátedra, con una resolución real revisada y llevada a JavaScript. El proyecto completo y ejecutable está en [`ejemplos/tp2-gestion-productos/`](../ejemplos/tp2-gestion-productos.md) (página web en HTML, CSS y JavaScript, con 24 pruebas en Jest).
+Trabajo práctico de la cátedra, con una resolución real revisada y llevada a JavaScript.
 
 ### 12.1 Consigna
 
@@ -2185,7 +2185,7 @@ calculateTotalPrice(price, category) {
 }
 ```
 
-¿Por qué centavos? Porque JavaScript solo tiene números de punto flotante: `1000 * 1.1` da `1100.0000000000002`. Con importes, siempre hay que probar decimales "incómodos" (adivinación de errores, archivo 09).
+¿Por qué centavos? Porque JavaScript solo tiene números de punto flotante: `1000 * 1.1` da `1100.0000000000002`. Con importes, siempre hay que probar decimales "incómodos" (adivinación de errores, ver [Basadas en la experiencia](09-tecnicas-basadas-en-experiencia.md)).
 
 Las cinco pruebas pedidas y las agregadas:
 
@@ -2439,7 +2439,7 @@ namespace ProductManagmentSystemTest
 }
 ```
 
-> 🔄 **Notas sobre el código original** (además de la tabla de §12.2):
+> 🔄 **Notas sobre el código original** (además de la tabla de la sección 12.2):
 > - Para corregir los puntos 1 y 2 en C#: un `Dictionary<string, decimal>` con las tasas (y `ArgumentException` si la categoría no está) y `Math.Round(total, 2, MidpointRounding.AwayFromZero)` dentro de `CalculateTotalPrice`.
 > - Para el punto 7: `Assert.That(product.Id, Is.EqualTo(id))` — primero el valor **real**, después la restricción con el **esperado**.
 > - Para el punto 10: `decimal.TryParse(texto, NumberStyles.Number, CultureInfo.GetCultureInfo("es-AR"), out decimal price)`, o validar el formato antes de convertir.

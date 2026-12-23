@@ -1,8 +1,8 @@
-# 18 · Desarrollo guiado por pruebas: TDD, ATDD, BDD, STDD y NDD
+# Desarrollo guiado por pruebas: TDD, ATDD, BDD, STDD y NDD
 
-> **Capítulo CTFL:** 2.1.3 — Desarrollo guiado por pruebas (enfoques "pruebas primero"); 4.5.3 — ATDD (ver también [06](06-requisitos-e-historias-de-usuario.md) §9).
-> **Fuentes:** IFTS 29 Semana 8 ("S8. Test-Driven Development", completa) · Talento Tech Clase 3 (Gherkin, ya desarrollado en [06](06-requisitos-e-historias-de-usuario.md)) · Programa de estudio CTFL v4.0 (ES) / v4.0.1 · Documentación de Cucumber
-> **Convenciones:** ver [00-indice-y-guia.md](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
+> **Capítulo CTFL:** 2.1.3 — Desarrollo guiado por pruebas (enfoques "pruebas primero"); 4.5.3 — ATDD (ver también [Requisitos e historias](06-requisitos-e-historias-de-usuario.md), sección 9).
+> **Fuentes:** IFTS 29 Semana 8 ("S8. Test-Driven Development", completa) · Talento Tech Clase 3 (Gherkin, ya desarrollado en [Requisitos e historias](06-requisitos-e-historias-de-usuario.md)) · Programa de estudio CTFL v4.0 (ES) / v4.0.1 · Documentación de Cucumber
+> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 ---
 
@@ -20,8 +20,8 @@
 
 | Código | Objetivo del programa | Nivel K | Dónde |
 |---|---|---|---|
-| FL-2.1.3 | Recordar los ejemplos de enfoques de desarrollo de "pruebas primero" (TDD, ATDD, BDD) | K1 | §1, §3, §4, §11 |
-| FL-4.5.3 | Usar el desarrollo guiado por pruebas de aceptación (ATDD) para derivar casos de prueba | K3 | §3 · [06](06-requisitos-e-historias-de-usuario.md) §9 |
+| FL-2.1.3 | Recordar los ejemplos de enfoques de desarrollo de "pruebas primero" (TDD, ATDD, BDD) | K1 | Secciones 1, 3, 4, 11 |
+| FL-4.5.3 | Usar el desarrollo guiado por pruebas de aceptación (ATDD) para derivar casos de prueba | K3 | Sección 3 · [Requisitos e historias](06-requisitos-e-historias-de-usuario.md), sección 9 |
 
 ---
 
@@ -31,7 +31,7 @@
 
 1. **Automatización:** las pruebas se escriben **en código**, y con solo ejecutarlas se sabe si lo probado funciona o no.
 2. ***Test-First*** (primero la prueba): las pruebas se escriben **antes** del código a probar.
-3. **Refactorización posterior:** para mantener la calidad del diseño, se cambia el diseño **sin cambiar la funcionalidad**, con las pruebas como reaseguro (ver [17](17-pruebas-unitarias-y-dobles.md) §5.3).
+3. **Refactorización posterior:** para mantener la calidad del diseño, se cambia el diseño **sin cambiar la funcionalidad**, con las pruebas como reaseguro (ver [Pruebas unitarias](17-pruebas-unitarias-y-dobles.md), sección 5.3).
 
 ### 1.1 El ciclo de TDD
 
@@ -77,7 +77,7 @@ TDD fue cambiando con el tiempo y se independizó de XP: hoy se usa en el marco 
 
 ### 1.3 Un ejemplo de TDD paso a paso (JavaScript + Jest)
 
-> 📌 **Ampliación.** El material describe el ciclo sin un ejemplo de código. Este ejemplo aplica TDD a la contraseña del módulo de registro de Talento Lab. La regla completa (ficha de TL-01, [06](06-requisitos-e-historias-de-usuario.md) §12.1) pide de 8 a 16 caracteres, con al menos una mayúscula, una minúscula y un número; TDD avanza **de a una regla por vez**, así que el ejemplo empieza por las dos primeras: **al menos 8 caracteres y al menos un número.**
+> 📌 **Ampliación.** El material describe el ciclo sin un ejemplo de código. Este ejemplo aplica TDD a la contraseña del módulo de registro de Talento Lab. La regla completa (ficha de TL-01, [Requisitos e historias](06-requisitos-e-historias-de-usuario.md), sección 12.1) pide de 8 a 16 caracteres, con al menos una mayúscula, una minúscula y un número; TDD avanza **de a una regla por vez**, así que el ejemplo empieza por las dos primeras: **al menos 8 caracteres y al menos un número.**
 
 **Iteración 1 — 🔴 rojo.** Una sola prueba, para la regla más simple. La función ni siquiera existe:
 
@@ -134,7 +134,7 @@ function isValidPassword(password) {
 }
 ```
 
-**Iteración 4 — 🔵 refactorizar.** Las tres pruebas tienen la misma forma y faltan los **valores frontera** (7 y 8 caracteres, ver [07](07-tecnicas-caja-negra.md) §3). Se refactorizan **las pruebas** a una tabla y el **código** a reglas con nombre, sin cambiar el comportamiento:
+**Iteración 4 — 🔵 refactorizar.** Las tres pruebas tienen la misma forma y faltan los **valores frontera** (7 y 8 caracteres, ver [Caja negra](07-tecnicas-caja-negra.md), sección 3). Se refactorizan **las pruebas** a una tabla y el **código** a reglas con nombre, sin cambiar el comportamiento:
 
 ```javascript
 // password.test.js — después de refactorizar
@@ -166,7 +166,7 @@ function isValidPassword(password) {
 module.exports = { isValidPassword };
 ```
 
-Todo en verde. Las reglas que faltan (máximo 16 caracteres, mayúscula y minúscula) se agregan igual: **una prueba roja por regla**, el código mínimo para pasarla y la refactorización. El resultado final es la función `registrar` del ejemplo de BDD (§4.3).
+Todo en verde. Las reglas que faltan (máximo 16 caracteres, mayúscula y minúscula) se agregan igual: **una prueba roja por regla**, el código mínimo para pasarla y la refactorización. El resultado final es la función `registrar` del ejemplo de BDD (sección 4.3).
 
 **Qué aprendimos:** el código creció **solo cuando una prueba lo exigió**; las pruebas quedaron como **documentación ejecutable** de la regla; y la refactorización fue segura porque las pruebas cuidaban la espalda.
 
@@ -193,7 +193,7 @@ Con estos equívocos de origen, **UTDD** (*Unit Test-Driven Development*) se apl
 
 **El ciclo parcial de UTDD** (Figura 2 del material) agrega un paso al ciclo simple: después de escribir las pruebas unitarias, se escribe un **esqueleto** del código para que **compile** sin funcionalidad, se corren las pruebas (fallan), se codifica, se corren, se refactoriza y se corren de nuevo. Al escribir las pruebas se **define la interfaz** de las clases a crear, y el ciclo se repite por cada porción de código.
 
-**Estructura de cada prueba xUnit** (ya vista en [17](17-pruebas-unitarias-y-dobles.md) §4.4):
+**Estructura de cada prueba xUnit** (ya vista en [Pruebas unitarias](17-pruebas-unitarias-y-dobles.md), sección 4.4):
 
 1. Se establece un **estado inicial** de los objetos a probar.
 2. Se les envían ciertos **mensajes**.
@@ -206,9 +206,9 @@ Con estos equívocos de origen, **UTDD** (*Unit Test-Driven Development*) se apl
 
 La primera falla conceptual de UTDD es probar porciones pequeñas (típicamente clases), cuando la orientación a objetos ve un programa como **objetos que colaboran enviándose mensajes**. Como en toda integración, aparece el problema de **qué desarrollar primero** y **cómo probar las interacciones con módulos aún no implementados**.
 
-La idea más simple fue construir **módulos ficticios** (*stubs*) que devuelven valores fijos o tienen un comportamiento limitado. Con el tiempo se vio la necesidad de **distintos tipos de dobles**: *dummy*, *stub*, *spy*, *mock* y *fake* (la clasificación completa, con ejemplos, está en [17](17-pruebas-unitarias-y-dobles.md) §6.2). Lo que se busca con todos es **separar el objeto bajo prueba de los demás**, disminuyendo dependencias.
+La idea más simple fue construir **módulos ficticios** (*stubs*) que devuelven valores fijos o tienen un comportamiento limitado. Con el tiempo se vio la necesidad de **distintos tipos de dobles**: *dummy*, *stub*, *spy*, *mock* y *fake* (la clasificación completa, con ejemplos, está en [Pruebas unitarias](17-pruebas-unitarias-y-dobles.md), sección 6.2). Lo que se busca con todos es **separar el objeto bajo prueba de los demás**, disminuyendo dependencias.
 
-En el fondo, se intenta **mantener las pruebas de integración como unitarias**, limitándolas a un solo objeto: no son verdaderas pruebas de integración, aunque se acerquen. Por eso algunos especialistas propusieron **reemplazar los dobles por objetos reales** a medida que se implementan las clases, llegando a la integración **de forma incremental** desde las pruebas unitarias (la idea de la integración ascendente/descendente con *stubs* y *drivers*, ver [04](04-niveles-y-tipos-de-prueba.md) §2.4).
+En el fondo, se intenta **mantener las pruebas de integración como unitarias**, limitándolas a un solo objeto: no son verdaderas pruebas de integración, aunque se acerquen. Por eso algunos especialistas propusieron **reemplazar los dobles por objetos reales** a medida que se implementan las clases, llegando a la integración **de forma incremental** desde las pruebas unitarias (la idea de la integración ascendente/descendente con *stubs* y *drivers*, ver [Niveles y tipos](04-niveles-y-tipos-de-prueba.md), sección 2.4).
 
 Los dobles no se usan solo por clases no implementadas: a veces es **muy lento o complicado** probar contra una base de datos o un sistema externo. Sirven para **desacoplar interacciones**.
 
@@ -254,7 +254,7 @@ Por cada prueba de aceptación se recorre **todo el ciclo de UTDD** (Figura 3 de
 - Evita los requisitos que el cliente **da por sobreentendidos** y el ***gold-plating*** (agregar funcionalidades que el cliente no pidió ni necesita), y da **más visibilidad del avance**.
 - Los criterios de aceptación **no tienen por qué ser solo funcionales**: los atributos de calidad (rendimiento, seguridad, usabilidad) también pueden incluirse, con sus pruebas de aceptación.
 
-📚 *IFTS S8* · Cómo derivar los casos de aceptación (FL-4.5.3, K3): [06](06-requisitos-e-historias-de-usuario.md) §9.
+📚 *IFTS S8* · Cómo derivar los casos de aceptación (FL-4.5.3, K3): [Requisitos e historias](06-requisitos-e-historias-de-usuario.md), sección 9.
 
 ---
 
@@ -304,7 +304,7 @@ Then  [se obtiene lo siguiente]      Entonces [se obtiene lo siguiente]
 
 Las herramientas de BDD lo adoptaron; por ejemplo, **JBehave**, la primera para Java. Al principio el foco estaba en ayudar a los desarrolladores a practicar "un buen TDD"; pero BDD sumado a las ideas de ATDD llevó a una **nueva generación** de BDD, como práctica y como herramientas, dirigida a una **audiencia mayor**: analistas de negocio, probadores, clientes y otros interesados.
 
-📚 *IFTS S8* · El formato Gherkin con los criterios del módulo de registro: [06](06-requisitos-e-historias-de-usuario.md) §8.3.
+📚 *IFTS S8* · El formato Gherkin con los criterios del módulo de registro: [Requisitos e historias](06-requisitos-e-historias-de-usuario.md), sección 8.3.
 
 ### 4.3 BDD con Cucumber.js: especificación ejecutable
 
@@ -341,9 +341,9 @@ Característica: Registro de postulantes
       | Abcdefghi         | La contraseña debe incluir al menos un número     |
 ```
 
-Las reglas son las de la ficha de TL-01 ([06](06-requisitos-e-historias-de-usuario.md) §12.1). Para que el ejemplo se concentre en la contraseña, el escenario omite los demás campos (nombre, apellido, CV, términos); en la especificación completa, cada uno tendría sus propios escenarios.
+Las reglas son las de la ficha de TL-01 ([Requisitos e historias](06-requisitos-e-historias-de-usuario.md), sección 12.1). Para que el ejemplo se concentre en la contraseña, el escenario omite los demás campos (nombre, apellido, CV, términos); en la especificación completa, cada uno tendría sus propios escenarios.
 
-**2. Las definiciones de pasos (`features/step_definitions/registro.steps.js`)**. En este ejemplo los pasos llaman directamente a la lógica de registro (prueba de aceptación **sin interfaz**, como recomienda el material en §8); con Selenium, Cypress o Playwright podrían operar sobre la página (ver [19](19-selenium-webdriver.md), [20](20-cypress.md)).
+**2. Las definiciones de pasos (`features/step_definitions/registro.steps.js`)**. En este ejemplo los pasos llaman directamente a la lógica de registro (prueba de aceptación **sin interfaz**, como recomienda el material en la sección 8); con Selenium, Cypress o Playwright podrían operar sobre la página (ver [Selenium WebDriver](19-selenium-webdriver.md), [Cypress](20-cypress.md)).
 
 ```javascript
 // features/step_definitions/registro.steps.js
@@ -409,7 +409,7 @@ npx cucumber-js                      # busca features/**/*.feature y los pasos
 24 steps (24 passed)
 ```
 
-> Nota: la palabra clave `Y` (y también `Pero`) reutiliza el tipo del paso anterior: `Y confirmo el registro` es un paso `When`. Cada **fila de "Ejemplos"** es un escenario distinto: así se convierten las **particiones y fronteras** en especificaciones ejecutables (y conecta con STDD, §5).
+> Nota: la palabra clave `Y` (y también `Pero`) reutiliza el tipo del paso anterior: `Y confirmo el registro` es un paso `When`. Cada **fila de "Ejemplos"** es un escenario distinto: así se convierten las **particiones y fronteras** en especificaciones ejecutables (y conecta con STDD, sección 5).
 
 > 🔄 **Herramientas BDD en 2026.** **Cucumber** (JS, Java, Ruby) sigue siendo la referencia; en .NET, **SpecFlow** llegó al **fin de su vida útil** en diciembre de 2024 y la comunidad continúa con su sucesor de código abierto, **Reqnroll**; en Python, **behave** y **pytest-bdd**; en Playwright, la biblioteca **playwright-bdd** genera pruebas a partir de archivos `.feature`. JBehave, mencionado en el material, sigue existiendo pero es mucho menos usado.
 
@@ -428,7 +428,7 @@ El límite entre ambas **no es claro**; es más bien filosófico y de tipo de he
 
 Ambas pusieron el énfasis en que no se desarrollan pruebas de pequeñas porciones de código sino **especificaciones de requisitos ejecutables**, y en que el software se construye para **dar valor al negocio**, no por cuestiones técnicas: están muy alineadas con los métodos ágiles.
 
-> **En definitiva: UTDD facilita el buen diseño de clases, mientras que ATDD y BDD facilitan construir el sistema correcto.** (Es la diferencia entre **verificación** y **validación**, ver [02](02-fundamentos-calidad-y-testing.md) §8.)
+> **En definitiva: UTDD facilita el buen diseño de clases, mientras que ATDD y BDD facilitan construir el sistema correcto.** (Es la diferencia entre **verificación** y **validación**, ver [Fundamentos](02-fundamentos-calidad-y-testing.md), sección 8.)
 
 **Objetivos comunes de BDD y ATDD:**
 
@@ -449,7 +449,7 @@ El material decide, desde ese punto, considerar **sinónimos** ATDD y BDD.
 
 > 🔄 **Matiz CTFL.** El programa de estudio los presenta como **dos enfoques distintos** (aunque relacionados) de "pruebas primero": **ATDD** deriva pruebas de los **criterios de aceptación** como parte del proceso de diseño del sistema; **BDD** expresa el **comportamiento deseado** en un lenguaje natural de dominio, generalmente *Given–When–Then*, que se traduce automáticamente en pruebas ejecutables. Para el examen, conviene conocer ambos por separado.
 
-📚 *IFTS S8* · Programa CTFL v4.0, §2.1.3
+📚 *IFTS S8* · Programa CTFL v4.0, sección 2.1.3
 
 ---
 
@@ -482,7 +482,7 @@ Habitualmente: el analista escribe especificaciones; los desarrolladores escribe
 | **Probador** | Valida contra las especificaciones: recibe especificaciones, elabora y ejecuta casos. No habla con el cliente, usa al analista de interlocutor | Otro participante en la elaboración de escenarios y ejemplos, que luego le sirven para **probar** la aplicación |
 | **Cliente o usuario** | Solo habla con el analista | Rol **más activo**: **autor principal** de las pruebas de aceptación con ejemplos, asistido por el resto |
 
-> 📌 Este cambio de roles es el que el CTFL describe como el **enfoque de "equipo completo"** (*whole team*) y la colaboración de los **"tres amigos"** (negocio, desarrollo y prueba) (FL-1.5.2, FL-1.5.3; ver [02](02-fundamentos-calidad-y-testing.md) y [06](06-requisitos-e-historias-de-usuario.md)).
+> 📌 Este cambio de roles es el que el CTFL describe como el **enfoque de "equipo completo"** (*whole team*) y la colaboración de los **"tres amigos"** (negocio, desarrollo y prueba) (FL-1.5.2, FL-1.5.3; ver [Fundamentos](02-fundamentos-calidad-y-testing.md) y [Requisitos e historias](06-requisitos-e-historias-de-usuario.md)).
 
 📚 *IFTS S8*
 
@@ -494,7 +494,7 @@ Aunque no es obligatorio, automatizar las especificaciones por extensión aprove
 
 **Otras denominaciones de STDD:**
 
-- **Brian Marick:** "**especificación con ejemplos**" (otro de los nombres más habituales) y "pruebas **de cara al negocio**" (*business-facing*, origen de los cuadrantes de prueba, ver [11](11-gestion-de-pruebas.md) §2.5).
+- **Brian Marick:** "**especificación con ejemplos**" (otro de los nombres más habituales) y "pruebas **de cara al negocio**" (*business-facing*, origen de los cuadrantes de prueba, ver [Gestión de pruebas](11-gestion-de-pruebas.md), sección 2.5).
 - **Gerald Weinberg y Donald Gause:** "requerimientos de caja negra".
 - **Gojko Adzic:** "especificación con ejemplos", "requerimientos guiados por pruebas" y "pruebas de aceptación ágiles".
 
@@ -749,7 +749,7 @@ Hace décadas que existen herramientas de automatización de interfaz (fue el **
 
 Para que TDD sea completo, faltaría **integrar** las pruebas de interacción con las de comportamiento del modelo de negocio. Al separar el **modelo de dominio** de la **interfaz** (lo habitual), también se separan las pruebas: el modelo se somete a pruebas automáticas de aceptación, y las de interacción quedan sin relación con él.
 
-Pero la interfaz **también tiene comportamiento**, a veces complejo, y puede **modelarse con objetos**. Por eso hubo intentos de usar BDD para desarrollar interfaces web; el más destacado es el patrón **Page Object** (ver [19](19-selenium-webdriver.md) y [20](20-cypress.md)). Aun sin integración total, probar ambos por separado es un gran avance: probar la interfaz **sabiendo que el comportamiento ya fue probado** da tranquilidad y menos sorpresas.
+Pero la interfaz **también tiene comportamiento**, a veces complejo, y puede **modelarse con objetos**. Por eso hubo intentos de usar BDD para desarrollar interfaces web; el más destacado es el patrón **Page Object** (ver [Selenium WebDriver](19-selenium-webdriver.md) y [Cypress](20-cypress.md)). Aun sin integración total, probar ambos por separado es un gran avance: probar la interfaz **sabiendo que el comportamiento ya fue probado** da tranquilidad y menos sorpresas.
 
 ### 7.3 Limitaciones de las pruebas de interacción: la prueba frágil
 
@@ -772,7 +772,7 @@ Esta fragilidad, más la **lentitud**, son las principales quejas. **Cuidados al
 
 > 🔄 **Actualización — la automatización de interfaz en 2026.** El diagnóstico del material sigue siendo correcto (las pruebas de interfaz son las más lentas y frágiles, y por eso están en la **punta de la pirámide**), pero varias causas de fragilidad se mitigaron:
 > - Casi nadie automatiza por **grabación** pura: se **escribe código** con patrones como **Page Object** y **localizadores estables** (`data-testid`, roles de accesibilidad) en lugar de rutas XPath que se rompen con cualquier cambio.
-> - Herramientas como **Cypress** y **Playwright** incorporan **espera automática** (*auto-wait*) y reintentos, que eliminan buena parte de las fallas intermitentes por sincronización (ver [16](16-fundamentos-automatizacion.md), [20](20-cypress.md), [20b](20b-comparativa-selenium-cypress-playwright.md)).
+> - Herramientas como **Cypress** y **Playwright** incorporan **espera automática** (*auto-wait*) y reintentos, que eliminan buena parte de las fallas intermitentes por sincronización (ver [Fundamentos de automatización](16-fundamentos-automatizacion.md), [Cypress](20-cypress.md), [Comparativa de herramientas](20b-comparativa-selenium-cypress-playwright.md)).
 > - Los datos se controlan con **API** o *fixtures* antes de cada prueba, reduciendo la sensibilidad a los datos.
 > - Los **grabadores modernos** (Playwright *codegen*, Cypress Studio, Selenium IDE) se usan para generar un **borrador** de código que luego se refactoriza, no como producto final.
 > - Así, hoy es habitual escribir el escenario Gherkin **antes** de que exista la pantalla y automatizarlo apenas existe, acercando la interfaz al ciclo *Test-First*.
@@ -816,7 +816,7 @@ Como toda práctica, TDD tiene límites. Situaciones en que **no es buena idea**
 
 ## 10. Ejercicio práctico: especificación BDD de una característica
 
-> 📌 **Ejercicio de práctica (ampliación).** El encuadre de la Semana 8 menciona un caso de estudio para "el TP1", que no forma parte de las fuentes. (Los trabajos prácticos que sí aportó la cátedra están resueltos en [07](07-tecnicas-caja-negra.md) §11 —login y catálogo de películas— y en [17](17-pruebas-unitarias-y-dobles.md) §12 —gestión de productos con pruebas unitarias—; la numeración de los TP puede variar entre cursadas.) Este ejercicio aplica el objetivo "escribir especificaciones BDD para una característica, incluyendo escenarios y pruebas automatizadas" al caso de la **empresa potabilizadora de agua** usado en la cursada (ver [06](06-requisitos-e-historias-de-usuario.md) y [07](07-tecnicas-caja-negra.md)).
+> 📌 **Ejercicio de práctica (ampliación).** El encuadre de la Semana 8 menciona un caso de estudio para "el TP1", que no forma parte de las fuentes. (Los trabajos prácticos que sí aportó la cátedra están resueltos en [Caja negra](07-tecnicas-caja-negra.md), sección 11 —login y catálogo de películas— y en [Pruebas unitarias](17-pruebas-unitarias-y-dobles.md), sección 12 —gestión de productos con pruebas unitarias—; la numeración de los TP puede variar entre cursadas.) Este ejercicio aplica el objetivo "escribir especificaciones BDD para una característica, incluyendo escenarios y pruebas automatizadas" al caso de la **empresa potabilizadora de agua** usado en la cursada (ver [Requisitos e historias](06-requisitos-e-historias-de-usuario.md) y [Caja negra](07-tecnicas-caja-negra.md)).
 
 **Enunciado:** la empresa calcula el **cargo por consumo** de agua de cada cliente residencial según los metros cúbicos (m³) consumidos en el mes. Reglas (simplificadas para el ejercicio):
 
@@ -975,4 +975,4 @@ Resultado esperado al ejecutar `npx cucumber-js`: **7 escenarios (7 pasaron)**, 
 
 ---
 
-📚 **Fuentes de este archivo:** IFTS 29 — Semana 8 (completa: introducción y ventajas de TDD, UTDD y frameworks, ciclo parcial UTDD, primeros intentos de integración y dobles, pruebas de cliente de XP, ATDD, BDD y sus críticas, BDD vs. ATDD, STDD y sus aspectos metodológicos, limitaciones y formatos, NDD, procedimiento y pros/contras, pruebas de interacción, limitaciones de TDD) · Programa de estudio CTFL v4.0, §2.1.3 · Beck, K. (2002). *Test-Driven Development: By Example* · North, D. (2006). *Introducing BDD* · Adzic, G. (2011). *Specification by Example* · Freeman, S. y Pryce, N. (2009). *Growing Object-Oriented Software, Guided by Tests* · Feathers, M. (2004). *Working Effectively with Legacy Code* · [Documentación de Cucumber (Gherkin y Cucumber.js)](https://cucumber.io/docs/gherkin/reference/) · [Reqnroll](https://reqnroll.net/)
+📚 **Fuentes de este archivo:** IFTS 29 — Semana 8 (completa: introducción y ventajas de TDD, UTDD y frameworks, ciclo parcial UTDD, primeros intentos de integración y dobles, pruebas de cliente de XP, ATDD, BDD y sus críticas, BDD vs. ATDD, STDD y sus aspectos metodológicos, limitaciones y formatos, NDD, procedimiento y pros/contras, pruebas de interacción, limitaciones de TDD) · Programa de estudio CTFL v4.0, sección 2.1.3 · Beck, K. (2002). *Test-Driven Development: By Example* · North, D. (2006). *Introducing BDD* · Adzic, G. (2011). *Specification by Example* · Freeman, S. y Pryce, N. (2009). *Growing Object-Oriented Software, Guided by Tests* · Feathers, M. (2004). *Working Effectively with Legacy Code* · [Documentación de Cucumber (Gherkin y Cucumber.js)](https://cucumber.io/docs/gherkin/reference/) · [Reqnroll](https://reqnroll.net/)

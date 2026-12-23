@@ -1,8 +1,8 @@
-# 08 · Técnicas de prueba de caja blanca
+# Técnicas de prueba de caja blanca
 
 > **Capítulo CTFL:** 4.3 — Técnicas de prueba de caja blanca (FL-4.3.1 a FL-4.3.3)
-> **Fuentes:** IFTS 29 Semana 2 (§3: estrategia de caja blanca, fallas 1 y 2) · IFTS 29 Semana 3 (§1 a §9: diagramas de flujo, camino básico, coberturas) · Programa de estudio CTFL v4.0 (ES) / v4.0.1
-> **Convenciones:** ver [00-indice-y-guia.md](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
+> **Fuentes:** IFTS 29 Semana 2 (sección 3: estrategia de caja blanca, fallas 1 y 2) · IFTS 29 Semana 3 (secciones 1 a 9: diagramas de flujo, camino básico, coberturas) · Programa de estudio CTFL v4.0 (ES) / v4.0.1
+> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 ---
 
@@ -110,7 +110,7 @@ Un diagrama de flujo es un esquema que describe un **proceso, sistema o algoritm
 
 ### 2.2 Uso de un diagrama de flujo: la empresa potabilizadora de agua
 
-Retomamos el caso de la empresa potabilizadora de agua (ver [06-requisitos-e-historias-de-usuario.md](06-requisitos-e-historias-de-usuario.md) §2.2). La historia "Generar estadística de consumos de agua por período" es la especificación de un requisito; este es parte de su **pseudocódigo**:
+Retomamos el caso de la empresa potabilizadora de agua (ver [Requisitos e historias](06-requisitos-e-historias-de-usuario.md), sección 2.2). La historia "Generar estadística de consumos de agua por período" es la especificación de un requisito; este es parte de su **pseudocódigo**:
 
 ```text
  1  If (fecha inicial <= fecha final && fecha inicial <= fecha actual)
@@ -172,7 +172,7 @@ flowchart TD
 **Repaso de lo visto:**
 
 - Las **estrategias de prueba** sirven para encontrar casos de prueba que **economicen tiempo y dinero**: la menor cantidad de casos para encontrar la mayor cantidad de errores y defectos.
-- En la **caja negra** no importan el comportamiento interno ni la estructura: se buscan las circunstancias en que el software no cumple su especificación. Métodos vistos: partición de equivalencia, valores límite, grafos causa-efecto y adivinación de defectos (ver [07](07-tecnicas-caja-negra.md) y [09](09-tecnicas-basadas-en-experiencia.md)).
+- En la **caja negra** no importan el comportamiento interno ni la estructura: se buscan las circunstancias en que el software no cumple su especificación. Métodos vistos: partición de equivalencia, valores límite, grafos causa-efecto y adivinación de defectos (ver [Caja negra](07-tecnicas-caja-negra.md) y [Basadas en la experiencia](09-tecnicas-basadas-en-experiencia.md)).
 - La **caja blanca** examina la estructura interna y deriva casos de la lógica, ignorando la especificación. Su objetivo es que cada sentencia se ejecute al menos una vez, aunque la cantidad de caminos puede ser astronómica (falla 1) y probarlos todos no garantiza que el software sea correcto (falla 2: no cumple la especificación, faltan caminos o hay errores que dependen de los datos).
 
 **Lo que pretende la estrategia de caja blanca:**
@@ -264,7 +264,7 @@ Se calcula de tres formas equivalentes:
 
 Esta complejidad determina la cantidad de casos de prueba que garantiza que **todas las sentencias se ejecuten al menos una vez** y que **cada condición se ejecute por verdadero y por falso**.
 
-> 📌 **Ampliación — la complejidad ciclomática hoy.** Además de guiar las pruebas, es una métrica de **mantenibilidad**: las funciones con V(G) alta son difíciles de entender, probar y modificar, y concentran defectos (principio 4). Las herramientas de análisis estático la miden automáticamente: la regla `complexity` de ESLint avisa cuando una función supera un umbral (10 es un valor típico), y SonarQube reporta una variante llamada "complejidad cognitiva". Ver [05-pruebas-estaticas.md](05-pruebas-estaticas.md) §9.
+> 📌 **Ampliación — la complejidad ciclomática hoy.** Además de guiar las pruebas, es una métrica de **mantenibilidad**: las funciones con V(G) alta son difíciles de entender, probar y modificar, y concentran defectos (principio 4). Las herramientas de análisis estático la miden automáticamente: la regla `complexity` de ESLint avisa cuando una función supera un umbral (10 es un valor típico), y SonarQube reporta una variante llamada "complejidad cognitiva". Ver [Pruebas estáticas](05-pruebas-estaticas.md), sección 9.
 
 ### 4.3 Paso 3: Caminos independientes
 
@@ -286,7 +286,7 @@ Para el grafo del ejemplo, el material da estos cuatro caminos:
 - Camino 3: 1 – 2 – 3 – 5 – 7 – 8 – 1 – 9
 - Camino 4: 1 – 2 – 5 – 6 – 7 – 8 – 1 – 9
 
-> 🔄 **Nota de edición.** La figura del grafo no se imprimió en el PDF (aparece como imagen rota) y la lista es **inconsistente**: el camino 1 termina en el nodo 10 y los demás en el 9. El ejemplo proviene de Pressman (*Ingeniería del Software*), donde los caminos son 1-11; 1-2-3-4-5-10-1-11; 1-2-3-6-8-9-10-1-11; y 1-2-3-6-7-9-10-1-11 (con los nodos 2-3 y 4-5 agrupados). La idea es la misma: **4 caminos**, uno que sale del ciclo de inmediato y tres que recorren el ciclo por ramas distintas. En §5 hay un ejemplo completo y verificado.
+> 🔄 **Nota de edición.** La figura del grafo no se imprimió en el PDF (aparece como imagen rota) y la lista es **inconsistente**: el camino 1 termina en el nodo 10 y los demás en el 9. El ejemplo proviene de Pressman (*Ingeniería del Software*), donde los caminos son 1-11; 1-2-3-4-5-10-1-11; 1-2-3-6-8-9-10-1-11; y 1-2-3-6-7-9-10-1-11 (con los nodos 2-3 y 4-5 agrupados). La idea es la misma: **4 caminos**, uno que sale del ciclo de inmediato y tres que recorren el ciclo por ramas distintas. En la sección 5 hay un ejemplo completo y verificado.
 
 ### 4.4 Paso 4: Casos de prueba
 
@@ -302,12 +302,12 @@ El último paso es construir los casos que **fuerzan la ejecución de cada camin
 
 ## 5. Ejemplo completo y verificado: el reporte de consumos de agua
 
-> 📌 **Ampliación.** Este ejemplo aplica el **camino básico** (los cuatro pasos de §4) al pseudocódigo de §2.2 y verifica la cobertura ejecutándolo. Los casos de la cátedra para las demás coberturas (anexo "Ejemplos de caja blanca") están en §5.7, también verificados.
+> 📌 **Ampliación.** Este ejemplo aplica el **camino básico** (los cuatro pasos de la sección 4) al pseudocódigo de la sección 2.2 y verifica la cobertura ejecutándolo. Los casos de la cátedra para las demás coberturas (anexo "Ejemplos de caja blanca") están en la sección 5.7, también verificados.
 
 ### 5.1 El código
 
 ```javascript
-// reporte.js — implementación del pseudocódigo de §2.2
+// reporte.js — implementación del pseudocódigo de la sección 2.2
 function generarReporte({ fechaInicial, fechaFinal, hoy, localidad, zona, existeLocalidad, existeZona }) {
   if (fechaInicial <= fechaFinal && fechaInicial <= hoy) {            // D1
     if (localidad != null && existeLocalidad(localidad)) {            // D2
@@ -428,9 +428,9 @@ Comando: `node --test --experimental-test-coverage reporte.test.js`. Resultado o
 | C1, C2 y C3 | 69,23% | 77,78% |
 | **C1 a C6** | **100%** | **100%** |
 
-Con **Jest** el equivalente es `npx jest --coverage` (ver [17-pruebas-unitarias-y-dobles.md](17-pruebas-unitarias-y-dobles.md)). Cada herramienta cuenta líneas y ramas a su manera, así que los porcentajes parciales pueden variar entre herramientas; el 100% con los 6 casos se mantiene.
+Con **Jest** el equivalente es `npx jest --coverage` (ver [Pruebas unitarias](17-pruebas-unitarias-y-dobles.md)). Cada herramienta cuenta líneas y ramas a su manera, así que los porcentajes parciales pueden variar entre herramientas; el 100% con los 6 casos se mantiene.
 
-> **Ojo: 100% de cobertura no significa 0 defectos.** Estos 6 casos no prueban, por ejemplo, la **frontera** `fechaInicial == hoy`, ni qué pasa si `fechaFinal` es posterior a hoy (la especificación no lo dice), ni que el reporte calcule bien los m³. Esos casos vienen de la **caja negra** ([07](07-tecnicas-caja-negra.md) §3.6). Es exactamente la falla 2 de §1.3.
+> **Ojo: 100% de cobertura no significa 0 defectos.** Estos 6 casos no prueban, por ejemplo, la **frontera** `fechaInicial == hoy`, ni qué pasa si `fechaFinal` es posterior a hoy (la especificación no lo dice), ni que el reporte calcule bien los m³. Esos casos vienen de la **caja negra** ([Caja negra](07-tecnicas-caja-negra.md), sección 3.6). Es exactamente la falla 2 de la sección 1.3.
 
 ### 5.7 Los casos de la cátedra, verificados
 
@@ -533,7 +533,7 @@ Así, la cobertura de sentencias garantiza que todas las sentencias se ejecuten 
 
 📚 *IFTS S3*
 
-> 🔄 **Aclaración del ejemplo.** La explicación del material mezcla ideas: la línea 1 **asigna un valor fijo** (no es una entrada), y el punto 3 pide probar ambas ramas, lo que corresponde a **cobertura de decisión** (§7), no de sentencia. Versión más clara, tomando el ingreso como parámetro:
+> 🔄 **Aclaración del ejemplo.** La explicación del material mezcla ideas: la línea 1 **asigna un valor fijo** (no es una entrada), y el punto 3 pide probar ambas ramas, lo que corresponde a **cobertura de decisión** (sección 7), no de sentencia. Versión más clara, tomando el ingreso como parámetro:
 >
 > ```javascript
 > function calcularImpuesto(ingresoAnual) {
@@ -590,8 +590,8 @@ Con dos casos se cubren ambas ramas de la decisión, lo que es esencial para ide
 > - **Elementos de cobertura:** las **ramas**.
 > - **Cobertura de rama** = ramas ejercitadas / total de ramas × 100%.
 > - Con 100% de cobertura de rama, se ejercitaron todas las ramas, tanto **condicionales** como **incondicionales**.
-> - **La cobertura de rama subsume a la de sentencia:** todo conjunto de casos que logra 100% de rama logra también 100% de sentencia. **Lo inverso no es cierto** (lo vimos en §6).
-> - **Limitación:** puede no detectar defectos que requieren ejecutar un camino **específico** combinando ramas, o defectos en condiciones compuestas (§8).
+> - **La cobertura de rama subsume a la de sentencia:** todo conjunto de casos que logra 100% de rama logra también 100% de sentencia. **Lo inverso no es cierto** (lo vimos en la sección 6).
+> - **Limitación:** puede no detectar defectos que requieren ejecutar un camino **específico** combinando ramas, o defectos en condiciones compuestas (sección 8).
 >
 > **Ciclos:** para cubrir las ramas de un `while` hay que probar **entrar** al ciclo y **no entrar** (o salir). Una buena práctica (fuera del CTFL) es probar el ciclo con **0, 1 y muchas** iteraciones, combinando caja blanca con valores frontera.
 
@@ -659,13 +659,13 @@ El material propone cuatro casos:
 
 y concluye que así se cubren todas las combinaciones de condiciones verdaderas y falsas.
 
-> 🔄 **Corrección.** Esos cuatro casos son **todas las combinaciones**: corresponden a la **cobertura de condición múltiple** (§8.3), no a la de decisión/condición. Para **decisión/condición** alcanzan **dos** casos: el **1** (V, V → decisión verdadera) y el **2** (F, F → decisión falsa). Con ellos cada condición tomó V y F y la decisión tomó V y F. Los casos 3 y 4 son útiles, pero exceden lo que pide el criterio. (Con cortocircuito, en el caso 2 `MiembroFrecuente` no se evalúa; considerando el lenguaje, haría falta reemplazarlo por el caso 3 para que la segunda condición se evalúe como falsa.)
+> 🔄 **Corrección.** Esos cuatro casos son **todas las combinaciones**: corresponden a la **cobertura de condición múltiple** (sección 8.3), no a la de decisión/condición. Para **decisión/condición** alcanzan **dos** casos: el **1** (V, V → decisión verdadera) y el **2** (F, F → decisión falsa). Con ellos cada condición tomó V y F y la decisión tomó V y F. Los casos 3 y 4 son útiles, pero exceden lo que pide el criterio. (Con cortocircuito, en el caso 2 `MiembroFrecuente` no se evalúa; considerando el lenguaje, haría falta reemplazarlo por el caso 3 para que la segunda condición se evalúe como falsa.)
 
 ### 8.3 Método 6: Cobertura de condición múltiple
 
 **Objetivo:** probar que **todas las combinaciones posibles de resultados de las condiciones** se invoquen al menos una vez. Se usan **tablas de verdad** para obtener la combinatoria de todos los resultados de todas las condiciones. Si se **eliminan las pruebas imposibles**, se logra la cobertura múltiple de las decisiones.
 
-Para el ejemplo de §8.2 (2 condiciones → 2² = 4 combinaciones), la tabla de verdad son exactamente los **cuatro casos** del material. Para `x > 1 && x < 10`, la combinación (F, F) es **imposible** y se elimina: quedan 3 casos.
+Para el ejemplo de la sección 8.2 (2 condiciones → 2² = 4 combinaciones), la tabla de verdad son exactamente los **cuatro casos** del material. Para `x > 1 && x < 10`, la combinación (F, F) es **imposible** y se elimina: quedan 3 casos.
 
 📚 *IFTS S3*
 
@@ -684,7 +684,7 @@ flowchart TB
 ```
 
 > - **Rama** subsume a **sentencia** (el único par de esta lista que está en el CTFL de nivel básico).
-> - **Condición** **no** subsume a decisión (ver §8.1).
+> - **Condición** **no** subsume a decisión (ver la sección 8.1).
 > - **MC/DC** (*Modified Condition/Decision Coverage*): cada condición debe demostrar que **afecta por sí sola** el resultado de la decisión. Requiere n + 1 casos para n condiciones, en lugar de 2ⁿ. Es obligatoria en software de aviación de máxima criticidad (norma DO-178C).
 > - Más cobertura = más casos = más costo: se elige según el **riesgo**.
 
@@ -727,7 +727,7 @@ Tiene **2 decisiones, 2 sentencias y 4 condiciones**. La cátedra insiste en un 
 > 2. **Condición múltiple:** la cobertura de condición múltiple exige todas las combinaciones de las condiciones **dentro de cada decisión**, no de todas las condiciones del programa juntas. Cada decisión tiene 2 condiciones (4 combinaciones), y las dos decisiones son **independientes**, así que alcanza con **4 casos** que combinen una fila de cada tabla: (V,V | V,V), (V,F | V,F), (F,V | F,V), (F,F | F,F). Los 16 casos serían todas las combinaciones de **las dos decisiones juntas**, algo que ningún criterio exige aquí. (El anexo además dibuja una tabla de verdad con 7 columnas, que no coincide con los 16 casos que anuncia.)
 > 3. **La advertencia sobre el crecimiento exponencial sigue siendo válida:** una **sola** decisión con *n* condiciones exige 2ⁿ casos, y por eso la técnica se reserva para código simple o muy crítico.
 
-**Verificación** con el mismo registro de §5.7:
+**Verificación** con el mismo registro de la sección 5.7:
 
 ```javascript
 function ejemplo1({ A, B, C, D }, r) {
@@ -756,16 +756,16 @@ Corregido con cortocircuito (3 casos)       → decisiones y condiciones complet
 > **Fortalezas:**
 > - Considera **toda la implementación** del software: facilita detectar defectos aun cuando la especificación es vaga, está desactualizada o incompleta.
 > - Permite **medir objetivamente** qué parte del código se ejercitó y **diseñar pruebas adicionales** para aumentar la cobertura y la confianza.
-> - Puede usarse en **prueba estática**: revisiones de código sin ejecutar, pseudocódigo u otra lógica de alto nivel modelable con un grafo de flujo (como la prueba de escritorio o el *walkthrough* de [05](05-pruebas-estaticas.md)).
+> - Puede usarse en **prueba estática**: revisiones de código sin ejecutar, pseudocódigo u otra lógica de alto nivel modelable con un grafo de flujo (como la prueba de escritorio o el *walkthrough* de [Pruebas estáticas](05-pruebas-estaticas.md)).
 >
-> **Debilidad:** si el software **no implementa** uno o más requisitos, la caja blanca **no puede detectar** esa omisión (falla 2, motivo 2 de §1.3).
+> **Debilidad:** si el software **no implementa** uno o más requisitos, la caja blanca **no puede detectar** esa omisión (falla 2, motivo 2 de la sección 1.3).
 >
 > **Medir cobertura de caja blanca sirve incluso con pruebas de caja negra:** se ejecutan los casos de caja negra con una herramienta de cobertura y se mira qué código quedó sin ejercitar. Eso indica **huecos en el diseño de pruebas** (o código muerto).
 >
 > **Cobertura en JavaScript (2026):**
 > - **Jest:** `npx jest --coverage` (informe de *Statements*, *Branches*, *Functions* y *Lines*; umbrales mínimos con `coverageThreshold` en la configuración).
 > - **Vitest:** `npx vitest run --coverage`.
-> - **Node.js:** `node --test --experimental-test-coverage` (sin dependencias, como en §5.6).
+> - **Node.js:** `node --test --experimental-test-coverage` (sin dependencias, como en la sección 5.6).
 > - **Cypress / Playwright:** con instrumentación (Istanbul) también se puede medir cobertura de las pruebas de interfaz.
 >
 > **Advertencia:** un umbral de cobertura alto es útil como **piso**, pero perseguir el 100% "porque sí" lleva a pruebas sin aserciones valiosas. **La cobertura mide qué se ejecutó, no qué se verificó.**
@@ -842,4 +842,4 @@ Con cortocircuito, en M1 y M2 la segunda condición no se evalúa (porque `esPre
 
 ---
 
-📚 **Fuentes de este archivo:** IFTS 29 — Semana 2 (§3 Estrategia de caja blanca, fallas 1 y 2) · IFTS 29 — Semana 3 (§1 a §9: diagramas de flujo, caso de la empresa potabilizadora de agua, repaso, métodos de caja blanca, camino básico, coberturas de sentencia, decisión, condición, decisión/condición y condición múltiple) · ISTQB CTFL v4.0 Programa de Estudio (ES) / v4.0.1, sección 4.3 · G. Myers, *The Art of Software Testing* · R. Pressman, *Ingeniería del Software* · Documentación de Node.js (`node:test`), Jest y Vitest
+📚 **Fuentes de este archivo:** IFTS 29 — Semana 2 (sección 3 Estrategia de caja blanca, fallas 1 y 2) · IFTS 29 — Semana 3 (secciones 1 a 9: diagramas de flujo, caso de la empresa potabilizadora de agua, repaso, métodos de caja blanca, camino básico, coberturas de sentencia, decisión, condición, decisión/condición y condición múltiple) · ISTQB CTFL v4.0 Programa de Estudio (ES) / v4.0.1, sección 4.3 · G. Myers, *The Art of Software Testing* · R. Pressman, *Ingeniería del Software* · Documentación de Node.js (`node:test`), Jest y Vitest

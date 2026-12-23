@@ -1,8 +1,8 @@
-# 07 · Técnicas de prueba de caja negra
+# Técnicas de prueba de caja negra
 
 > **Capítulo CTFL:** 4.1 — Visión general de las técnicas de prueba · 4.2 — Técnicas de prueba de caja negra (FL-4.1.1, FL-4.2.1 a FL-4.2.4)
-> **Fuentes:** Talento Tech Clase 6 y Clase 7 (completas) · IFTS 29 Semana 2 (§1, §2, §7 a §10 y §12) · Programa de estudio CTFL v4.0 (ES) / v4.0.1
-> **Convenciones:** ver [00-indice-y-guia.md](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
+> **Fuentes:** Talento Tech Clase 6 y Clase 7 (completas) · IFTS 29 Semana 2 (secciones 1, 2, 7 a 10 y 12) · Programa de estudio CTFL v4.0 (ES) / v4.0.1
+> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 ---
 
@@ -34,7 +34,7 @@
 
 La estrategia de **caja negra** ve al programa como una caja cerrada: el comportamiento interno y la estructura **no importan**. Se concentra en encontrar **las circunstancias en las que el software no se comporta según su especificación**. Los datos de entrada de los casos de prueba se derivan **únicamente de la especificación de requisitos**, sin la ventaja de conocer la estructura interna del programa.
 
-📚 *IFTS S2* · Ver también [04-niveles-y-tipos-de-prueba.md](04-niveles-y-tipos-de-prueba.md) §4.1
+📚 *IFTS S2* · Ver también [Niveles y tipos](04-niveles-y-tipos-de-prueba.md), sección 4.1
 
 ### 1.2 La prueba exhaustiva de entradas es imposible
 
@@ -79,10 +79,10 @@ Con estas técnicas no probamos a ciegas: apuntamos el láser a las zonas donde 
 > | Categoría | Se basa en | Ejemplos (CTFL) | Archivo |
 > |---|---|---|---|
 > | **Caja negra** (basadas en la especificación) | El **comportamiento especificado** del objeto de prueba, sin mirar su estructura interna. Los casos siguen sirviendo aunque cambie la implementación, mientras no cambie el comportamiento | Partición de equivalencia, análisis de valores frontera, tablas de decisión, transición de estado | Este archivo |
-> | **Caja blanca** (basadas en la estructura) | La **estructura interna** y el procesamiento del objeto de prueba. Los casos dependen del diseño del software, por lo que solo pueden crearse después del diseño o la implementación | Prueba de sentencia, prueba de rama | [08](08-tecnicas-caja-blanca.md) |
-> | **Basadas en la experiencia** | El **conocimiento y la experiencia** de los probadores | Predicción de errores, prueba exploratoria, prueba basada en listas de comprobación | [09](09-tecnicas-basadas-en-experiencia.md) |
+> | **Caja blanca** (basadas en la estructura) | La **estructura interna** y el procesamiento del objeto de prueba. Los casos dependen del diseño del software, por lo que solo pueden crearse después del diseño o la implementación | Prueba de sentencia, prueba de rama | [Caja blanca](08-tecnicas-caja-blanca.md) |
+> | **Basadas en la experiencia** | El **conocimiento y la experiencia** de los probadores | Predicción de errores, prueba exploratoria, prueba basada en listas de comprobación | [Basadas en la experiencia](09-tecnicas-basadas-en-experiencia.md) |
 >
-> Todas ayudan a definir **condiciones de prueba**, **elementos de cobertura** (lo que se cuenta para medir la cobertura) y **datos de prueba**. Ninguna por sí sola es suficiente: se combinan (§7).
+> Todas ayudan a definir **condiciones de prueba**, **elementos de cobertura** (lo que se cuenta para medir la cobertura) y **datos de prueba**. Ninguna por sí sola es suficiente: se combinan (sección 7).
 
 ---
 
@@ -120,7 +120,7 @@ Las dos consideraciones forman el método: **la segunda** se usa para definir el
 
 **Ejemplo de una clase de equivalencia:** en el programa que valida un número del 1 al 10, una clase sería "cualquier número entero mayor o igual a 1 y menor o igual a 10". Si probar el número 2 no revela errores, es poco probable que probar el 5 los revele: **nuestro tiempo vale más invertido en otras clases**.
 
-Este método es ampliamente superior a elegir casos al azar, pero tiene un problema: **no necesariamente prueba los escenarios con mayor rendimiento de errores** (los bordes). Por eso se complementa con el análisis de valores frontera (§3).
+Este método es ampliamente superior a elegir casos al azar, pero tiene un problema: **no necesariamente prueba los escenarios con mayor rendimiento de errores** (los bordes). Por eso se complementa con el análisis de valores frontera (sección 3).
 
 📚 *IFTS S2*
 
@@ -170,7 +170,7 @@ El proceso es el siguiente *(IFTS S2)*:
 
 Los casos se escriben **agnósticos a la tecnología**: no importa si una selección es un *combobox* o un autocompletado; nos interesa qué esperamos del software a partir de ciertas entradas, no cómo está implementado.
 
-**Campos de cada caso de prueba** (detalle completo en [10-casos-de-prueba.md](10-casos-de-prueba.md)):
+**Campos de cada caso de prueba** (detalle completo en [Casos de prueba](10-casos-de-prueba.md)):
 
 - **Nombre único:** identifica el caso fácilmente y es representativo. Ejemplo: *"Compra de artículos exitosa utilizando tarjeta de crédito sin observaciones"*.
 - **Precondiciones:** el contexto necesario para ejecutar la prueba, derivado de la especificación. Comunes: fecha de ejecución, artículos precargados con toda su información (nombre, precio, modelo), usuario existente y logueado con permisos específicos, seleccionables cargados.
@@ -208,7 +208,7 @@ El material afirma que con esos valores "cubriste el 100% de la lógica de ese c
 
 ### 2.6 Ejemplo completo: estadística de consumos de agua
 
-Resolución de la cátedra (anexo "Ejemplos de metodología de equivalencias", ejemplo 2) para la historia de usuario de la empresa potabilizadora de agua ([06-requisitos-e-historias-de-usuario.md](06-requisitos-e-historias-de-usuario.md) §2.2), con las correcciones y el completado necesarios para que sea una resolución modelo.
+Resolución de la cátedra (anexo "Ejemplos de metodología de equivalencias", ejemplo 2) para la historia de usuario de la empresa potabilizadora de agua ([Requisitos e historias](06-requisitos-e-historias-de-usuario.md), sección 2.2), con las correcciones y el completado necesarios para que sea una resolución modelo.
 
 **Especificación (notas de la historia):** el Responsable de Medición genera reportes estadísticos de consumo por período, zona y localidad (nota 1). La salida muestra los m³ por período, zona y localidad (nota 2). El período no puede ser nulo (nota 3). Localidad y Zona pueden quedar vacías: se consideran todas (nota 4). El reporte se descarga en PDF, XLS o XLSX (nota 5).
 
@@ -236,9 +236,9 @@ La cátedra señala que las únicas clases con **valores límite** son las del p
 | 4 | Estadística para un período SIN consumos | **No** hay consumos en enero de 2017; perfil Responsable de Medición | Período 01/01/2017–31/01/2017; sin localidad; "Generar reporte" | Muestra el reporte estadístico **vacío** | 1, 6, 9, 11, 15 |
 
 > 🔄 **Correcciones respecto del original:**
-> 1. **Las clases inválidas no tenían casos.** Los cuatro casos originales cubren solo clases válidas: las clases 2, 3, 4, 7, 10, 12 y 13 (y las salidas 16 a 20) quedaban sin probar. Abajo se completan, **una clase inválida por caso** (§2.4).
+> 1. **Las clases inválidas no tenían casos.** Los cuatro casos originales cubren solo clases válidas: las clases 2, 3, 4, 7, 10, 12 y 13 (y las salidas 16 a 20) quedaban sin probar. Abajo se completan, **una clase inválida por caso** (sección 2.4).
 > 2. **Faltaba la salida de los perfiles inválidos.** Las clases 12 y 13 no tienen una clase de salida asociada. Se agregan **(21) acceso denegado** y **(22) redirección al inicio de sesión**.
-> 3. **Frontera ambigua del período.** La clase 1 dice "inicio **menor** a fin" y "ambas **menores** a la fecha del sistema", pero el pseudocódigo de la misma historia (Semana 3, ver [08](08-tecnicas-caja-blanca.md) §5) valida `inicio <= fin` e `inicio <= fecha actual`. ¿Un período de un solo día (inicio = fin) es válido? ¿Y uno que empieza hoy? Es una **pregunta para el cliente**; mientras tanto se toma como referencia el pseudocódigo (`<=`). Además, el pseudocódigo **no valida la fecha de fin contra la fecha actual**, aunque la clase 1 lo exige: otra discrepancia para consultar.
+> 3. **Frontera ambigua del período.** La clase 1 dice "inicio **menor** a fin" y "ambas **menores** a la fecha del sistema", pero el pseudocódigo de la misma historia (Semana 3, ver [Caja blanca](08-tecnicas-caja-blanca.md), sección 5) valida `inicio <= fin` e `inicio <= fecha actual`. ¿Un período de un solo día (inicio = fin) es válido? ¿Y uno que empieza hoy? Es una **pregunta para el cliente**; mientras tanto se toma como referencia el pseudocódigo (`<=`). Además, el pseudocódigo **no valida la fecha de fin contra la fecha actual**, aunque la clase 1 lo exige: otra discrepancia para consultar.
 > 4. **Detalles del caso 1:** en el original, el caso se llama "enero de 2017" pero usa el período 01/01/2017–**02/01/2017** (dos días). Se unificó con los demás (todo enero). En los casos originales, además, la numeración de los resultados esperados no coincide con la de los pasos.
 > 5. **Nota 5 sin modelar:** los formatos de descarga (PDF, XLS, XLSX) no tienen clases. Se agregan como ampliación.
 
@@ -254,11 +254,11 @@ La cátedra señala que las únicas clases con **valores límite** son las del p
 | 10 | Enero 2017 | Capital | Centro | **Lecturista** | (12) | (21) Acceso denegado |
 | 11 | Enero 2017 | Capital | Centro | **Sin sesión** | (13) | (22) Redirige al inicio de sesión |
 
-> 📌 **Ampliación — formatos de descarga (nota 5).** Clases válidas: (23) PDF, (24) XLS, (25) XLSX. Clase inválida: (26) cualquier otro formato. Se separan las tres válidas por el consejo 3 de §2.3: cada formato genera un archivo distinto y puede fallar por separado. Basta con que los casos 1, 2 y 3 descarguen en PDF, XLS y XLSX respectivamente, más un caso 12 que intente otro formato (por ejemplo, CSV), que no debería ofrecerse.
+> 📌 **Ampliación — formatos de descarga (nota 5).** Clases válidas: (23) PDF, (24) XLS, (25) XLSX. Clase inválida: (26) cualquier otro formato. Se separan las tres válidas por el consejo 3 de la sección 2.3: cada formato genera un archivo distinto y puede fallar por separado. Basta con que los casos 1, 2 y 3 descarguen en PDF, XLS y XLSX respectivamente, más un caso 12 que intente otro formato (por ejemplo, CSV), que no debería ofrecerse.
 >
 > **Otra pregunta que surge del análisis:** ¿qué pasa con una zona que **existe** pero pertenece a **otra** localidad? La especificación no lo dice: es una pregunta para el Product Owner (otro aporte de la prueba temprana).
 
-**Resultado:** con 11 casos (12 con la ampliación) se cubre el 100 % de las particiones identificadas. Las **pruebas de usuario** de la historia ([06](06-requisitos-e-historias-de-usuario.md) §10) quedan todas cubiertas: período existente para una zona y localidad (caso 1), todas las zonas y localidades (caso 3), período futuro (caso 6), sin sesión de Responsable de Medición (casos 10 y 11), período sin consumos (caso 4) y localidad inexistente (caso 9).
+**Resultado:** con 11 casos (12 con la ampliación) se cubre el 100 % de las particiones identificadas. Las **pruebas de usuario** de la historia ([Requisitos e historias](06-requisitos-e-historias-de-usuario.md), sección 10) quedan todas cubiertas: período existente para una zona y localidad (caso 1), todas las zonas y localidades (caso 3), período futuro (caso 6), sin sesión de Responsable de Medición (casos 10 y 11), período sin consumos (caso 4) y localidad inexistente (caso 9).
 
 📚 *IFTS S2 · anexo "Ejemplos de metodología de equivalencias"*
 
@@ -331,7 +331,7 @@ El anexo también propone una **solución alternativa** más compacta, que **com
 > 5. **Enmascaramiento.** `DIMENSION 1234567` prueba **a la vez** "más de 6 caracteres" (3) y "no empieza con una letra" (8): si el sistema lo rechaza, no se sabe por qué. Se separa en los casos 7 y 9.
 > 6. **Casos incompletos.** `DIMENSION 8` y `DIMENSION 1234567` no tienen lista de dimensiones, lo que agrega un segundo motivo de rechazo. Los casos corregidos solo rompen **una** regla cada uno.
 
-> 📌 **Valores frontera para completar el análisis** (§3): nombre de **1 y 6** caracteres (válidos) y de **7** (inválido, caso 7); **1 y 7** dimensiones (válidos) y **0 y 8** (inválidos, casos 10 y 11); constantes **−65534 y 65535** (válidas) y **−65535 y 65536** (inválidas, casos 16 y 17); límite inferior **igual** al superior (válido, caso 4) y **una unidad mayor** (inválido, por ejemplo `A(7:6)`). Myers agrega también casos con **varios descriptores** en la misma sentencia (`DIMENSION A(2), B(3)`), una condición que el anexo no modela.
+> 📌 **Valores frontera para completar el análisis** (sección 3): nombre de **1 y 6** caracteres (válidos) y de **7** (inválido, caso 7); **1 y 7** dimensiones (válidos) y **0 y 8** (inválidos, casos 10 y 11); constantes **−65534 y 65535** (válidas) y **−65535 y 65536** (inválidas, casos 16 y 17); límite inferior **igual** al superior (válido, caso 4) y **una unidad mayor** (inválido, por ejemplo `A(7:6)`). Myers agrega también casos con **varios descriptores** en la misma sentencia (`DIMENSION A(2), B(3)`), una condición que el anexo no modela.
 
 📚 *IFTS S2 · anexo "Ejemplos de metodología de equivalencias" · Myers, G. (2011), cap. 4*
 
@@ -341,7 +341,7 @@ El anexo también propone una **solución alternativa** más compacta, que **com
 > - Las particiones pueden identificarse para **cualquier elemento** relacionado con el objeto de prueba: entradas, salidas, valores de configuración, valores internos, tiempos y parámetros de interfaz. Pueden ser **continuas o discretas, ordenadas o no, finitas o infinitas**.
 > - **Las particiones no deben solaparse** y no deben ser conjuntos vacíos.
 > - **Elementos de cobertura:** las particiones. **Cobertura EP** = particiones ejercitadas por al menos un caso / particiones identificadas × 100%.
-> - Con **varios conjuntos de particiones** (por ejemplo, varios campos), la forma más simple de cobertura es ***each choice*** (**cada opción**): cada partición de cada conjunto se ejercita al menos una vez, **sin** exigir combinaciones entre conjuntos. Los ejemplos de §2.6 y §2.7 logran cobertura *each choice*.
+> - Con **varios conjuntos de particiones** (por ejemplo, varios campos), la forma más simple de cobertura es ***each choice*** (**cada opción**): cada partición de cada conjunto se ejercita al menos una vez, **sin** exigir combinaciones entre conjuntos. Los ejemplos de las secciones 2.6 y 2.7 logran cobertura *each choice*.
 > - **Valores representativos:** cualquier valor de la partición sirve, aunque en la práctica conviene uno "típico" del medio.
 > - **Advertencia de examen:** las particiones inválidas se prueban **de a una por caso**, por el enmascaramiento de errores.
 
@@ -399,7 +399,7 @@ Es difícil dar una "receta" para el BVA: requiere **creatividad** y especializa
 
 Es una técnica **extremadamente simple y muy fácil de usar mal**: las condiciones límite son muchas veces **sutiles** y requieren atención y tiempo de análisis. Para especificar los casos se usa el mismo formato que en EP (nombre único, precondiciones, pasos, resultados esperados).
 
-> Los dos ejemplos del anexo de la cátedra sobre valores límite están desarrollados en esta base: el programa **MTEST** en §3.7 y la empresa potabilizadora de agua en §3.6.
+> Los dos ejemplos del anexo de la cátedra sobre valores límite están desarrollados en esta base: el programa **MTEST** en la sección 3.7 y la empresa potabilizadora de agua en la sección 3.6.
 
 ### 3.3 BVA de dos y de tres valores
 
@@ -463,7 +463,7 @@ Con apenas 8 pruebas calculadas, tenemos una **certeza muy alta** sobre la robus
 
 ### 3.6 Ejemplo: fronteras en la estadística de consumos de agua
 
-> 📌 **Ampliación.** Continuación del ejemplo de §2.6. El anexo de la cátedra sobre valores límite repite la tabla de clases de equivalencia del caso del agua y señala que los límites están en el **período** y en el **reporte**, pero no llega a definirlos. Esta tabla los completa. Fecha actual supuesta: **15/04/2026**; para las fronteras del período se toma la regla del pseudocódigo (`inicio <= fin` e `inicio <= hoy`, ver §2.6, corrección 3).
+> 📌 **Ampliación.** Continuación del ejemplo de la sección 2.6. El anexo de la cátedra sobre valores límite repite la tabla de clases de equivalencia del caso del agua y señala que los límites están en el **período** y en el **reporte**, pero no llega a definirlos. Esta tabla los completa. Fecha actual supuesta: **15/04/2026**; para las fronteras del período se toma la regla del pseudocódigo (`inicio <= fin` e `inicio <= hoy`, ver la sección 2.6, corrección 3).
 
 | Frontera | Valores a probar | Resultado esperado |
 |---|---|---|
@@ -534,7 +534,7 @@ Primer ejemplo del anexo de la cátedra sobre valores límite, tomado de Myers. 
 >
 > 📌 **Valores frontera que faltan:** título de **81 caracteres** (el registro admite hasta 80) y cantidad de preguntas **1000**, que no entra en un campo de 3 dígitos: ¿qué hace el sistema si lo recibe? Son las vecinas inválidas de los casos 4 y 9.
 
-Las preguntas de **predicción de errores** que la cátedra agrega sobre MTEST (respuestas en blanco, registros mezclados, legajos duplicados, mediana con cantidad par o impar) están en [09-tecnicas-basadas-en-experiencia.md](09-tecnicas-basadas-en-experiencia.md) §2.2.
+Las preguntas de **predicción de errores** que la cátedra agrega sobre MTEST (respuestas en blanco, registros mezclados, legajos duplicados, mediana con cantidad par o impar) están en [Basadas en la experiencia](09-tecnicas-basadas-en-experiencia.md), sección 2.2.
 
 📚 *IFTS S2 · anexo "Ejemplos de metodología de análisis de valores límite" · Myers, G. (2011), cap. 4*
 
@@ -762,7 +762,7 @@ El material describe este método **brevemente**, porque no se espera que un té
 
 📚 *IFTS S2*
 
-> 📌 **Relación con lo que sí está en el CTFL.** El grafo causa-efecto es una forma de **llegar a una tabla de decisión** cuando la lógica es compleja: el resultado final es la misma tabla de §4. Si dominás tablas de decisión, ya tenés lo esencial. Hoy, para muchas condiciones combinadas, también se usan técnicas **combinatorias** como la **prueba por pares** (*pairwise testing*), que asegura que cada par de valores de dos parámetros aparezca al menos una vez, con herramientas como PICT (Microsoft). Esta técnica tampoco está en el CTFL v4.0 de nivel básico (está en el nivel avanzado de *Test Analyst*).
+> 📌 **Relación con lo que sí está en el CTFL.** El grafo causa-efecto es una forma de **llegar a una tabla de decisión** cuando la lógica es compleja: el resultado final es la misma tabla de la sección 4. Si dominás tablas de decisión, ya tenés lo esencial. Hoy, para muchas condiciones combinadas, también se usan técnicas **combinatorias** como la **prueba por pares** (*pairwise testing*), que asegura que cada par de valores de dos parámetros aparezca al menos una vez, con herramientas como PICT (Microsoft). Esta técnica tampoco está en el CTFL v4.0 de nivel básico (está en el nivel avanzado de *Test Analyst*).
 
 ---
 
@@ -774,8 +774,8 @@ Una estrategia razonable *(IFTS S2)*:
 
 1. **Para cualquier evento, usar análisis de valores frontera**, sobre entradas **y** salidas.
 2. **Identificar las clases de equivalencia** válidas e inválidas de entradas y salidas, **complementando** los casos ya encontrados.
-3. **Usar la predicción de errores** para agregar casos que surjan del sentido común y no se hayan encontrado aún (ver [09-tecnicas-basadas-en-experiencia.md](09-tecnicas-basadas-en-experiencia.md)).
-4. **Examinar la lógica del programa con técnicas de caja blanca** (ver [08-tecnicas-caja-blanca.md](08-tecnicas-caja-blanca.md)).
+3. **Usar la predicción de errores** para agregar casos que surjan del sentido común y no se hayan encontrado aún (ver [Basadas en la experiencia](09-tecnicas-basadas-en-experiencia.md)).
+4. **Examinar la lógica del programa con técnicas de caja blanca** (ver [Caja blanca](08-tecnicas-caja-blanca.md)).
 
 Usar esta estrategia **no garantiza** un programa libre de errores, pero representa un **compromiso razonable** en cuanto a cantidad y gravedad de defectos. También representa muchísimo trabajo duro, pero nadie dijo que hacer software fuera fácil.
 
@@ -873,7 +873,7 @@ Usar esta estrategia **no garantiza** un programa libre de errores, pero represe
 
 **Por qué es suficiente:** 8 valores cubren el **100% de las 4 particiones** y el **100% de las fronteras** con BVA de 3 valores sobre la partición válida. Probar las 17 longitudes de 0 a 16 no agregaría información.
 
-> **Verificación del lado del servidor:** si el campo HTML tiene `maxlength="16"`, el caso de 17 caracteres desde la interfaz solo prueba el navegador. Hay que repetirlo **contra la API** (por ejemplo, con Postman, ver [15-testing-de-apis.md](15-testing-de-apis.md)) para confirmar que el servidor también valida.
+> **Verificación del lado del servidor:** si el campo HTML tiene `maxlength="16"`, el caso de 17 caracteres desde la interfaz solo prueba el navegador. Hay que repetirlo **contra la API** (por ejemplo, con Postman, ver [APIs y Postman](15-testing-de-apis.md)) para confirmar que el servidor también valida.
 
 ---
 
@@ -930,7 +930,7 @@ Usar esta estrategia **no garantiza** un programa libre de errores, pero represe
 
 ## 11. Ejercicio resuelto: TP1 de la cursada (login con intentos y menú de películas)
 
-> **Origen:** Trabajo Práctico N.° 1 de Metodología de Pruebas de Sistemas (IFTS 29). Se presenta la resolución entregada por un estudiante (anonimizada), **corregida** para que sirva como resolución modelo. La versión ejecutable en JavaScript, con 42 pruebas automatizadas, está en [`ejemplos/tp1-login-peliculas/`](../ejemplos/tp1-login-peliculas.md).
+> **Origen:** Trabajo Práctico N.° 1 de Metodología de Pruebas de Sistemas (IFTS 29). Se presenta la resolución entregada por un estudiante (anonimizada), **corregida** para que sirva como resolución modelo.
 
 ### 11.1 Consigna (enunciado técnico)
 
@@ -946,7 +946,7 @@ Desarrollar en **PSeInt** el pseudocódigo de un algoritmo y aplicarle **pruebas
 
 La resolución primero enumera los **requisitos**: pedir usuario y contraseña; validarlos (correctos → menú; incorrectos → restar un intento, máximo 3); opción "visualizar listas" → mostrar los arreglos; opción "salir" → terminar; intentos agotados → informar que no se pudo iniciar sesión.
 
-Luego los expresa como **historias de usuario con pruebas de usuario** (el formato de la Semana 2, ver [06](06-requisitos-e-historias-de-usuario.md) §10):
+Luego los expresa como **historias de usuario con pruebas de usuario** (el formato de la Semana 2, ver [Requisitos e historias](06-requisitos-e-historias-de-usuario.md), sección 10):
 
 | Historia | Pruebas de usuario (resumen) |
 |---|---|
@@ -1001,7 +1001,7 @@ Luego los expresa como **historias de usuario con pruebas de usuario** (el forma
 
 > 🔄 **Lo que se corrigió y por qué:**
 > 1. **El programa no volvía al menú.** La consigna pide que **siempre vuelva al menú inicial**, pero el pseudocódigo mostraba la lista (o el error) y terminaba. Es un **defecto** respecto del requisito.
-> 2. **Las pruebas se adaptaron a la implementación.** Varias pruebas de usuario esperaban que "el sistema finalice su ejecución" ante una opción o categoría inválida, y una historia lo agregaba como nota ("finalizando su ejecución"). Es un error conceptual importante: **el resultado esperado sale del requisito (la base de prueba), no de lo que hace el código**. Si la prueba se escribe mirando el código, el defecto queda "aprobado". Corregido en §11.2 y en los casos CP07, CP09 y CP10.
+> 2. **Las pruebas se adaptaron a la implementación.** Varias pruebas de usuario esperaban que "el sistema finalice su ejecución" ante una opción o categoría inválida, y una historia lo agregaba como nota ("finalizando su ejecución"). Es un error conceptual importante: **el resultado esperado sale del requisito (la base de prueba), no de lo que hace el código**. Si la prueba se escribe mirando el código, el defecto queda "aprobado". Corregido en la sección 11.2 y en los casos CP07, CP09 y CP10.
 > 3. **Clases de salida mal planteadas.** El original tenía clases de salida inválidas como "no mostrar películas o mostrar una categoría incorrecta" o "no finalizar correctamente". Eso no es una **clase de equivalencia**, sino la descripción de un **fallo**. Las clases de salida inválidas son las **respuestas de error que el sistema debe dar** (17, 18, 20, 22).
 > 4. **"Intentos restantes" no es una entrada del usuario.** El original la modelaba como entrada con la clase válida "1 ≤ intentos ≤ 3". El usuario no ingresa los intentos: es un **estado interno**. Se modeló como "número de intento" y sus salidas (17 y 18).
 > 5. **Casos con datos ambiguos.** CP05 decía "categoría 1, 2 o 3" y CP08 usaba "[CATEGORÍA]" genérica. Un caso de prueba debe tener **datos concretos** para que cualquiera lo ejecute igual. Se separó en casos con datos explícitos (CP05 y CP08).
@@ -1104,7 +1104,7 @@ FinAlgoritmo
 La versión ejecutable separa la **lógica** (funciones puras, que se prueban con pruebas unitarias) de la **entrada y salida** (inyectada, para probar el flujo completo sin una persona escribiendo). El núcleo, con el bucle que **vuelve siempre al menú**:
 
 ```javascript
-// ejemplos/tp1-login-peliculas/src/app.js (extracto)
+// src/app.js (extracto)
 async function ejecutarPrograma({ leer, escribir }, opcionesLogin) {
   const login = crearControlDeLogin(opcionesLogin);
 
@@ -1149,7 +1149,7 @@ test('tres logins fallidos: bloquea y termina sin mostrar el menú', async () =>
 });
 ```
 
-Cada caso de §11.4 tiene su prueba automatizada (tabla de correspondencia en el `README.md` del ejemplo). Las 42 pruebas se ejecutaron y **pasan**.
+Cada caso de la sección 11.4 tiene su prueba automatizada (tabla de correspondencia en el `README.md` del ejemplo). Las 42 pruebas se ejecutaron y **pasan**.
 
 ---
 
@@ -1165,4 +1165,4 @@ Cada caso de §11.4 tiene su prueba automatizada (tabla de correspondencia en el
 
 ---
 
-📚 **Fuentes de este archivo:** Talento Tech — Clase 6 (completa: fuerza bruta vs. estrategia, fundamento, EP, BVA, fronteras no numéricas, estrategia combinada, preguntas, ejercicio) y Clase 7 (completa: semáforo, tablas de decisión, préstamo, equipaje, transición de estados, documento, preguntas, ejercicio) · IFTS 29 — Semana 2 (§1 Estrategias, §2 Caja negra y prueba exhaustiva de entradas, §7 Métodos de caja negra, §8 Clases de equivalencia, §9 Valores límite, §10 Grafos causa-efecto, §12 Combinar métodos) · ISTQB CTFL v4.0 Programa de Estudio (ES) / v4.0.1, secciones 4.1 y 4.2
+📚 **Fuentes de este archivo:** Talento Tech — Clase 6 (completa: fuerza bruta vs. estrategia, fundamento, EP, BVA, fronteras no numéricas, estrategia combinada, preguntas, ejercicio) y Clase 7 (completa: semáforo, tablas de decisión, préstamo, equipaje, transición de estados, documento, preguntas, ejercicio) · IFTS 29 — Semana 2 (sección 1 Estrategias, sección 2 Caja negra y prueba exhaustiva de entradas, sección 7 Métodos de caja negra, sección 8 Clases de equivalencia, sección 9 Valores límite, sección 10 Grafos causa-efecto, sección 12 Combinar métodos) · ISTQB CTFL v4.0 Programa de Estudio (ES) / v4.0.1, secciones 4.1 y 4.2

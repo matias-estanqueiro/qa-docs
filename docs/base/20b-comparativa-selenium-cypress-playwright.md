@@ -1,14 +1,14 @@
-# 20b · Comparativa: Selenium, Cypress y Playwright
+# Comparativa: Selenium, Cypress y Playwright
 
-> **Capítulo CTFL:** ⚠️ fuera del CTFL (herramientas concretas). Se relaciona con la **selección de herramientas** y los beneficios y riesgos de la automatización (FL-6.2.1, ver [16](16-fundamentos-automatizacion.md)).
-> **Fuentes:** 📌 **ampliación** (no proviene de las cursadas): documentación oficial de [Selenium](https://www.selenium.dev/documentation/), [Cypress](https://docs.cypress.io) y [Playwright](https://playwright.dev). Complementa [19](19-selenium-webdriver.md) y [20](20-cypress.md).
-> **Convenciones:** ver [00-indice-y-guia.md](00-indice-y-guia.md).
+> **Capítulo CTFL:** ⚠️ fuera del CTFL (herramientas concretas). Se relaciona con la **selección de herramientas** y los beneficios y riesgos de la automatización (FL-6.2.1, ver [Fundamentos de automatización](16-fundamentos-automatizacion.md)).
+> **Fuentes:** 📌 **ampliación** (no proviene de las cursadas): documentación oficial de [Selenium](https://www.selenium.dev/documentation/), [Cypress](https://docs.cypress.io) y [Playwright](https://playwright.dev). Complementa [Selenium WebDriver](19-selenium-webdriver.md) y [Cypress](20-cypress.md).
+> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md).
 
 ---
 
 ## 1. Por qué este archivo
 
-El material del IFTS enseña **Selenium** y **Cypress**, y compara ambos desde el punto de vista de Cypress ([20](20-cypress.md) §2). Desde 2020 se sumó con fuerza un tercer protagonista, **Playwright** (creado por Microsoft por parte del equipo que antes hizo Puppeteer en Google), que hoy es una de las herramientas de automatización web más elegidas para proyectos nuevos. Conocer las tres permite **elegir con criterio** y entender las ofertas laborales, donde aparecen las tres.
+El material del IFTS enseña **Selenium** y **Cypress**, y compara ambos desde el punto de vista de Cypress ([Cypress](20-cypress.md), sección 2). Desde 2020 se sumó con fuerza un tercer protagonista, **Playwright** (creado por Microsoft por parte del equipo que antes hizo Puppeteer en Google), que hoy es una de las herramientas de automatización web más elegidas para proyectos nuevos. Conocer las tres permite **elegir con criterio** y entender las ofertas laborales, donde aparecen las tres.
 
 ---
 
@@ -44,7 +44,7 @@ El material del IFTS enseña **Selenium** y **Cypress**, y compara ambos desde e
 | Proyecto **nuevo**, se busca velocidad, paralelismo gratuito, **varias pestañas** o dominios, y cobertura de **WebKit** | **Playwright** | Esperas automáticas, *workers*, Trace Viewer, tres motores |
 | Ya hay una *suite* grande y estable en una herramienta | **La que ya está** | Migrar tiene un costo alto; se migra solo si hay un problema concreto que la herramienta actual no resuelve |
 
-> **Lo que no cambia con la herramienta:** el **diseño de las pruebas** (técnicas de [07](07-tecnicas-caja-negra.md)–[09](09-tecnicas-basadas-en-experiencia.md)), la **pirámide** (pocas pruebas de interfaz, muchas de API y unitarias), los **localizadores estables**, el patrón **Page Object**, los **datos controlados** y la gestión de la **intermitencia**. Quien domina esos principios con una herramienta aprende otra en semanas.
+> **Lo que no cambia con la herramienta:** el **diseño de las pruebas** (técnicas de [Caja negra](07-tecnicas-caja-negra.md)–[Basadas en la experiencia](09-tecnicas-basadas-en-experiencia.md)), la **pirámide** (pocas pruebas de interfaz, muchas de API y unitarias), los **localizadores estables**, el patrón **Page Object**, los **datos controlados** y la gestión de la **intermitencia**. Quien domina esos principios con una herramienta aprende otra en semanas.
 
 ---
 
@@ -52,7 +52,7 @@ El material del IFTS enseña **Selenium** y **Cypress**, y compara ambos desde e
 
 El caso: en el formulario de ejemplo de Selenium (`https://www.selenium.dev/selenium/web/web-form.html`), escribir un texto, enviar y verificar el mensaje "Received!".
 
-**Selenium WebDriver (JavaScript + Jest)** — ver [19](19-selenium-webdriver.md) §3.1:
+**Selenium WebDriver (JavaScript + Jest)** — ver [Selenium WebDriver](19-selenium-webdriver.md), sección 3.1:
 
 ```javascript
 const { Builder, Browser, By, until } = require('selenium-webdriver');
@@ -71,7 +71,7 @@ test('enviar el formulario muestra "Received!"', async () => {
 }, 30000);
 ```
 
-**Cypress** — ver [20](20-cypress.md):
+**Cypress** — ver [Cypress](20-cypress.md):
 
 ```javascript
 it('enviar el formulario muestra "Received!"', () => {

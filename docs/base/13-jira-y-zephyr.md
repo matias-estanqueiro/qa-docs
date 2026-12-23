@@ -1,8 +1,8 @@
-# 13 · Herramientas de gestión: Jira y Zephyr
+# Herramientas de gestión: Jira y Zephyr
 
 > **Capítulo CTFL:** 6.1 — Herramientas de apoyo a la prueba (herramientas de gestión) · relacionado con 1.4.4 (trazabilidad) y 5.5 (gestión de defectos)
 > **Fuentes:** Talento Tech Clase 10 (completa) · Documentación de Atlassian y SmartBear (verificada en noviembre de 2026)
-> **Convenciones:** ver [00-indice-y-guia.md](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
+> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 ---
 
@@ -20,7 +20,7 @@
 | FL-6.1.1 | K2 | Explicar cómo los distintos tipos de herramientas de prueba apoyan la prueba |
 | FL-1.4.4 | K2 | Explicar el valor de mantener la trazabilidad |
 
-> El CTFL **no evalúa herramientas específicas** (no hay preguntas sobre Jira o Zephyr). Sí evalúa los **tipos** de herramientas y para qué sirven (ver §7).
+> El CTFL **no evalúa herramientas específicas** (no hay preguntas sobre Jira o Zephyr). Sí evalúa los **tipos** de herramientas y para qué sirven (ver la sección 7).
 
 ---
 
@@ -51,7 +51,7 @@ Imaginá la sala de control de una misión espacial. En las paredes, pantallas g
 
 > 🔄 **Actualización — de "issue" a "work item".** Desde 2025, Atlassian reemplazó en **Jira Cloud** el término *issue* por ***work item*** (elemento de trabajo) y *issue type* por ***work type***. La funcionalidad es la misma; en Jira Data Center (instalado en servidores propios) y en mucha documentación y avisos laborales se sigue usando *issue*. En español la interfaz muestra "elemento de trabajo"; en la práctica, todo el mundo sigue diciendo "ticket".
 >
-> 🔄 **Precisión sobre el flujo de trabajo.** El material dice que el *workflow* de Jira son "exactamente los estados del ciclo de vida del defecto según el ISTQB". El CTFL **no** define un flujo de estados obligatorio: cada organización configura el suyo en Jira. Lo que el CTFL pide es que **exista** un proceso de gestión de defectos (ver [12](12-gestion-de-defectos.md) §2).
+> 🔄 **Precisión sobre el flujo de trabajo.** El material dice que el *workflow* de Jira son "exactamente los estados del ciclo de vida del defecto según el ISTQB". El CTFL **no** define un flujo de estados obligatorio: cada organización configura el suyo en Jira. Lo que el CTFL pide es que **exista** un proceso de gestión de defectos (ver [Gestión de defectos](12-gestion-de-defectos.md), sección 2).
 
 ### 2.1 Tipos de ticket (*work types*)
 
@@ -82,7 +82,7 @@ Jira no es solo para QA:
 
 📚 *TT C10*
 
-> 🔄 **Precisión.** El material dice que usar herramientas de gestión como Jira "es un estándar oficial del ISTQB". El ISTQB **no** estandariza herramientas ni recomienda productos: describe **tipos** de herramientas y sus beneficios y riesgos (ver §7). Jira es un estándar **de facto** de la industria, no del ISTQB.
+> 🔄 **Precisión.** El material dice que usar herramientas de gestión como Jira "es un estándar oficial del ISTQB". El ISTQB **no** estandariza herramientas ni recomienda productos: describe **tipos** de herramientas y sus beneficios y riesgos (ver la sección 7). Jira es un estándar **de facto** de la industria, no del ISTQB.
 
 ---
 
@@ -115,9 +115,9 @@ flowchart TD
 | 7 | Sub-task | TC-01.5: Verificar Prevención de Envío con Campos Vacíos | Validación nativa de HTML5. | 2 |
 
 > 🔄 **Observaciones sobre la plantilla:**
-> - Los casos de prueba se importan como **subtareas** de la historia porque un proyecto de Jira sin una app de pruebas no tiene el tipo de ticket *Test*. Con Zephyr instalado, lo habitual es crearlos como **tickets *Test*** y **vincularlos** a la historia (§6 y §8): así cuentan en la cobertura de requisitos y se pueden ejecutar en ciclos.
-> - El texto de cada subtarea dice "Criterio de aceptación a probar", pero los títulos son **casos de prueba** (TC = *test case*). Criterio y caso no son lo mismo: el criterio dice **qué** debe cumplirse; el caso, **cómo** se verifica (archivo 10).
-> - La historia dice "CV **máximo** 5 MB" (5 MB incluido) y la PO, en la pre-entrega, respondió "**menor a** 5 MB" (5 MB excluido). Las fuentes se contradicen justo en la frontera: en esta base vale la regla de la PO (ver 06 §12.1, la ficha de referencia de TL-01).
+> - Los casos de prueba se importan como **subtareas** de la historia porque un proyecto de Jira sin una app de pruebas no tiene el tipo de ticket *Test*. Con Zephyr instalado, lo habitual es crearlos como **tickets *Test*** y **vincularlos** a la historia (secciones 6 y 8): así cuentan en la cobertura de requisitos y se pueden ejecutar en ciclos.
+> - El texto de cada subtarea dice "Criterio de aceptación a probar", pero los títulos son **casos de prueba** (TC = *test case*). Criterio y caso no son lo mismo: el criterio dice **qué** debe cumplirse; el caso, **cómo** se verifica (ver [Casos de prueba](10-casos-de-prueba.md)).
+> - La historia dice "CV **máximo** 5 MB" (5 MB incluido) y la PO, en la pre-entrega, respondió "**menor a** 5 MB" (5 MB excluido). Las fuentes se contradicen justo en la frontera: en esta base vale la regla de la PO (ver [Requisitos e historias](06-requisitos-e-historias-de-usuario.md), sección 12.1, la ficha de referencia de TL-01).
 > - TC-01.4 dice "no admite peso **mayor** a 5 MB": con la regla de la PO, también debe rechazar **exactamente** 5 MB.
 
 📚 *TT C10* · plantilla "Módulo de registro - Jira" (anexo de la cursada). El video tutorial de importación no forma parte de las fuentes.
@@ -142,7 +142,7 @@ Es la vista principal de todos los días.
 Acá vive el **futuro** del producto: la lista completa y priorizada de todo lo que el Product Owner quiere construir. Como probadores entramos al *backlog* para:
 
 - **Mirar el futuro:** ver qué viene y pensar la estrategia de prueba con tiempo.
-- **Participar en el refinamiento:** abrir los tickets para ayudar a redactar **criterios de aceptación** claros antes de que se empiece a programar (*shift-left*, ver [06](06-requisitos-e-historias-de-usuario.md)).
+- **Participar en el refinamiento:** abrir los tickets para ayudar a redactar **criterios de aceptación** claros antes de que se empiece a programar (*shift-left*, ver [Requisitos e historias](06-requisitos-e-historias-de-usuario.md)).
 
 📚 *TT C10*
 
@@ -160,7 +160,7 @@ Acá vive el **futuro** del producto: la lista completa y priorizada de todo lo 
 > project = TL AND type = Bug AND status CHANGED TO "Reopened" AFTER -30d
 > ```
 >
-> Las búsquedas se guardan como **filtros** y se muestran en **paneles** (*dashboards*) con gráficos: una forma rápida de armar el tablero de instrumentos de [11](11-gestion-de-pruebas.md) §4.
+> Las búsquedas se guardan como **filtros** y se muestran en **paneles** (*dashboards*) con gráficos: una forma rápida de armar el tablero de instrumentos de [Gestión de pruebas](11-gestion-de-pruebas.md), sección 4.
 
 ---
 
@@ -175,7 +175,7 @@ Acá vive el **futuro** del producto: la lista completa y priorizada de todo lo 
 **Paso 3 — Completar el expediente.**
 - **Resumen / título** (*summary*): claro y específico. *Ej.: "La pantalla de productos se bloquea al ordenar por precio de mayor a menor".*
 - **Componente:** la parte afectada. *Ej.: "Catálogo".*
-- **Descripción:** **el corazón del reporte**. Acá va la plantilla de [12](12-gestion-de-defectos.md) §4:
+- **Descripción:** **el corazón del reporte**. Acá va la plantilla de [Gestión de defectos](12-gestion-de-defectos.md), sección 4:
   - *Pasos para reproducir:* 1. Iniciar sesión. 2. Ir al catálogo. 3. Hacer clic en ordenar por mayor a menor.
   - *Resultado esperado:* los productos se ordenan correctamente.
   - *Resultado real:* la página se congela y hay que forzar el reinicio del navegador.
@@ -233,7 +233,7 @@ Al instalar Zephyr, Jira gana un **nuevo tipo de ticket: Test** (caso de prueba)
 **A. El diseño (escribir el guion)**
 
 1. **Crear el ticket:** botón **Crear**, tipo **Test**, con un título claro (*"Verificar el registro con email válido"*).
-2. **La sección *Test Details*:** al abrir el ticket aparece una sección especial con **tres columnas**, donde se vuelca lo de [10](10-casos-de-prueba.md):
+2. **La sección *Test Details*:** al abrir el ticket aparece una sección especial con **tres columnas**, donde se vuelca lo de [Casos de prueba](10-casos-de-prueba.md):
    - ***Test step*** (paso): "1. Ingresar el email `test@test.com`".
    - ***Test data*** (datos): `test@test.com`.
    - ***Expected result*** (resultado esperado): "El campo se marca en verde, sin errores".
@@ -253,7 +253,7 @@ Con Zephyr se dejan atrás las planillas de Excel y se obtienen **métricas auto
 📚 *TT C10*
 
 > 📌 **Ampliación — buenas prácticas en Zephyr (y en cualquier herramienta de gestión de pruebas).**
-> - **Vincular cada test a su historia** (*Link issue* → *"tests"* / *"is tested by"*). Es lo que habilita los informes de **trazabilidad** y de **cobertura de requisitos** ([11](11-gestion-de-pruebas.md) §2.2).
+> - **Vincular cada test a su historia** (*Link issue* → *"tests"* / *"is tested by"*). Es lo que habilita los informes de **trazabilidad** y de **cobertura de requisitos** ([Gestión de pruebas](11-gestion-de-pruebas.md), sección 2.2).
 > - **Crear el bug desde la ejecución fallida**: Zephyr ofrece crear el defecto desde el paso que falló, y queda vinculado automáticamente a la ejecución, al test y (si existe) a la historia.
 > - **Organizar en carpetas** por módulo y usar etiquetas (`smoke`, `regresion`, `p1`) para armar ciclos rápido.
 > - **Un ciclo por build o por sprint** (por ejemplo, "Sprint 12 — Regresión — build 1.8.0-112"): así el historial muestra qué pasó en cada versión.
@@ -279,7 +279,7 @@ Con Zephyr se dejan atrás las planillas de Excel y se obtienen **métricas auto
 > | **Herramientas de escalabilidad y estandarización del despliegue** | Entornos | Máquinas virtuales, contenedores |
 > | **Cualquier otra** que ayude a probar | — | Una planilla de cálculo, en algunos contextos |
 >
-> Beneficios y riesgos de la automatización: ver [16-fundamentos-automatizacion.md](16-fundamentos-automatizacion.md).
+> Beneficios y riesgos de la automatización: ver [Fundamentos de automatización](16-fundamentos-automatizacion.md).
 
 ---
 
@@ -287,7 +287,7 @@ Con Zephyr se dejan atrás las planillas de Excel y se obtienen **métricas auto
 
 > **Origen:** TT Clase 10. Se conserva el enunciado técnico.
 
-**Tarea:** analizar un requisito del tablero (la historia TL-01 importada con la plantilla de §3) y documentar sus casos de prueba en Jira con Zephyr.
+**Tarea:** analizar un requisito del tablero (la historia TL-01 importada con la plantilla de la sección 3) y documentar sus casos de prueba en Jira con Zephyr.
 
 1. **Completar el guion en Zephyr:** abrir los tickets de tipo Test del sprint (si no están en el sprint activo, asignarlos) y, en la sección *Test details*, cargar paso a paso:
    - ***Test step***: qué acción hacer (ej.: *Ingresar contraseña inválida*).
@@ -314,8 +314,8 @@ Con Zephyr se dejan atrás las planillas de Excel y se obtienen **métricas auto
 | 6 | Hacer clic en "Registrarse" | — | Se crea la cuenta y se redirige a `login.html` |
 
 **Por qué está bien armado:**
-- Los pasos 3 y 5 aplican **valores frontera** (7 inválido, 8 válido) sobre la regla de longitud ([07](07-tecnicas-caja-negra.md) §3), y ambas contraseñas cumplen las **demás** reglas (mayúscula, minúscula y número): si el sistema las rechaza o acepta, es por la longitud y nada más.
-- Los pasos 1 y 2 dejan **todos** los demás campos obligatorios válidos, para que el resultado no dependa de otro campo (la misma observación que hizo la cátedra en la devolución de la pre-entrega, archivo 11 §9).
+- Los pasos 3 y 5 aplican **valores frontera** (7 inválido, 8 válido) sobre la regla de longitud ([Caja negra](07-tecnicas-caja-negra.md), sección 3), y ambas contraseñas cumplen las **demás** reglas (mayúscula, minúscula y número): si el sistema las rechaza o acepta, es por la longitud y nada más.
+- Los pasos 1 y 2 dejan **todos** los demás campos obligatorios válidos, para que el resultado no dependa de otro campo (la misma observación que hizo la cátedra en la devolución de la pre-entrega, [Gestión de pruebas](11-gestion-de-pruebas.md), sección 9).
 - Cada paso tiene **un dato exacto** y un **resultado observable**, así que cada uno se puede marcar PASS o FAIL por separado.
 - El vínculo **"tests"** con `TL-01` hace que el test aparezca en el informe de trazabilidad y cuente en la **cobertura de requisitos**.
 - *Variante:* también es válido dividirlo en dos tests (uno negativo y otro positivo); en ese caso, el positivo ya lo cubre el camino feliz `TL-T1`, y este test queda solo con los pasos 1 a 4.
@@ -335,4 +335,4 @@ Con Zephyr se dejan atrás las planillas de Excel y se obtienen **métricas auto
 
 ---
 
-📚 **Fuentes de este archivo:** Talento Tech — Clase 10 (completa: centro de comando, vocabulario, roles, preparación, tour, mini-desafío, taller de bug, Zephyr, guía rápida, ejercicio; sus preguntas para reflexionar están en [11](11-gestion-de-pruebas.md) §6) · ISTQB CTFL v4.0 Programa de Estudio (ES) / v4.0.1, sección 6.1 · [Atlassian Community — "Work" is the new collective term for all items you track in Jira (2025)](https://community.atlassian.com/forums/Jira-articles/It-s-here-Work-is-the-new-collective-term-for-all-items-you/ba-p/2954892) · Documentación de Zephyr (SmartBear)
+📚 **Fuentes de este archivo:** Talento Tech — Clase 10 (completa: centro de comando, vocabulario, roles, preparación, tour, mini-desafío, taller de bug, Zephyr, guía rápida, ejercicio; sus preguntas para reflexionar están en [Gestión de pruebas](11-gestion-de-pruebas.md), sección 6) · ISTQB CTFL v4.0 Programa de Estudio (ES) / v4.0.1, sección 6.1 · [Atlassian Community — "Work" is the new collective term for all items you track in Jira (2025)](https://community.atlassian.com/forums/Jira-articles/It-s-here-Work-is-the-new-collective-term-for-all-items-you/ba-p/2954892) · Documentación de Zephyr (SmartBear)

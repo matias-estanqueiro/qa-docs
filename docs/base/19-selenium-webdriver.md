@@ -1,8 +1,8 @@
-# 19 · Selenium WebDriver
+# Selenium WebDriver
 
-> **Capítulo CTFL:** ⚠️ las herramientas concretas no forman parte del CTFL; el marco general está en el capítulo 6 (herramientas de prueba y automatización, ver [16](16-fundamentos-automatizacion.md)).
-> **Fuentes:** IFTS 29 Semana 10 ("S11. Pruebas automatizadas con Selenium", §2 a §4) · Semana 11 ("S12. Gestión de esperas y elementos con WebDriver", completa) · Semana 12 ("S13. Selenium Web Driver Interactions", completa) · [Documentación oficial de Selenium](https://www.selenium.dev/documentation/)
-> **Convenciones:** ver [00-indice-y-guia.md](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
+> **Capítulo CTFL:** ⚠️ las herramientas concretas no forman parte del CTFL; el marco general está en el capítulo 6 (herramientas de prueba y automatización, ver [Fundamentos de automatización](16-fundamentos-automatizacion.md)).
+> **Fuentes:** IFTS 29 Semana 10 ("S11. Pruebas automatizadas con Selenium", secciones 2 a 4) · Semana 11 ("S12. Gestión de esperas y elementos con WebDriver", completa) · Semana 12 ("S13. Selenium Web Driver Interactions", completa) · [Documentación oficial de Selenium](https://www.selenium.dev/documentation/)
+> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 > **Sobre el código.** El material usa **C#** (el texto de las semanas 11 y 12 es, en gran parte, una traducción de la documentación oficial de Selenium). La versión principal de este archivo usa **JavaScript con el paquete oficial `selenium-webdriver` para Node.js**; el código C# original se conserva en los bloques desplegables. En JavaScript **todas las operaciones de WebDriver son asíncronas**: cada comando devuelve una promesa y se usa `await`.
 >
@@ -14,7 +14,7 @@
 
 **De las cursadas**
 
-- Enumerar los beneficios de las pruebas automatizadas, como la mejora de la velocidad de ejecución y la repetibilidad. *(IFTS S10 → ver [16](16-fundamentos-automatizacion.md))*
+- Enumerar los beneficios de las pruebas automatizadas, como la mejora de la velocidad de ejecución y la repetibilidad. *(IFTS S10 → ver [Fundamentos de automatización](16-fundamentos-automatizacion.md))*
 - Seleccionar y justificar el uso de Selenium como herramienta de automatización para un proyecto específico. *(IFTS S10)*
 - Enumerar los pasos para instalar Selenium WebDriver en un entorno de desarrollo. *(IFTS S10)*
 - Utilizar los componentes básicos de Selenium, como WebDriver, para diseñar y ejecutar pruebas automatizadas sobre un sitio web. *(IFTS S10)*
@@ -39,7 +39,7 @@
 | **Selenium WebDriver** | El componente **más usado**: APIs para controlar el navegador desde código en distintos lenguajes. Cada navegador provee su **driver** (por ejemplo, Google mantiene **ChromeDriver**). Se integra con Cucumber, TestNG, JUnit, NUnit, Jest, etc. | **Selenium 4** (la versión 4.51 es de octubre de 2026); lenguajes oficiales: Java, .NET (C#), Python, Ruby y **JavaScript** |
 | **Selenium Grid** | Servidor que ejecuta pruebas **en paralelo** en varias máquinas y navegadores: un ***hub*** (servidor "maestro") que reparte las instrucciones y ***nodos*** (máquinas remotas) donde corren los scripts. Proveedores en la nube (LambdaTest, BrowserStack, Sauce Labs) ofrecen *grids* listos | **Grid 4**: modos *standalone*, *hub & node* y distribuido; se despliega fácilmente con las imágenes **Docker Selenium** |
 
-**Novedades de Selenium 4 que menciona el material:** **localizadores relativos** (§6.4); en Chromium y Firefox, manejo de **autenticación**, intercepción de la **red**, espera de **cambios en el DOM** y lectura de **errores de JavaScript**. El material habla de "siete localizadores" y luego enumera **ocho** (§6.3): son ocho.
+**Novedades de Selenium 4 que menciona el material:** **localizadores relativos** (sección 6.4); en Chromium y Firefox, manejo de **autenticación**, intercepción de la **red**, espera de **cambios en el DOM** y lectura de **errores de JavaScript**. El material habla de "siete localizadores" y luego enumera **ocho** (sección 6.3): son ocho.
 
 > 🔄 **WebDriver BiDi.** Muchas de esas capacidades "avanzadas" dependían del protocolo propietario de Chrome (**CDP**). Desde 2024–2025, Selenium las está migrando a **WebDriver BiDi**, un protocolo **bidireccional estándar del W3C** que funciona en Chrome, Edge y Firefox: escuchar mensajes de consola y errores de JavaScript, interceptar peticiones de red, etc. Es el camino a futuro.
 
@@ -65,7 +65,7 @@
 
 ### 1.3 ¿Por qué y cuándo automatizar con Selenium?
 
-Cuando las pruebas se hacen **con frecuencia y de forma repetitiva**, y cuando hacerlas a mano **consume mucho tiempo**, es momento de evaluar automatizarlas. Selenium aporta: sin licencias, imita acciones de usuario, fácil de implementar, herramientas para cada escenario, varios lenguajes, compatible con otros frameworks, código reutilizable y una gran comunidad. (Los beneficios y riesgos generales de la automatización están en [16](16-fundamentos-automatizacion.md).)
+Cuando las pruebas se hacen **con frecuencia y de forma repetitiva**, y cuando hacerlas a mano **consume mucho tiempo**, es momento de evaluar automatizarlas. Selenium aporta: sin licencias, imita acciones de usuario, fácil de implementar, herramientas para cada escenario, varios lenguajes, compatible con otros frameworks, código reutilizable y una gran comunidad. (Los beneficios y riesgos generales de la automatización están en [Fundamentos de automatización](16-fundamentos-automatizacion.md).)
 
 ### 1.4 ¿Qué componente de Selenium elegir?
 
@@ -77,7 +77,7 @@ Cuando las pruebas se hacen **con frecuencia y de forma repetitiva**, y cuando h
 
 📚 *IFTS S10*
 
-> 📌 **¿Selenium, Cypress o Playwright?** La comparación completa, con criterios de elección para 2026, está en [20b](20b-comparativa-selenium-cypress-playwright.md).
+> 📌 **¿Selenium, Cypress o Playwright?** La comparación completa, con criterios de elección para 2026, está en [Comparativa de herramientas](20b-comparativa-selenium-cypress-playwright.md).
 
 ---
 
@@ -153,7 +153,7 @@ Lo único que hace Selenium es **enviar comandos al navegador** (para que haga a
 | 7 | **Pedir información del elemento** | `const value = await message.getText();` | `var value = message.Text;` |
 | 8 | **Finalizar la sesión** (cerrar el navegador y liberar recursos) | `await driver.quit();` | `driver.Quit();` |
 
-Sobre la **espera** (comando 4): sincronizar el código con el estado del navegador es **uno de los mayores desafíos** de Selenium. Hay que asegurarse de que el elemento **esté en la página** y en un **estado que permita interactuar** antes de usarlo. El material advierte que la **espera implícita suele ser una mala solución** (dependemos de que "las cosas se hagan solas"), pero es la más fácil de mostrar; las alternativas están en §5.
+Sobre la **espera** (comando 4): sincronizar el código con el estado del navegador es **uno de los mayores desafíos** de Selenium. Hay que asegurarse de que el elemento **esté en la página** y en un **estado que permita interactuar** antes de usarlo. El material advierte que la **espera implícita suele ser una mala solución** (dependemos de que "las cosas se hagan solas"), pero es la más fácil de mostrar; las alternativas están en la sección 5.
 
 ### 3.1 Juntando todo: el script completo
 
@@ -229,7 +229,7 @@ namespace SeleniumDocs.GettingStarted
 }
 ```
 
-> Notas: (1) este ejemplo usa **MSTest** (`[TestClass]`, `[TestMethod]`), no NUnit como las semanas 6 y 7; en NUnit sería `[TestFixture]` y `[Test]`. (2) Si una aserción falla, `driver.Quit()` **no se ejecuta** y el navegador queda abierto: conviene cerrarlo en un método de limpieza (`[TearDown]` / `[TestCleanup]`, o `afterAll` en Jest), como se ve en §8.4.
+> Notas: (1) este ejemplo usa **MSTest** (`[TestClass]`, `[TestMethod]`), no NUnit como las semanas 6 y 7; en NUnit sería `[TestFixture]` y `[Test]`. (2) Si una aserción falla, `driver.Quit()` **no se ejecuta** y el navegador queda abierto: conviene cerrarlo en un método de limpieza (`[TearDown]` / `[TestCleanup]`, o `afterAll` en Jest), como se ve en la sección 8.4.
 
 </details>
 
@@ -313,7 +313,7 @@ Un *timeout* es el **tiempo máximo de espera**: si una operación tarda más, s
 |---|---|---|
 | **Script** | Cuánto puede durar un script que se ejecuta en el navegador | 30.000 ms (30 s) |
 | **Page Load** | Cuánto puede tardar en cargar una página; si se supera, se interrumpe y se lanza `TimeoutError` | 300.000 ms (5 min) |
-| **Implicit Wait** | Cuánto se reintenta la **búsqueda de elementos** (§5.4) | 0 (desactivada) |
+| **Implicit Wait** | Cuánto se reintenta la **búsqueda de elementos** (sección 5.4) | 0 (desactivada) |
 
 ```javascript
 await driver.manage().setTimeouts({ script: 30000, pageLoad: 300000, implicit: 0 });
@@ -362,7 +362,7 @@ public class ProxyTest {
 
 ### 4.4 *Remote WebDriver*
 
-Se usa igual que el local, pero el navegador corre en **otra máquina**. Tiene dos partes: el **cliente** (nuestras pruebas) y el **servidor** (Selenium Server / Grid, que aloja los navegadores). Para conectarse se indica la **URL del servidor** y las opciones de §4.1.
+Se usa igual que el local, pero el navegador corre en **otra máquina**. Tiene dos partes: el **cliente** (nuestras pruebas) y el **servidor** (Selenium Server / Grid, que aloja los navegadores). Para conectarse se indica la **URL del servidor** y las opciones de la sección 4.1.
 
 ```javascript
 const { Builder, Browser } = require('selenium-webdriver');
@@ -657,7 +657,7 @@ namespace SeleniumDocumentation.SeleniumPRs
 }
 ```
 
-> Notas: el `try` del original no tiene `catch` ni `finally` (no compila tal cual); usa `Submit()`, que en Selenium 4 se desaconseja (§7); y `SendKeys` necesita una **ruta absoluta** al archivo.
+> Notas: el `try` del original no tiene `catch` ni `finally` (no compila tal cual); usa `Submit()`, que en Selenium 4 se desaconseja (sección 7); y `SendKeys` necesita una **ruta absoluta** al archivo.
 
 </details>
 
@@ -1185,7 +1185,7 @@ public void TearDown()
 
 ### 9.5 Manejo del tamaño y la posición de la ventana
 
-La **resolución** puede cambiar cómo se ve el sitio (responsividad, ver [14](14-testing-mobile-y-responsive.md)), así que WebDriver permite mover y redimensionar la ventana:
+La **resolución** puede cambiar cómo se ve el sitio (responsividad, ver [Mobile y responsive](14-testing-mobile-y-responsive.md)), así que WebDriver permite mover y redimensionar la ventana:
 
 ```javascript
 const { width, height, x, y } = await driver.manage().window().getRect(); // tamaño y posición
@@ -1232,7 +1232,7 @@ const h1 = await driver.findElement(By.css('h1'));
 fs.writeFileSync('screenshot_of_element.png', await h1.takeScreenshot(), 'base64');
 ```
 
-> 📌 **Evidencia automática:** lo más útil es tomar una captura **cuando una prueba falla** (en un `afterEach` que revise el resultado) y adjuntarla al **reporte de defecto** ([12](12-gestion-de-defectos.md) §4).
+> 📌 **Evidencia automática:** lo más útil es tomar una captura **cuando una prueba falla** (en un `afterEach` que revise el resultado) y adjuntarla al **reporte de defecto** ([Gestión de defectos](12-gestion-de-defectos.md), sección 4).
 
 **Ejecutar un script** de JavaScript en el contexto de la página:
 
@@ -1380,7 +1380,7 @@ VirtualAuthenticatorOptions options = new VirtualAuthenticatorOptions()
 
 ## 11. Organizar las pruebas: el patrón *Page Object*
 
-> 📌 **Ampliación.** El material menciona el patrón *Page Object* en la Semana 8 ([18](18-tdd-atdd-bdd.md) §7.2) como la forma de aplicar diseño orientado a objetos a la interfaz. Es **la** práctica estándar para que las pruebas de Selenium sean **mantenibles**: cada página (o componente) se representa con una clase que **encapsula sus localizadores y acciones**; las pruebas hablan en lenguaje del negocio y no conocen los detalles del HTML. Si cambia un localizador, se corrige **en un solo lugar**.
+> 📌 **Ampliación.** El material menciona el patrón *Page Object* en la Semana 8 ([TDD, ATDD y BDD](18-tdd-atdd-bdd.md), sección 7.2) como la forma de aplicar diseño orientado a objetos a la interfaz. Es **la** práctica estándar para que las pruebas de Selenium sean **mantenibles**: cada página (o componente) se representa con una clase que **encapsula sus localizadores y acciones**; las pruebas hablan en lenguaje del negocio y no conocen los detalles del HTML. Si cambia un localizador, se corrige **en un solo lugar**.
 
 ```javascript
 // pages/web-form.page.js — Page Object del formulario de ejemplo de Selenium
@@ -1450,7 +1450,7 @@ describe('Formulario web', () => {
 
 ## 12. Ejercicio práctico: automatizar el formulario web de Selenium
 
-> 📌 **Ejercicio de práctica (ampliación).** El encuadre de la Semana 12 menciona un caso de estudio para "el TP2", que no forma parte de las fuentes. (El TP2 que aportó la cátedra —gestión de productos— está resuelto en [17](17-pruebas-unitarias-y-dobles.md) §12, y su versión web en `ejemplos/tp2-gestion-productos/` tiene atributos `data-testid` para practicar Selenium sobre ella.) Este ejercicio integra los contenidos de las tres semanas sobre una página pública, preparada por el proyecto Selenium para practicar.
+> 📌 **Ejercicio de práctica (ampliación).** El encuadre de la Semana 12 menciona un caso de estudio para "el TP2", que no forma parte de las fuentes. (El TP2 que aportó la cátedra —gestión de productos— está resuelto en [Pruebas unitarias](17-pruebas-unitarias-y-dobles.md), sección 12.) Este ejercicio integra los contenidos de las tres semanas sobre una página pública, preparada por el proyecto Selenium para practicar.
 
 **Enunciado.** Sobre `https://www.selenium.dev/selenium/web/web-form.html`, automatizar con `selenium-webdriver` y Jest:
 
@@ -1531,7 +1531,7 @@ describe('Formulario web de Selenium', () => {
 });
 ```
 
-> Por qué `conEvidencia`: Jest **no expone de forma oficial** en `afterEach` si la prueba que acaba de correr falló, así que la forma simple y robusta es capturar en el `catch` y relanzar el error. (Otra opción es un entorno o *reporter* de Jest que escuche el evento de prueba terminada.) **Cypress y Playwright toman la captura automáticamente** al fallar, una de sus ventajas (ver [20b](20b-comparativa-selenium-cypress-playwright.md)).
+> Por qué `conEvidencia`: Jest **no expone de forma oficial** en `afterEach` si la prueba que acaba de correr falló, así que la forma simple y robusta es capturar en el `catch` y relanzar el error. (Otra opción es un entorno o *reporter* de Jest que escuche el evento de prueba terminada.) **Cypress y Playwright toman la captura automáticamente** al fallar, una de sus ventajas (ver [Comparativa de herramientas](20b-comparativa-selenium-cypress-playwright.md)).
 
 **Criterios de calidad que cumple la resolución:** un navegador por *suite* y una navegación limpia por prueba (**aislamiento**); localizadores por **id/name** (estables); **espera explícita** por condición; `quit()` **siempre** en `afterAll`; aserciones **en las pruebas**, con un objetivo por prueba.
 
@@ -1551,4 +1551,4 @@ describe('Formulario web de Selenium', () => {
 
 ---
 
-📚 **Fuentes de este archivo:** IFTS 29 — Semana 10 ("S11", §2 a §4: Selenium, características, tipos de pruebas, elección de componentes, instalación, drivers, primer script, sesiones, opciones, *timeouts*, *proxy*, Remote WebDriver, LocalFileDetector) · Semana 11 ("S12", completa: esperas explícitas, opciones, condiciones esperadas, implícitas y fluidas, subida de archivos, localizadores tradicionales y relativos, buscadores, interacciones, información, bibliografía) · Semana 12 ("S13", completa: información y navegación, alertas, cookies, ventanas y pestañas, manejo de ventanas, capturas y scripts, autenticador virtual y credenciales) · [Documentación de Selenium](https://www.selenium.dev/documentation/) · [Selenium Manager](https://www.selenium.dev/documentation/selenium_manager/) · [Blog de Selenium — Selenium 4.51](https://www.selenium.dev/blog/) · QAlified, *Introducción a Selenium Testing* (bibliografía del material)
+📚 **Fuentes de este archivo:** IFTS 29 — Semana 10 ("S11", secciones 2 a 4: Selenium, características, tipos de pruebas, elección de componentes, instalación, drivers, primer script, sesiones, opciones, *timeouts*, *proxy*, Remote WebDriver, LocalFileDetector) · Semana 11 ("S12", completa: esperas explícitas, opciones, condiciones esperadas, implícitas y fluidas, subida de archivos, localizadores tradicionales y relativos, buscadores, interacciones, información, bibliografía) · Semana 12 ("S13", completa: información y navegación, alertas, cookies, ventanas y pestañas, manejo de ventanas, capturas y scripts, autenticador virtual y credenciales) · [Documentación de Selenium](https://www.selenium.dev/documentation/) · [Selenium Manager](https://www.selenium.dev/documentation/selenium_manager/) · [Blog de Selenium — Selenium 4.51](https://www.selenium.dev/blog/) · QAlified, *Introducción a Selenium Testing* (bibliografía del material)

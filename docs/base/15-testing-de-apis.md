@@ -1,8 +1,8 @@
-# 15 · Testing de APIs y Postman
+# Testing de APIs y Postman
 
-> **Capítulo CTFL:** ⚠️ no tiene un capítulo propio en el CTFL de nivel básico. Se relaciona con la prueba de integración de componentes y de sistemas ([04](04-niveles-y-tipos-de-prueba.md) §2.4), con el *shift-left* ([03](03-testing-en-el-ciclo-de-vida.md) §8) y con el cuadrante Q2 ([11](11-gestion-de-pruebas.md) §2.5).
+> **Capítulo CTFL:** ⚠️ no tiene un capítulo propio en el CTFL de nivel básico. Se relaciona con la prueba de integración de componentes y de sistemas ([Niveles y tipos](04-niveles-y-tipos-de-prueba.md), sección 2.4), con el *shift-left* ([Ciclo de vida](03-testing-en-el-ciclo-de-vida.md), sección 8) y con el cuadrante Q2 ([Gestión de pruebas](11-gestion-de-pruebas.md), sección 2.5).
 > **Fuentes:** Talento Tech Clase 14 y Clase 15 (completas, incluido el proyecto integrador final) · Documentación de Postman · RFC 9110 (semántica de HTTP)
-> **Convenciones:** ver [00-indice-y-guia.md](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
+> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 ---
 
@@ -58,7 +58,7 @@ Si al final todo se ve en la pantalla, ¿por qué no probar solo con clics? Prob
 
 📚 *TT C14*
 
-> 📌 **En la pirámide de pruebas**, las pruebas de API están en la **capa media** (servicio / integración): más rápidas y estables que las de interfaz, y más cercanas al negocio que las unitarias ([04](04-niveles-y-tipos-de-prueba.md) §5). Por eso muchas estrategias modernas automatizan **la mayor parte de la regresión funcional a nivel de API** y dejan pocas pruebas de punta a punta por la interfaz.
+> 📌 **En la pirámide de pruebas**, las pruebas de API están en la **capa media** (servicio / integración): más rápidas y estables que las de interfaz, y más cercanas al negocio que las unitarias ([Niveles y tipos](04-niveles-y-tipos-de-prueba.md), sección 5). Por eso muchas estrategias modernas automatizan **la mayor parte de la regresión funcional a nivel de API** y dejan pocas pruebas de punta a punta por la interfaz.
 
 ---
 
@@ -99,7 +99,7 @@ El camarero y la cocina necesitan un idioma común.
 
 **¿Por qué importa hoy?** Porque muchísimas APIs críticas (bancos, sistemas gubernamentales, aseguradoras, telecomunicaciones) se construyeron con un protocolo llamado **SOAP**, que usa XML obligatoriamente. Como probador, es muy probable que te toque probar integraciones bancarias leyendo y escribiendo XML.
 
-> 📌 Ejemplo argentino: los **servicios web de factura electrónica** del organismo fiscal (ver [03](03-testing-en-el-ciclo-de-vida.md) §10.5) son servicios **SOAP** con XML.
+> 📌 Ejemplo argentino: los **servicios web de factura electrónica** del organismo fiscal (ver [Ciclo de vida](03-testing-en-el-ciclo-de-vida.md), sección 10.5) son servicios **SOAP** con XML.
 
 ### 4.3 Otras tecnologías en crecimiento
 
@@ -224,7 +224,7 @@ Al abrir Postman la pantalla puede parecer la cabina de un avión, pero hay **tr
 
 📚 *TT C15*
 
-> 🔄 **Nota de edición.** La petición se llama "Obtener **un** postulante", pero la URL `/api/users` devuelve **la lista** de todos. Para obtener uno solo se usa el parámetro de ruta: `/api/users/:id` (como en el ejercicio de §10).
+> 🔄 **Nota de edición.** La petición se llama "Obtener **un** postulante", pero la URL `/api/users` devuelve **la lista** de todos. Para obtener uno solo se usa el parámetro de ruta: `/api/users/:id` (como en el ejercicio de la sección 10).
 
 ---
 
@@ -350,11 +350,11 @@ describe('API de usuarios', () => {
 });
 ```
 
-> Este ejemplo depende de cómo esté implementada la API del curso (nombres de campos, códigos devueltos). Es ilustrativo: ajustalo a la documentación real de la API que pruebes. Otras opciones en JavaScript: **SuperTest** (para APIs Node.js), el cliente `request` de **Playwright** y `cy.request` de **Cypress** (ver [20](20-cypress.md)).
+> Este ejemplo depende de cómo esté implementada la API del curso (nombres de campos, códigos devueltos). Es ilustrativo: ajustalo a la documentación real de la API que pruebes. Otras opciones en JavaScript: **SuperTest** (para APIs Node.js), el cliente `request` de **Playwright** y `cy.request` de **Cypress** (ver [Cypress](20-cypress.md)).
 
 ### 9.3 Checklist de pruebas de API
 
-> 📌 **Ampliación (lista de comprobación, ver [09](09-tecnicas-basadas-en-experiencia.md) §4):**
+> 📌 **Ampliación (lista de comprobación, ver [Basadas en la experiencia](09-tecnicas-basadas-en-experiencia.md), sección 4):**
 >
 > | Categoría | Qué verificar |
 > |---|---|
@@ -480,7 +480,7 @@ Content-Type: application/json
 | 1b | `GET /api/users/999999` (id inexistente) | — | `404 Not Found` con mensaje claro | Si devuelve `200` con `null` o `500` → defecto |
 | 2 | `POST /api/users` | `{}` | `400 Bad Request` con los campos obligatorios faltantes | Si devuelve **`201`** → **defecto grave**: se crean usuarios vacíos |
 | 2b | `POST /api/users` | sin `email` | `400` indicando `email` obligatorio | Ídem |
-| 2c | `POST /api/users` | datos completos y válidos | `201 Created` + `id` generado | Si devuelve `200` → desvío del estándar (ver §10, pregunta 2) |
+| 2c | `POST /api/users` | datos completos y válidos | `201 Created` + `id` generado | Si devuelve `200` → desvío del estándar (ver la sección 10, pregunta 2) |
 | 3 | `PUT /api/users/{id}` | `{"nombre": "Juan Actualizado", "email": "juan.actualizado@gmail.com"}` | `200 OK` con los datos nuevos; un GET posterior los confirma | Si el GET muestra los datos viejos → defecto |
 | 3b | `PUT /api/users/{id}` | `{"nombre": "", "email": "juan.actualizado@gmail.com"}` | `400` (nombre obligatorio) y **sin cambios** en el registro | Si devuelve `200` y deja el nombre vacío → defecto |
 
@@ -534,7 +534,7 @@ Content-Type: application/json
 
 > En la cursada, cada estudiante ejecutaba sus casos contra el portal y encontraba sus propios defectos. Estos resultados son **de ejemplo**: muestran cómo completar cada sección, no cuáles son los errores sembrados en el portal.
 
-**1. Estrategia consolidada.** Enlace a la pre-entrega corregida: la resolución de [11-gestion-de-pruebas.md](11-gestion-de-pruebas.md) §9, que ya incorpora las cuatro observaciones de la devolución.
+**1. Estrategia consolidada.** Enlace a la pre-entrega corregida: la resolución de [Gestión de pruebas](11-gestion-de-pruebas.md), sección 9, que ya incorpora las cuatro observaciones de la devolución.
 
 **2.1 Resumen de ejecución** (ciclo "Registro — Ciclo 1", entorno QA, Chrome y Firefox con versiones exactas registradas):
 
@@ -555,7 +555,7 @@ Content-Type: application/json
 | BUG-102 | El registro acepta la contraseña `abcde1234`, que no tiene mayúscula | Alta | Alta |
 | BUG-103 | El mensaje de email duplicado no incluye el enlace a `login.html` | Baja | Media |
 
-Cada ticket sigue la estructura de [12-gestion-de-defectos.md](12-gestion-de-defectos.md) §10 (el BUG-101 es el mismo defecto que se reporta allí, reproducido con un PDF de 2 MB) y está **vinculado** al caso que falló y a la historia TL-01.
+Cada ticket sigue la estructura de [Gestión de defectos](12-gestion-de-defectos.md), sección 10 (el BUG-101 es el mismo defecto que se reporta allí, reproducido con un PDF de 2 MB) y está **vinculado** al caso que falló y a la historia TL-01.
 
 **4.1 Métricas finales:** 6 casos ejecutados · 3 exitosos · 3 fallidos (tasa de aprobación: 50 %) · **2** defectos altos, ningún crítico.
 
@@ -563,16 +563,16 @@ Cada ticket sigue la estructura de [12-gestion-de-defectos.md](12-gestion-de-def
 
 > *Justificación:* el registro falla con la mayoría de los CV reales (más de ~1 MB) y acepta contraseñas que no cumplen la política de seguridad: el módulo no cumple su objetivo y expone cuentas con datos personales. Con BUG-101 y BUG-102 corregidos y verificados, el BUG-103 no impediría el lanzamiento.
 
-Son tres líneas: el **impacto en el negocio** (no se registran postulantes), el **riesgo** (seguridad de datos personales) y la **condición** para cambiar el veredicto. El veredicto se apoya en la **severidad** de lo abierto, no solo en el 50 %: con los mismos números y tres defectos cosméticos, la respuesta podría ser **sí** (ver la escala Go / Go condicional / No-Go en 11 §4.5; la plantilla solo admite sí o no, así que la condición va en la justificación).
+Son tres líneas: el **impacto en el negocio** (no se registran postulantes), el **riesgo** (seguridad de datos personales) y la **condición** para cambiar el veredicto. El veredicto se apoya en la **severidad** de lo abierto, no solo en el 50 %: con los mismos números y tres defectos cosméticos, la respuesta podría ser **sí** (ver la escala Go / Go condicional / No-Go en [Gestión de pruebas](11-gestion-de-pruebas.md), sección 4.5; la plantilla solo admite sí o no, así que la condición va en la justificación).
 
 ### Dónde está cada modelo en la base
 
 | Sección | Dónde está el modelo |
 |---|---|
-| 1. Estrategia (preguntas, HU, AC, alcance, EP/BVA, casos) | [11-gestion-de-pruebas.md](11-gestion-de-pruebas.md) §9 (pre-entrega real, corregida) |
-| 2. Casos cargados y ejecutados en Zephyr | [13-jira-y-zephyr.md](13-jira-y-zephyr.md) §6.1 y §8 |
-| 3. Reportes de bug | [12-gestion-de-defectos.md](12-gestion-de-defectos.md) §10 y §4.4; [14](14-testing-mobile-y-responsive.md) §7 (responsividad); §12 de este archivo (API) |
-| 4. Informe de cierre y veredicto | [11-gestion-de-pruebas.md](11-gestion-de-pruebas.md) §4.5 y §8 |
+| 1. Estrategia (preguntas, HU, AC, alcance, EP/BVA, casos) | [Gestión de pruebas](11-gestion-de-pruebas.md), sección 9 (pre-entrega real, corregida) |
+| 2. Casos cargados y ejecutados en Zephyr | [Jira y Zephyr](13-jira-y-zephyr.md), secciones 6.1 y 8 |
+| 3. Reportes de bug | [Gestión de defectos](12-gestion-de-defectos.md), secciones 10 y 4.4; [Mobile y responsive](14-testing-mobile-y-responsive.md), sección 7 (responsividad); sección 12 de este archivo (API) |
+| 4. Informe de cierre y veredicto | [Gestión de pruebas](11-gestion-de-pruebas.md), secciones 4.5 y 8 |
 
 **Checklist de calidad antes de entregar:**
 - [ ] La estrategia enlazada tiene **aplicadas** las correcciones de la devolución.

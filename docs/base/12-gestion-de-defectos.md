@@ -1,8 +1,8 @@
-# 12 · Gestión de defectos, reportes y *Bug Advocacy*
+# Gestión de defectos, reportes y *Bug Advocacy*
 
 > **Capítulo CTFL:** 5.5 — Gestión de defectos (FL-5.5.1)
-> **Fuentes:** Talento Tech Clase 9 (completa) y Clase 4 (prioridad y severidad) · IFTS 29 Semana 3 (§10: registro y seguimiento de fallas) · IFTS 29 Semana 4 (completa: reporte de errores y *Bug Advocacy*) · Programa de estudio CTFL v4.0 (ES) / v4.0.1
-> **Convenciones:** ver [00-indice-y-guia.md](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
+> **Fuentes:** Talento Tech Clase 9 (completa) y Clase 4 (prioridad y severidad) · IFTS 29 Semana 3 (sección 10: registro y seguimiento de fallas) · IFTS 29 Semana 4 (completa: reporte de errores y *Bug Advocacy*) · Programa de estudio CTFL v4.0 (ES) / v4.0.1
+> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 ---
 
@@ -112,7 +112,7 @@ El ciclo de vida **puede variar de una organización a otra**.
 
 > **Aclaración:** habitualmente **QA propone la severidad**, mientras que la **prioridad** la define el **Product Owner, el Project Manager o los líderes** del proyecto.
 
-📚 *TT C9* · Tablas y ejemplos complementarios en [10-casos-de-prueba.md](10-casos-de-prueba.md) §4
+📚 *TT C9* · Tablas y ejemplos complementarios en [Casos de prueba](10-casos-de-prueba.md), sección 4
 
 ### 3.2 La escala de gravedad del material IFTS
 
@@ -143,7 +143,7 @@ Se suelen considerar **prioritarios** para su resolución los errores **bloquean
 > | **Severidad alta** | La app se cierra al pagar. *Arreglar ya* | La app se cierra al exportar un informe anual que se usa una vez por año, y falta un mes. *Grave pero puede planificarse* |
 > | **Severidad baja** | El logo de la empresa sale mal escrito en la portada el día del lanzamiento de una campaña. *Cosmético pero urgente* | Un texto de ayuda en una pantalla administrativa tiene un error de tipeo. *Puede esperar* |
 >
-> La primera pregunta para reflexionar de TT C9 (§9) es el caso clásico de **severidad baja y prioridad alta**.
+> La primera pregunta para reflexionar de TT C9 (sección 9) es el caso clásico de **severidad baja y prioridad alta**.
 
 ---
 
@@ -165,8 +165,8 @@ Este es nuestro "diagnóstico final". Si le mandás a un desarrollador por chat 
 - **Evidencia** (*attachments*): **tu prueba irrefutable**. Siempre adjuntá una captura de pantalla (si podés, con un recuadro rojo en la zona del error). Si es un proceso largo, un video de 10 segundos. Una imagen evita horas de discusión.
 - **Entorno** (*environment*): ¿dónde pasó? Un bug puede ocurrir en tu celular y funcionarle perfecto al desarrollador en su computadora.
   - *Ej.:* Navegador: Chrome 115. Dispositivo: iPhone 13. Entorno: QA.
-- **Severidad** (§3).
-- **Prioridad** (§3).
+- **Severidad** (sección 3).
+- **Prioridad** (sección 3).
 - **Estado:** en qué parte del ciclo de vida está (Open, In progress, Testing, Closed, Reopened).
 
 📚 *TT C9*
@@ -189,7 +189,7 @@ Este es nuestro "diagnóstico final". Si le mandás a un desarrollador por chat 
 
 📚 *TT C9*
 
-> 📌 **Comentario sobre el ejemplo.** La prioridad **media** es discutible: si el CV es obligatorio, **ningún** postulante puede registrarse y el módulo está bloqueado; la mayoría de los PO lo pondrían en prioridad **alta**. Es un buen ejemplo de por qué la prioridad la decide el negocio con información completa: en el reporte conviene aclarar el **alcance** ("¿falla con cualquier PDF o solo con algunos?") para que esa decisión sea correcta. Ver *Bug Advocacy* (§6).
+> 📌 **Comentario sobre el ejemplo.** La prioridad **media** es discutible: si el CV es obligatorio, **ningún** postulante puede registrarse y el módulo está bloqueado; la mayoría de los PO lo pondrían en prioridad **alta**. Es un buen ejemplo de por qué la prioridad la decide el negocio con información completa: en el reporte conviene aclarar el **alcance** ("¿falla con cualquier PDF o solo con algunos?") para que esa decisión sea correcta. Ver *Bug Advocacy* (sección 6).
 >
 > 🔄 **Versión del navegador.** "Chrome 115" es de 2023. Al reportar, usá la versión **exacta** que figura en `chrome://version` (o en "Acerca de"): los navegadores se actualizan cada pocas semanas y la versión importa para reproducir.
 
@@ -200,7 +200,7 @@ Este es nuestro "diagnóstico final". Si le mandás a un desarrollador por chat 
 - **Nombre:** un nombre representativo del problema.
 - **Caso de prueba que lo encontró:** el caso que se estaba ejecutando, si se usó uno.
 - **Pasos para reproducirlo:** un listado ordenado de todos los pasos necesarios para llegar al error. Si se repiten esos pasos, hay que llegar al mismo error.
-- **Gravedad:** uno de los niveles de §3.2. Los bloqueantes, críticos y graves suelen ser prioritarios.
+- **Gravedad:** uno de los niveles de la sección 3.2. Los bloqueantes, críticos y graves suelen ser prioritarios.
 - **Descripción:** qué ocurre y **por qué es un error**, comparando con lo que debería ser (los resultados esperados del caso). Suele incluir **capturas de pantalla** para ayudar a desarrollo.
 
 **Reporte claro y conciso completo** (IFTS S4):
@@ -221,7 +221,7 @@ Además: **número de error** (identificador único) y **errores relacionados** 
 📚 *IFTS S3 · IFTS S4*
 
 > 🔄 **Dos contradicciones del material, resueltas.**
-> 1. IFTS S3/S4 dice que "**un error que no puede reproducirse no es un error**", pero IFTS S4 también dice "**siempre debemos reportar los errores no reproducibles**" (§7). La postura correcta es la segunda: un fallo observado y no reproducido **sigue siendo información valiosa**. Se reporta indicando claramente que no se pudo reproducir y con toda la información disponible.
+> 1. IFTS S3/S4 dice que "**un error que no puede reproducirse no es un error**", pero IFTS S4 también dice "**siempre debemos reportar los errores no reproducibles**" (sección 7). La postura correcta es la segunda: un fallo observado y no reproducido **sigue siendo información valiosa**. Se reporta indicando claramente que no se pudo reproducir y con toda la información disponible.
 > 2. IFTS S4 incluye "sugerencias para solucionar el problema" en los comentarios adicionales, pero luego aclara que **el trabajo del tester no es arreglar el error ni sugerir cómo arreglarlo**. La práctica recomendada: el reporte describe **el problema, su impacto y su alcance**; las hipótesis sobre la causa (por ejemplo, "parece que falla solo con nombres de archivo con tildes") **sí** suman, porque acotan la búsqueda; lo que no corresponde es decirle al desarrollador **cómo** escribir el código.
 
 ### 4.4 El informe de defecto según el CTFL (FL-5.5.1, K3)
@@ -240,9 +240,9 @@ Además: **número de error** (identificador único) y **errores relacionados** 
 > | **Severidad** (grado de impacto en los intereses de los implicados o en los requisitos) | Media |
 > | **Prioridad** para corregir | Baja |
 > | **Estado** | Abierto |
-> | **Referencias** (por ejemplo, al caso de prueba o a la historia) | TL-01 / AC4 / TC-REG-005 (ver 11 §9) |
+> | **Referencias** (por ejemplo, al caso de prueba o a la historia) | TL-01 / AC4 / TC-REG-005 (ver [Gestión de pruebas](11-gestion-de-pruebas.md), sección 9) |
 >
-> Parte de esta información la completan automáticamente las herramientas (ID, fecha, autor, estado). El CTFL espera que sepas **redactar** un informe completo a partir de un escenario (es K3): practicá con el ejercicio de §10.
+> Parte de esta información la completan automáticamente las herramientas (ID, fecha, autor, estado). El CTFL espera que sepas **redactar** un informe completo a partir de un escenario (es K3): practicá con el ejercicio de la sección 10.
 
 ---
 
@@ -452,15 +452,15 @@ Motivos por los que el equipo de desarrollo puede resistirse a arreglar un error
 > | Objeción | Respuesta del probador |
 > |---|---|
 > | 1. "En mi máquina funciona" | Identificar la configuración que lo provoca; dos máquinas; datos del entorno exactos |
-> | 2. Pasos extraños | Simplificar los pasos; buscar un camino "normal" que también lo provoque (§6.6) |
+> | 2. Pasos extraños | Simplificar los pasos; buscar un camino "normal" que también lo provoque (sección 6.6) |
 > | 3. Falta información | Pasos completos, datos exactos, evidencia, registros (*logs*) |
-> | 4. No se entiende | Reescribir: título claro, oraciones cortas, un error por reporte (§5.1) |
+> | 4. No se entiende | Reescribir: título claro, oraciones cortas, un error por reporte (sección 5.1) |
 > | 5. Poco realista | Mostrar que también ocurre con valores normales o que hay usuarios reales en esa situación |
 > | 6. Mucho trabajo | Mostrar el impacto (cuántos usuarios, cuánto dinero) para que el negocio decida |
 > | 7. Mucho riesgo | Aceptarlo como decisión de negocio documentada (riesgo residual), no como excusa |
 > | 8 y 9. Sin impacto / no importante | Traducir a impacto de negocio: abandono, reputación, accesibilidad, costo de soporte |
 > | 10. A la gestión no le importa | Llevar la información al informe de avance y a la reunión *Go/No-Go* |
-> | 11. Mala relación | Comunicación constructiva, centrada en el producto, sin culpas (ver [02](02-fundamentos-calidad-y-testing.md) §13.2) |
+> | 11. Mala relación | Comunicación constructiva, centrada en el producto, sin culpas (ver [Fundamentos](02-fundamentos-calidad-y-testing.md), sección 13.2) |
 
 📚 *IFTS S4*
 
@@ -481,7 +481,7 @@ El material cita a **Watts Humphrey** (ingeniero estadounidense conocido como "e
 
 > *"Los errores no reproducibles son errores del tester; los errores de programación son errores de los desarrolladores."*
 
-> Nota de edición: no se pudo verificar la fuente exacta de esta cita. Interpretala como una invitación a **investigar más** antes de rendirse con un error, no como una culpa. Ver §7.1 y §7.2.
+> Nota de edición: no se pudo verificar la fuente exacta de esta cita. Interpretala como una invitación a **investigar más** antes de rendirse con un error, no como una culpa. Ver las secciones 7.1 y 7.2.
 
 **En resumen:** para mejorar en la búsqueda de errores, conviene tener un listado de **condiciones y variaciones** a las que no solemos prestar atención o que nos parecen difíciles de manipular (por ejemplo, probar con un procesador lento o una conexión lenta). Ante un error irreproducible, hay que revisar esta lista antes de reportarlo, por si hay alguna condición que no cambiamos.
 
@@ -503,7 +503,7 @@ Antes de reportar, hay que prestar atención a condiciones que pueden afectar el
 
 Más condiciones comúnmente ignoradas (la lista no es exhaustiva y se amplía con la experiencia):
 
-8. **El orden de las tareas.** Si registramos un producto, luego un cliente y luego una venta de ese producto a ese cliente, todo sale bien; pero si registramos primero el cliente y después el producto, hay un error. Estos errores no son fáciles de descubrir y aparecen más en **pruebas exploratorias** que con casos de prueba (ver [09](09-tecnicas-basadas-en-experiencia.md)).
+8. **El orden de las tareas.** Si registramos un producto, luego un cliente y luego una venta de ese producto a ese cliente, todo sale bien; pero si registramos primero el cliente y después el producto, hay un error. Estos errores no son fáciles de descubrir y aparecen más en **pruebas exploratorias** que con casos de prueba (ver [Basadas en la experiencia](09-tecnicas-basadas-en-experiencia.md)).
 9. **Fallas en el manejo de errores.** Ante un error anterior, el software no lo maneja bien y produce **otra** falla. En ese caso hay que **forzar el primer error** para llegar al segundo.
 10. **Problemas de *time-out*** (tiempo de espera agotado), comunes en sistemas de tiempo real. No siempre los considera desarrollo y son difíciles de replicar si no se sabe que esa es la causa. Si el proceso A le envía un mensaje al proceso B y espera respuesta, ¿qué pasa si B no responde? ¿Qué debería hacer A? ¿Y si B responde mucho después de que expiró el tiempo de espera? Son caminos poco pensados y, peor, **relativamente comunes en producción**, sobre todo con mala conexión o máquinas lentas.
 11. **Errores de estado inicial.** Ocurren solo **la primera vez** que se usa el programa después de instalarlo, o al cargarlo, y no vuelven hasta cerrar y volver a abrir. Son difíciles de replicar: si no entendemos que esa es la causa, podemos pasar horas intentándolo. Para replicarlos, probablemente haya que **desinstalar y reinstalar**, y a veces usar una máquina nueva.
@@ -526,7 +526,7 @@ En la materia IFTS se recomendaba **Trello**, por ser fácil de aprender y útil
 📚 *IFTS S4*
 
 > 🔄 **Actualización (2026).**
-> - **Jira** (Atlassian) es la herramienta dominante en la industria para seguir defectos e historias en equipos ágiles; ver [13-jira-y-zephyr.md](13-jira-y-zephyr.md).
+> - **Jira** (Atlassian) es la herramienta dominante en la industria para seguir defectos e historias en equipos ágiles; ver [Jira y Zephyr](13-jira-y-zephyr.md).
 > - Otras muy usadas: **Azure DevOps Boards**, **GitHub Issues / Projects**, **GitLab Issues**, **YouTrack**, **Linear** y **ClickUp**.
 > - **Bugzilla** sigue existiendo como software libre, con uso principalmente en proyectos de código abierto históricos.
 > - **Trello** sigue siendo útil para aprender o para equipos chicos, pero no es una herramienta especializada: le faltan campos estructurados (severidad, entorno, versión), flujos de trabajo con validaciones y trazabilidad con casos de prueba.
@@ -541,7 +541,7 @@ En la materia IFTS se recomendaba **Trello**, por ser fácil de aprender y útil
 
 **2. Si le mandás a un programador un reporte que solo dice "la app se cierra sola a veces", sin pasos numerados, ¿cómo impacta en el tiempo de resolución y en la relación con el equipo?** *(TT C9)*
 
-> El desarrollador no puede reproducirlo, así que tiene que **adivinar** o volver a preguntarte: se pierden horas (objeciones 3 y 4 de §6.7). Lo más probable es que el ticket quede como "no se puede reproducir" y el defecto llegue a producción. En la relación, erosiona tu **credibilidad**: los próximos reportes tuyos se van a mirar con desconfianza. Aun si el fallo no es reproducible, el reporte debe incluir todo lo que sabés (§7).
+> El desarrollador no puede reproducirlo, así que tiene que **adivinar** o volver a preguntarte: se pierden horas (objeciones 3 y 4 de la sección 6.7). Lo más probable es que el ticket quede como "no se puede reproducir" y el defecto llegue a producción. En la relación, erosiona tu **credibilidad**: los próximos reportes tuyos se van a mirar con desconfianza. Aun si el fallo no es reproducible, el reporte debe incluir todo lo que sabés (sección 7).
 
 **3. Si un líder técnico rechaza un bug con el famoso "no es un error, el sistema se diseñó así a propósito", ¿por qué tener el "resultado esperado" respaldado por la documentación o los criterios de aceptación es tu mejor defensa?** *(TT C9)*
 
@@ -572,7 +572,7 @@ En la materia IFTS se recomendaba **Trello**, por ser fácil de aprender y útil
 | Campo | Contenido |
 |---|---|
 | **1. Título** | El registro rechaza un CV en PDF de 4,8 MB con el error "Formato no soportado" |
-| **2. Descripción** | Al registrarse adjuntando un CV en PDF por debajo del límite de 5 MB, el formulario muestra un error de formato y no permite completar el registro. Según TL-01, se admiten CV en PDF o DOCX de menos de 5 MB (ver 06 §12.1). Con PDF de menos de 1 MB el registro funciona, por lo que el problema parece depender del tamaño y no del formato |
+| **2. Descripción** | Al registrarse adjuntando un CV en PDF por debajo del límite de 5 MB, el formulario muestra un error de formato y no permite completar el registro. Según TL-01, se admiten CV en PDF o DOCX de menos de 5 MB (ver [Requisitos e historias](06-requisitos-e-historias-de-usuario.md), sección 12.1). Con PDF de menos de 1 MB el registro funciona, por lo que el problema parece depender del tamaño y no del formato |
 | **3. Pasos para reproducir** | 1. Abrir `https://<portal-de-pruebas>/register` sin sesión iniciada. 2. Ingresar `Ana` en "Nombre". 3. Ingresar `Pérez` en "Apellido". 4. Ingresar `qa.bug+001@ejemplo.com` en "Email". 5. Ingresar `Segura2026` en "Contraseña". 6. Adjuntar el archivo `cv_4_8mb.pdf` (4,8 MB, PDF válido; se adjunta al reporte). 7. Marcar la casilla de términos y condiciones. 8. Hacer clic en "Registrarse" |
 | **4. Resultado esperado** | El sistema acepta el PDF, crea la cuenta y redirige a `login.html` (TL-01, registro exitoso) |
 | **5. Resultado real** | Debajo del campo CV aparece en rojo: **"Error: Formato no soportado"**. El formulario no se envía y no se crea la cuenta |
@@ -599,4 +599,4 @@ En la materia IFTS se recomendaba **Trello**, por ser fácil de aprender y útil
 
 ---
 
-📚 **Fuentes de este archivo:** Talento Tech — Clase 9 (completa: diagnóstico del mecánico, ciclo de vida, anatomía del reporte, severidad, prioridad, ejemplo BUG-015, preguntas, ejercicio) y Clase 4 (prioridad y severidad) · IFTS 29 — Semana 3 (§10 Registro y seguimiento de fallas) · IFTS 29 — Semana 4 (completa: introducción, *Bug Advocacy*, cómo usarla, motivar, error 1 y seguimientos de Kaner, error 2 "en mi máquina", valores no límite, objeciones, no reproducibles, condiciones A y B, reportes claros, partes, herramientas, escritura, ejemplos) · ISTQB CTFL v4.0 Programa de Estudio (ES) / v4.0.1, sección 5.5 · ISO/IEC/IEEE 29119-3 · C. Kaner, J. Bach y B. Pettichord, *Lessons Learned in Software Testing* (2002) · Curso BBST *Bug Advocacy* (Kaner)
+📚 **Fuentes de este archivo:** Talento Tech — Clase 9 (completa: diagnóstico del mecánico, ciclo de vida, anatomía del reporte, severidad, prioridad, ejemplo BUG-015, preguntas, ejercicio) y Clase 4 (prioridad y severidad) · IFTS 29 — Semana 3 (sección 10 Registro y seguimiento de fallas) · IFTS 29 — Semana 4 (completa: introducción, *Bug Advocacy*, cómo usarla, motivar, error 1 y seguimientos de Kaner, error 2 "en mi máquina", valores no límite, objeciones, no reproducibles, condiciones A y B, reportes claros, partes, herramientas, escritura, ejemplos) · ISTQB CTFL v4.0 Programa de Estudio (ES) / v4.0.1, sección 5.5 · ISO/IEC/IEEE 29119-3 · C. Kaner, J. Bach y B. Pettichord, *Lessons Learned in Software Testing* (2002) · Curso BBST *Bug Advocacy* (Kaner)

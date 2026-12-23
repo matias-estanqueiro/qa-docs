@@ -1,8 +1,8 @@
-# 09 · Técnicas de prueba basadas en la experiencia
+# Técnicas de prueba basadas en la experiencia
 
 > **Capítulo CTFL:** 4.4 — Técnicas de prueba basadas en la experiencia (FL-4.4.1 a FL-4.4.3)
-> **Fuentes:** IFTS 29 Semana 2 (§11: adivinación de defectos) · Talento Tech Clase 4 y Clase 16 (menciones a la prueba exploratoria) · Programa de estudio CTFL v4.0 (ES) / v4.0.1
-> **Convenciones:** ver [00-indice-y-guia.md](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
+> **Fuentes:** IFTS 29 Semana 2 (sección 11: adivinación de defectos) · Talento Tech Clase 4 y Clase 16 (menciones a la prueba exploratoria) · Programa de estudio CTFL v4.0 (ES) / v4.0.1
+> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 >
 > **Nota:** las cursadas tratan este tema de forma breve (IFTS solo desarrolla la adivinación de defectos; Talento Tech menciona la prueba exploratoria como técnica "más libre" y como tarea donde el humano sigue siendo insustituible frente a la automatización). La mayor parte de este archivo es **ampliación** para cubrir el capítulo 4.4 del CTFL.
 
@@ -64,7 +64,7 @@ Es difícil dar un procedimiento, porque es mayormente intuitiva y *ad hoc*. **L
 
 El material IFTS aplica la técnica al programa **MTEST**, un ejemplo clásico del libro de Myers.
 
-> **Contexto:** MTEST **corrige exámenes de opción múltiple** a partir de un archivo de texto con un título, los registros de respuestas correctas (terminados en "2", con la cantidad de preguntas) y los registros de respuestas de cada estudiante (terminados en "3", con su legajo); produce informes ordenados por legajo y por nota, estadísticas (media, mediana y desviación estándar) y el porcentaje de aciertos por pregunta. La especificación completa y los **39 casos de valores límite** de la cátedra están en [07-tecnicas-caja-negra.md](07-tecnicas-caja-negra.md) §3.7.
+> **Contexto:** MTEST **corrige exámenes de opción múltiple** a partir de un archivo de texto con un título, los registros de respuestas correctas (terminados en "2", con la cantidad de preguntas) y los registros de respuestas de cada estudiante (terminados en "3", con su legajo); produce informes ordenados por legajo y por nota, estadísticas (media, mediana y desviación estándar) y el porcentaje de aciertos por pregunta. La especificación completa y los **39 casos de valores límite** de la cátedra están en [Caja negra](07-tecnicas-caja-negra.md), sección 3.7.
 
 Preguntas de adivinación de defectos que **no surgieron** con el análisis de valores límite:
 
@@ -77,7 +77,7 @@ Preguntas de adivinación de defectos que **no surgieron** con el análisis de v
 
 📚 *IFTS S2*
 
-> 📌 **Qué enseñan estas preguntas:** cada una apunta a una **categoría típica** de defecto: valores vacíos (1, 5), datos fuera de orden (2), duplicados (3), reglas de cálculo con casos especiales (4) y valores fuera del dominio (6). Esa clasificación es la base de las listas de §2.3.
+> 📌 **Qué enseñan estas preguntas:** cada una apunta a una **categoría típica** de defecto: valores vacíos (1, 5), datos fuera de orden (2), duplicados (3), reglas de cálculo con casos especiales (4) y valores fuera del dominio (6). Esa clasificación es la base de las listas de la sección 2.3.
 
 ### 2.3 La predicción de errores según el CTFL (FL-4.4.1)
 
@@ -121,7 +121,7 @@ Preguntas de adivinación de defectos que **no surgieron** con el análisis de v
 > - explorarlo más a fondo con pruebas focalizadas;
 > - crear pruebas para áreas **no probadas**.
 >
-> **No es improvisar.** El principio 7 de Myers advertía contra los "casos de prueba improvisados" sin registro (ver [02](02-fundamentos-calidad-y-testing.md) §11). La prueba exploratoria profesional tiene **estructura**:
+> **No es improvisar.** El principio 7 de Myers advertía contra los "casos de prueba improvisados" sin registro (ver [Fundamentos](02-fundamentos-calidad-y-testing.md), sección 11). La prueba exploratoria profesional tiene **estructura**:
 >
 > - **Prueba exploratoria basada en sesiones** (*session-based*): el trabajo se organiza en **sesiones de tiempo acotado** (por lo general entre 60 y 120 minutos).
 > - Cada sesión tiene un **contrato de prueba** (*test charter*) con los **objetivos** de la sesión.
@@ -136,7 +136,7 @@ Preguntas de adivinación de defectos que **no surgieron** con el análisis de v
 > - para **conocer** rápidamente un sistema nuevo;
 > - en contextos **ágiles**, para dar retroalimentación rápida en cada incremento.
 >
-> **Es más eficaz cuando el probador tiene experiencia, conocimiento del dominio y habilidades** como curiosidad, creatividad y pensamiento analítico (ver [02](02-fundamentos-calidad-y-testing.md) §13). Puede **incorporar otras técnicas** durante la sesión (por ejemplo, partición de equivalencia sobre un campo que resultó interesante).
+> **Es más eficaz cuando el probador tiene experiencia, conocimiento del dominio y habilidades** como curiosidad, creatividad y pensamiento analítico (ver [Fundamentos](02-fundamentos-calidad-y-testing.md), sección 13). Puede **incorporar otras técnicas** durante la sesión (por ejemplo, partición de equivalencia sobre un campo que resultó interesante).
 
 ### 3.2 El contrato de prueba (*charter*)
 
@@ -184,7 +184,7 @@ Preguntas de adivinación de defectos que **no surgieron** con el análisis de v
 
 - Talento Tech presenta los **casos de prueba formales** como indispensables y anticipa que existen técnicas "más libres" como la prueba exploratoria *(TT C4)*.
 - Al hablar de automatización, señala que lo que **queda para el humano** son, entre otras, **las pruebas exploratorias y las de usabilidad** *(TT C16)*, y menciona la prueba exploratoria y funcional entre las habilidades a desarrollar.
-- IFTS observa, al hablar de reportes, que algunos defectos difíciles de reproducir **aparecen más en instancias de pruebas exploratorias** que con casos de prueba *(IFTS S4)*; ver [12-gestion-de-defectos.md](12-gestion-de-defectos.md).
+- IFTS observa, al hablar de reportes, que algunos defectos difíciles de reproducir **aparecen más en instancias de pruebas exploratorias** que con casos de prueba *(IFTS S4)*; ver [Gestión de defectos](12-gestion-de-defectos.md).
 
 📚 *TT C4 · TT C16 · IFTS S4*
 
@@ -201,7 +201,7 @@ Preguntas de adivinación de defectos que **no surgieron** con el análisis de v
 > - **Hay que actualizarlas** según el análisis de defectos: con el tiempo, los desarrolladores aprenden a evitar los errores de la lista y esta **pierde eficacia** (principio 5: las pruebas se desgastan). También hay que agregar ítems para defectos de alta severidad descubiertos recientemente.
 > - **Sin casos detallados**, la lista aporta guía y consistencia. Si es de alto nivel, habrá **variabilidad** en la ejecución: mayor cobertura posible, pero menor repetibilidad.
 >
-> **Relación con las cursadas:** el **checklist de errores de Myers** que usa IFTS para las inspecciones ([05](05-pruebas-estaticas.md) §5) es una lista de comprobación aplicada a **prueba estática**. También es muy común usar listas en prueba dinámica, por ejemplo para **accesibilidad**, **formularios** o **compatibilidad**.
+> **Relación con las cursadas:** el **checklist de errores de Myers** que usa IFTS para las inspecciones ([Pruebas estáticas](05-pruebas-estaticas.md), sección 5) es una lista de comprobación aplicada a **prueba estática**. También es muy común usar listas en prueba dinámica, por ejemplo para **accesibilidad**, **formularios** o **compatibilidad**.
 >
 > **Ejemplo — lista para cualquier formulario web:**
 >
@@ -231,7 +231,7 @@ Preguntas de adivinación de defectos que **no surgieron** con el análisis de v
 > | Nueva funcionalidad en un *sprint* | Casos derivados de los AC **+** una sesión exploratoria corta |
 > | Regresión | Casos formales (idealmente automatizados) **+** exploración de las áreas cambiadas |
 >
-> La estrategia de IFTS lo resume ([07](07-tecnicas-caja-negra.md) §7): valores frontera + clases de equivalencia + **predicción de errores para agregar casos de sentido común** + caja blanca.
+> La estrategia de IFTS lo resume ([Caja negra](07-tecnicas-caja-negra.md), sección 7): valores frontera + clases de equivalencia + **predicción de errores para agregar casos de sentido común** + caja blanca.
 
 ---
 
@@ -305,7 +305,7 @@ PENDIENTE PARA OTRA SESIÓN:
  - Probar con PDF protegido con contraseña y PDF dañado.
 ```
 
-**Por qué es un buen resultado:** la sesión tuvo un objetivo claro, combinó predicción de errores con valores frontera (5 MB), dejó **evidencia trazable** (defectos con ID), detectó **ambigüedades de la especificación** y dejó un plan para continuar. Los defectos se reportan con la estructura de [12-gestion-de-defectos.md](12-gestion-de-defectos.md).
+**Por qué es un buen resultado:** la sesión tuvo un objetivo claro, combinó predicción de errores con valores frontera (5 MB), dejó **evidencia trazable** (defectos con ID), detectó **ambigüedades de la especificación** y dejó un plan para continuar. Los defectos se reportan con la estructura de [Gestión de defectos](12-gestion-de-defectos.md).
 
 ---
 
@@ -318,4 +318,4 @@ PENDIENTE PARA OTRA SESIÓN:
 
 ---
 
-📚 **Fuentes de este archivo:** IFTS 29 — Semana 2 (§11 Adivinación de defectos, preguntas sobre MTEST) · Talento Tech — Clase 4 (mención a la prueba exploratoria) y Clase 16 (lo que queda para el humano) · IFTS 29 — Semana 4 (defectos que aparecen en pruebas exploratorias) · ISTQB CTFL v4.0 Programa de Estudio (ES) / v4.0.1, sección 4.4 · G. Myers, *The Art of Software Testing* · E. Hendrickson, *Explore It!* (2013) · J. Whittaker, *Exploratory Software Testing* (2009)
+📚 **Fuentes de este archivo:** IFTS 29 — Semana 2 (sección 11 Adivinación de defectos, preguntas sobre MTEST) · Talento Tech — Clase 4 (mención a la prueba exploratoria) y Clase 16 (lo que queda para el humano) · IFTS 29 — Semana 4 (defectos que aparecen en pruebas exploratorias) · ISTQB CTFL v4.0 Programa de Estudio (ES) / v4.0.1, sección 4.4 · G. Myers, *The Art of Software Testing* · E. Hendrickson, *Explore It!* (2013) · J. Whittaker, *Exploratory Software Testing* (2009)

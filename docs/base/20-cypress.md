@@ -1,8 +1,8 @@
-# 20 · Cypress
+# Cypress
 
-> **Capítulo CTFL:** ⚠️ las herramientas concretas no forman parte del CTFL; el marco general está en el capítulo 6 (ver [16](16-fundamentos-automatizacion.md)).
+> **Capítulo CTFL:** ⚠️ las herramientas concretas no forman parte del CTFL; el marco general está en el capítulo 6 (ver [Fundamentos de automatización](16-fundamentos-automatizacion.md)).
 > **Fuentes:** IFTS 29 Semana 13 ("Características de la herramienta Cypress", completa; basada en la documentación oficial de Cypress 10) · [Documentación de Cypress](https://docs.cypress.io)
-> **Convenciones:** ver [00-indice-y-guia.md](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
+> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 > **Sobre el código.** Cypress se escribe **en JavaScript** (o TypeScript), así que aquí el código del material ya está en el lenguaje principal de esta base: se transcribió de las imágenes del PDF con los comentarios traducidos al español. Las imágenes del material muestran **Cypress 10**; las diferencias con la versión actual (**Cypress 16**, septiembre de 2026) se marcan con 🔄.
 
@@ -94,7 +94,7 @@ Como ejecuta la mayoría de los comandos **dentro del navegador**, **no hay demo
 - **Viaje en el tiempo** (*time travel*): Cypress toma **instantáneas** y permite volver al estado de la aplicación en cada comando.
 - Las **herramientas de desarrollador** del navegador funcionan durante las pruebas: consola, red, inspector, e incluso `debugger` en el código de la prueba o de la aplicación.
 
-> 📌 **Contrapartida de esta arquitectura** (lo que el material no dice): correr **dentro** del navegador impone límites. Una prueba de Cypress controla **una sola pestaña** (no maneja múltiples pestañas ni ventanas como Selenium, §9.4 de [19](19-selenium-webdriver.md)); los navegadores soportados son los basados en **Chromium**, **Firefox** y, de forma experimental, **WebKit**; el código de prueba es **solo JavaScript/TypeScript**; y algunas interacciones nativas (por ejemplo, el diálogo de impresión o ciertos eventos de teclado del sistema operativo) no se pueden reproducir. Ver la comparación completa en [20b](20b-comparativa-selenium-cypress-playwright.md).
+> 📌 **Contrapartida de esta arquitectura** (lo que el material no dice): correr **dentro** del navegador impone límites. Una prueba de Cypress controla **una sola pestaña** (no maneja múltiples pestañas ni ventanas como Selenium, sección 9.4 de [Selenium WebDriver](19-selenium-webdriver.md)); los navegadores soportados son los basados en **Chromium**, **Firefox** y, de forma experimental, **WebKit**; el código de prueba es **solo JavaScript/TypeScript**; y algunas interacciones nativas (por ejemplo, el diálogo de impresión o ciertos eventos de teclado del sistema operativo) no se pueden reproducir. Ver la comparación completa en [Comparativa de herramientas](20b-comparativa-selenium-cypress-playwright.md).
 
 📚 *IFTS S13*
 
@@ -106,7 +106,7 @@ Como ejecuta la mayoría de los comandos **dentro del navegador**, **no hay demo
 |---|---|---|
 | **De punta a punta** (*end-to-end*, E2E) | El uso original de Cypress: **visita la aplicación** en un navegador y actúa por la interfaz **como un usuario real** | Abrir la aplicación de tareas, agregar dos y verificar que se muestren |
 | **De componente** | **Monta un componente** de un *framework* compatible (React, Vue, Angular, Svelte) y lo prueba aislado, "como una mini aplicación web" | Montar `<TodoList>` con dos tareas y verificar que muestre dos |
-| **De API** | Hace **llamadas HTTP** arbitrarias con `cy.request()` | Ver §9.4 y [15](15-testing-de-apis.md) |
+| **De API** | Hace **llamadas HTTP** arbitrarias con `cy.request()` | Ver la sección 9.4 y [APIs y Postman](15-testing-de-apis.md) |
 
 ```javascript
 // Prueba E2E
@@ -540,7 +540,7 @@ it('sí espera a los comandos de Cypress', () => {
 
 Cypress diseñó así su API porque el DOM es **altamente mutable** y se vuelve obsoleto constantemente: para evitar la intermitencia y saber cuándo avanzar, administra los comandos de forma **determinista y controlada**.
 
-**¿Por qué no se puede usar `async/await`?** Porque los comandos **no son promesas** (§5.14): son intencionalmente distintos.
+**¿Por qué no se puede usar `async/await`?** Porque los comandos **no son promesas** (sección 5.14): son intencionalmente distintos.
 
 ### 5.12 Evitar bucles
 
@@ -642,9 +642,9 @@ Hay decisiones de diseño **intencionales** (no limitaciones técnicas) que pued
 
 **2. No se puede agregar un manejador de errores `.catch` a un comando fallido.** No hay recuperación de errores incorporada: un comando y sus aserciones **pasan**, o si uno falla, **los demás no se ejecutan** y la prueba falla.
 
-**¿Y el flujo condicional (`if/else`)?** "Si un elemento existe (o no), hacer tal cosa": el problema es que ese flujo termina siendo **no determinista**: distintas ejecuciones pueden comportarse distinto. Solo hay un puñado de situaciones muy específicas en las que se justifica; es posible hacerlo (como en §5.11), pero conociendo los riesgos.
+**¿Y el flujo condicional (`if/else`)?** "Si un elemento existe (o no), hacer tal cosa": el problema es que ese flujo termina siendo **no determinista**: distintas ejecuciones pueden comportarse distinto. Solo hay un puñado de situaciones muy específicas en las que se justifica; es posible hacerlo (como en la sección 5.11), pero conociendo los riesgos.
 
-> 📌 **La regla práctica:** una prueba debe **controlar el estado** de la aplicación (con datos sembrados o *stubs*, §8) para saber **de antemano** qué va a pasar, en lugar de preguntar "¿apareció el banner?" y decidir sobre la marcha. Una prueba que a veces toma un camino y a veces otro **no prueba siempre lo mismo**.
+> 📌 **La regla práctica:** una prueba debe **controlar el estado** de la aplicación (con datos sembrados o *stubs*, sección 8) para saber **de antemano** qué va a pasar, en lugar de preguntar "¿apareció el banner?" y decidir sobre la marcha. Una prueba que a veces toma un camino y a veces otro **no prueba siempre lo mismo**.
 
 📚 *IFTS S13*
 
@@ -861,7 +861,7 @@ Cypress la muestra **en rojo** (`true` no es igual a `false`), con la **traza de
 
 ### 7.3 Una prueba real: preparar, actuar, verificar
 
-Una prueba sólida suele cubrir **tres fases** (el patrón AAA de [17](17-pruebas-unitarias-y-dobles.md) §4.4):
+Una prueba sólida suele cubrir **tres fases** (el patrón AAA de [Pruebas unitarias](17-pruebas-unitarias-y-dobles.md), sección 4.4):
 
 1. **Preparar** el estado de la aplicación.
 2. **Tomar una acción.**
@@ -972,7 +972,7 @@ Lo primero es levantar el **servidor de desarrollo local** que aloja la aplicaci
 
 Igual, se pueden hacer ambas cosas.
 
-> 📌 En la práctica, las *suites* de Cypress también se ejecutan contra **ambientes de QA o *staging*** en el *pipeline* (ver [03](03-testing-en-el-ciclo-de-vida.md) §10). Lo que importa es tener **control sobre los datos** del ambiente.
+> 📌 En la práctica, las *suites* de Cypress también se ejecutan contra **ambientes de QA o *staging*** en el *pipeline* (ver [Ciclo de vida](03-testing-en-el-ciclo-de-vida.md), sección 10). Lo que importa es tener **control sobre los datos** del ambiente.
 
 ### 8.2 Paso 2 — Visitar el servidor
 
@@ -1254,7 +1254,7 @@ module.exports = defineConfig({
 
 ### 9.2 Pruebas responsivas con `cy.viewport()`
 
-Conecta con [14](14-testing-mobile-y-responsive.md):
+Conecta con [Mobile y responsive](14-testing-mobile-y-responsive.md):
 
 ```javascript
 const dispositivos = ['iphone-se2', 'ipad-2', [1280, 720]];
@@ -1273,7 +1273,7 @@ dispositivos.forEach((dispositivo) => {
 
 ### 9.3 Organizar con Page Objects (o comandos personalizados)
 
-El patrón *Page Object* de [19](19-selenium-webdriver.md) §11 también se aplica en Cypress. La comunidad de Cypress tiende a preferir **comandos personalizados** y funciones de ayuda; ambas opciones son válidas siempre que los **selectores estén en un solo lugar**.
+El patrón *Page Object* de [Selenium WebDriver](19-selenium-webdriver.md), sección 11 también se aplica en Cypress. La comunidad de Cypress tiende a preferir **comandos personalizados** y funciones de ayuda; ambas opciones son válidas siempre que los **selectores estén en un solo lugar**.
 
 ```javascript
 // cypress/pages/registro.page.js
@@ -1290,7 +1290,7 @@ export const registroPage = {
 
 ### 9.4 Pruebas de API con `cy.request()`
 
-Conecta con [15](15-testing-de-apis.md):
+Conecta con [APIs y Postman](15-testing-de-apis.md):
 
 ```javascript
 describe('API de usuarios', () => {
@@ -1343,7 +1343,7 @@ jobs:
 
 ## 10. Ejercicio práctico: el registro de Talento Lab con Cypress
 
-> 📌 **Ejercicio de práctica (ampliación).** El material no incluye una consigna para la Semana 13. Este ejercicio integra los conceptos de la semana con el **módulo de registro** que recorre toda la base de conocimiento (ficha de TL-01 en [06](06-requisitos-e-historias-de-usuario.md) §12.1; estrategia en [11](11-gestion-de-pruebas.md) §9).
+> 📌 **Ejercicio de práctica (ampliación).** El material no incluye una consigna para la Semana 13. Este ejercicio integra los conceptos de la semana con el **módulo de registro** que recorre toda la base de conocimiento (ficha de TL-01 en [Requisitos e historias](06-requisitos-e-historias-de-usuario.md), sección 12.1; estrategia en [Gestión de pruebas](11-gestion-de-pruebas.md), sección 9).
 
 **Enunciado.** La página `/register` tiene los campos **nombre** (`data-cy="nombre"`), **apellido** (`data-cy="apellido"`), **email** (`data-cy="email"`), **contraseña** (`data-cy="password"`), **CV** (`data-cy="cv"`, un campo de archivo), una casilla de **términos** (`data-cy="terminos"`, obligatoria con el atributo `required` de HTML5) y el botón **Registrarse** (`data-cy="btn-registrar"`). Al registrarse, la aplicación hace `POST /api/users`:
 
@@ -1440,7 +1440,7 @@ describe('Registro de postulantes', () => {
 **Por qué es una buena resolución:**
 
 - Sigue la estrategia recomendada por el material: **una** prueba E2E **real** (caso 1) y los casos extremos **con *stubs*** (casos 2 y 4), rápidos y deterministas.
-- Usa **`cy.intercept` como espía** en el caso 1 para verificar el **201** sin alterar la respuesta (conecta con la diferencia 200/201 de [15](15-testing-de-apis.md) §10), y en el caso 3 para demostrar que **no hubo** petición.
+- Usa **`cy.intercept` como espía** en el caso 1 para verificar el **201** sin alterar la respuesta (conecta con la diferencia 200/201 de [APIs y Postman](15-testing-de-apis.md), sección 10), y en el caso 3 para demostrar que **no hubo** petición.
 - Verifica los **resultados literales** de la especificación: el texto exacto del mensaje y el destino del enlace, no solo que "aparezca un error".
 - El caso 3 prueba la **validación nativa** del navegador: el mensaje que muestra el navegador depende del idioma y de la versión, así que no se compara su texto, sino el estado de validez del campo (`validity.valueMissing`).
 - **Selectores `data-cy`**, una **acción por cadena**, ninguna espera fija (`cy.wait` solo con **alias** de red) y la contraseña fuera del registro (`log: false`).

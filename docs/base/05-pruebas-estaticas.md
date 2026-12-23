@@ -1,8 +1,8 @@
-# 05 · Pruebas estáticas: revisiones, inspecciones y análisis estático
+# Pruebas estáticas: revisiones, inspecciones y análisis estático
 
 > **Capítulo CTFL:** 3 — Prueba estática (FL-3.1.1 a FL-3.2.5)
-> **Fuentes:** IFTS 29 Semana 5 (completa) · IFTS 29 Semana 1 (§7, enfoque estático) · Programa de estudio CTFL v4.0 (ES) / v4.0.1 · ISO/IEC 20246:2017
-> **Convenciones:** ver [00-indice-y-guia.md](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
+> **Fuentes:** IFTS 29 Semana 5 (completa) · IFTS 29 Semana 1 (sección 7, enfoque estático) · Programa de estudio CTFL v4.0 (ES) / v4.0.1 · ISO/IEC 20246:2017
+> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 ---
 
@@ -33,7 +33,7 @@
 
 ## 1. Introducción: el enfoque estático
 
-En [02-fundamentos-calidad-y-testing.md](02-fundamentos-calidad-y-testing.md) §9 vimos los enfoques que ayudan con la verificación y la validación. Recordemos la definición:
+En [Fundamentos](02-fundamentos-calidad-y-testing.md), sección 9 vimos los enfoques que ayudan con la verificación y la validación. Recordemos la definición:
 
 Con el **enfoque estático** buscamos errores o defectos **sin necesidad de ejecutar el sistema**, y se aplica en **todas las etapas** del desarrollo. Consiste en:
 
@@ -44,9 +44,9 @@ Con el **enfoque estático** buscamos errores o defectos **sin necesidad de ejec
 Los métodos del enfoque estático permiten **encontrar errores temprano**, disminuyendo el costo de corregirlos y aumentando la probabilidad de corregirlos bien.
 
 > 🔄 **Correcciones al material.**
-> 1. IFTS S5 dice que las técnicas del enfoque estático son "refactoring, mocking, stubbing". Es una confusión: la **refactorización** es una práctica de desarrollo (mejorar el código sin cambiar su comportamiento) y los **mocks y stubs** son dobles de prueba que se usan en **pruebas dinámicas** (se ejecuta el código). Se tratan en [17-pruebas-unitarias-y-dobles.md](17-pruebas-unitarias-y-dobles.md). Las técnicas estáticas son las **revisiones** (inspección, *walkthrough*, revisión técnica, revisión informal, prueba de escritorio) y el **análisis estático** con herramientas.
+> 1. IFTS S5 dice que las técnicas del enfoque estático son "refactoring, mocking, stubbing". Es una confusión: la **refactorización** es una práctica de desarrollo (mejorar el código sin cambiar su comportamiento) y los **mocks y stubs** son dobles de prueba que se usan en **pruebas dinámicas** (se ejecuta el código). Se tratan en [Pruebas unitarias](17-pruebas-unitarias-y-dobles.md). Las técnicas estáticas son las **revisiones** (inspección, *walkthrough*, revisión técnica, revisión informal, prueba de escritorio) y el **análisis estático** con herramientas.
 > 2. El material dice que las estrategias de caja negra y caja blanca y las técnicas estáticas "son pruebas humanas, no automáticas". La caja negra y la caja blanca son **dinámicas** y pueden ser **manuales o automatizadas**. Las que son "humanas" (no ejecutadas por computadora) son las **revisiones**; el análisis estático, en cambio, lo hace una herramienta.
-> 3. Las herramientas que cita (Crucible y el *diff* de GitHub) se actualizaron en [02](02-fundamentos-calidad-y-testing.md) §9.1: Crucible está discontinuado; hoy se revisa en *pull requests* y se analiza con *linters* y SonarQube/CodeQL (ver §9).
+> 3. Las herramientas que cita (Crucible y el *diff* de GitHub) se actualizaron en [Fundamentos](02-fundamentos-calidad-y-testing.md), sección 9.1: Crucible está discontinuado; hoy se revisa en *pull requests* y se analiza con *linters* y SonarQube/CodeQL (ver la sección 9).
 
 📚 *IFTS S5 · IFTS S1*
 
@@ -114,7 +114,7 @@ Comparación con las pruebas dinámicas (caja negra), según el material:
 
 ### 3.1 Beneficios de la retroalimentación temprana y frecuente (FL-3.2.1)
 
-> 📌 **Ampliación.** Involucrar a los implicados **temprano y seguido** permite detectar a tiempo problemas de calidad. Si los implicados casi no participan durante el desarrollo, el producto puede no cumplir su visión original o actual: hay que rehacer trabajo, se incumplen plazos, se culpan unos a otros y hasta puede fracasar el proyecto. La retroalimentación frecuente **evita malentendidos sobre los requisitos** y asegura que los cambios se entiendan e implementen antes. El equipo construye lo que los implicados necesitan y puede concentrarse en las funciones que más valor aportan. En ágil, esto ocurre en el refinamiento, las demos del *sprint review* y la colaboración diaria (ver [06-requisitos-e-historias-de-usuario.md](06-requisitos-e-historias-de-usuario.md)).
+> 📌 **Ampliación.** Involucrar a los implicados **temprano y seguido** permite detectar a tiempo problemas de calidad. Si los implicados casi no participan durante el desarrollo, el producto puede no cumplir su visión original o actual: hay que rehacer trabajo, se incumplen plazos, se culpan unos a otros y hasta puede fracasar el proyecto. La retroalimentación frecuente **evita malentendidos sobre los requisitos** y asegura que los cambios se entiendan e implementen antes. El equipo construye lo que los implicados necesitan y puede concentrarse en las funciones que más valor aportan. En ágil, esto ocurre en el refinamiento, las demos del *sprint review* y la colaboración diaria (ver [Requisitos e historias](06-requisitos-e-historias-de-usuario.md)).
 
 ### 3.2 El proceso de revisión (FL-3.2.2)
 
@@ -132,7 +132,7 @@ Comparación con las pruebas dinámicas (caja negra), según el material:
 > | **Comunicación y análisis** | Las anomalías se analizan y discuten (a menudo en una reunión): se decide su estado, quién es responsable y qué acciones tomar. También se evalúa la calidad del producto y se decide si se cumplen los criterios de salida |
 > | **Corrección e informe** | Se crea un informe de defecto por cada uno (para seguir las acciones correctivas). Al cumplirse los criterios de salida, el producto se acepta y se informan los resultados |
 >
-> Así, las sesiones de inspección y *walkthrough* que describe el material IFTS (§4 y §6) son implementaciones concretas de este proceso.
+> Así, las sesiones de inspección y *walkthrough* que describe el material IFTS (secciones 4 y 6) son implementaciones concretas de este proceso.
 
 ### 3.3 Roles en las revisiones (FL-3.2.3)
 
@@ -186,7 +186,7 @@ Un equipo de inspección suele tener **4 personas** con roles y tareas específi
 **Durante la sesión:** el moderador guía la reunión, manteniéndola **enfocada en la búsqueda de errores y no en su corrección**. Los errores se corrigen después, a cargo del programador.
 
 1. **Narración del programa:** el programador presenta el código y explica su lógica **sentencia por sentencia**. Los participantes plantean preguntas y dudas durante la narración para identificar posibles errores en tiempo real. **A menudo, el propio programador encuentra la mayoría de los errores** durante esta etapa, al explicar su código en voz alta.
-2. **Revisión con un checklist:** el programa se analiza con una lista de errores comunes de programación (ver §5).
+2. **Revisión con un checklist:** el programa se analiza con una lista de errores comunes de programación (ver la sección 5).
 
 **Después de la sesión:** el programador recibe la **lista de errores** detectados. Si hay muchos errores o correcciones complejas, puede programarse **otra inspección** para verificar las correcciones. La lista se analiza y **categoriza según el checklist**, lo que ayuda a refinar futuras inspecciones.
 
@@ -401,7 +401,7 @@ END;
 4. ¿Es el programa **suficientemente robusto**? ¿Valida toda entrada?
 5. ¿**Falta alguna función** del programa?
 
-> 📌 **Hoy, los puntos 1 a 3 los cubre el análisis estático automático** (ver §9): ESLint marca variables no usadas o no definidas, comparaciones sospechosas y código inalcanzable; TypeScript detecta tipos incompatibles y parámetros faltantes. El equipo de inspección puede dedicar su tiempo a lo que la herramienta no ve: lógica de negocio, casos de borde, robustez y funciones faltantes.
+> 📌 **Hoy, los puntos 1 a 3 los cubre el análisis estático automático** (ver la sección 9): ESLint marca variables no usadas o no definidas, comparaciones sospechosas y código inalcanzable; TypeScript detecta tipos incompatibles y parámetros faltantes. El equipo de inspección puede dedicar su tiempo a lo que la herramienta no ve: lógica de negocio, casos de borde, robustez y funciones faltantes.
 
 📚 *IFTS S5*
 
@@ -581,7 +581,7 @@ En resumen, las pruebas de escritorio son **mejores que no hacer nada**, pero **
 > | 2 | 2 | 10 | 16 |
 > | fin | 3 | (sale del ciclo) | 16 → devuelve 16 / 3 = **5,33** |
 >
-> La traza revela **dos defectos**: el ciclo empieza en `i = 1` y se saltea la primera nota (*off-by-one*, §5.6), y con una lista vacía divide por cero y devuelve `NaN` (§5.4). Se encontraron **sin ejecutar** el programa.
+> La traza revela **dos defectos**: el ciclo empieza en `i = 1` y se saltea la primera nota (*off-by-one*, sección 5.6), y con una lista vacía divide por cero y devuelve `NaN` (sección 5.4). Se encontraron **sin ejecutar** el programa.
 
 ### 8.2 Lectura de código: evaluación entre pares ⚠️
 
@@ -614,7 +614,7 @@ Participan un **administrador del proceso**, **desarrolladores** y **revisores**
 > - Código inalcanzable o duplicado.
 > - Comparaciones sospechosas (`2 < i < 10`, `==` en lugar de `===` en JavaScript).
 > - Incumplimiento de estándares de codificación.
-> - **Complejidad** excesiva (complejidad ciclomática, ver [08-tecnicas-caja-blanca.md](08-tecnicas-caja-blanca.md) §3).
+> - **Complejidad** excesiva (complejidad ciclomática, ver [Caja blanca](08-tecnicas-caja-blanca.md), sección 3).
 > - **Vulnerabilidades de seguridad** (inyección SQL, XSS, secretos en el código) y dependencias con fallas conocidas.
 > - **Errores de tipos**, con lenguajes o herramientas tipadas (TypeScript).
 >
@@ -629,7 +629,7 @@ Participan un **administrador del proceso**, **desarrolladores** y **revisores**
 > | **GitHub CodeQL**, **Semgrep** | Análisis de seguridad por patrones |
 > | **Dependabot**, **npm audit** | Vulnerabilidades conocidas en dependencias |
 >
-> Se integran en el editor (aviso inmediato) y en el *pipeline* de **integración continua**, donde pueden **bloquear** una integración si no se cumplen los umbrales de calidad (*quality gates*). Es una aplicación directa del *shift-left* (ver [03-testing-en-el-ciclo-de-vida.md](03-testing-en-el-ciclo-de-vida.md) §8).
+> Se integran en el editor (aviso inmediato) y en el *pipeline* de **integración continua**, donde pueden **bloquear** una integración si no se cumplen los umbrales de calidad (*quality gates*). Es una aplicación directa del *shift-left* (ver [Ciclo de vida](03-testing-en-el-ciclo-de-vida.md), sección 8).
 >
 > **Ejemplo con ESLint:**
 >
@@ -658,7 +658,7 @@ Participan un **administrador del proceso**, **desarrolladores** y **revisores**
 
 > **Origen:** 📌 ejercicio agregado (el material IFTS describe el checklist pero no trae un ejercicio resuelto).
 
-**Consigna:** inspeccioná la siguiente función usando el checklist de Myers (§5). Para cada defecto, indicá la **línea**, la **categoría** del checklist y **por qué es un defecto**. No propongas la corrección (en una inspección se buscan errores, no soluciones).
+**Consigna:** inspeccioná la siguiente función usando el checklist de Myers (sección 5). Para cada defecto, indicá la **línea**, la **categoría** del checklist y **por qué es un defecto**. No propongas la corrección (en una inspección se buscan errores, no soluciones).
 
 **Especificación:** `calcularDescuento(cliente, montoCompra)` devuelve el monto del descuento. Los clientes con 100 puntos **o más** obtienen un 10%; los clientes de categoría `"oro"` obtienen un 15% (no acumulable: se aplica el mayor). Si el monto es 0 o negativo, el descuento es 0. Además, registra en un historial el porcentaje aplicado por cliente.
 
@@ -707,4 +707,4 @@ Participan un **administrador del proceso**, **desarrolladores** y **revisores**
 
 ---
 
-📚 **Fuentes de este archivo:** IFTS 29 — Semana 5 (completa: introducción, métodos estáticos, inspecciones, checklist de Myers, *walkthroughs*, relatos, diferencias, pruebas de escritorio, evaluación entre pares) · IFTS 29 — Semana 1 (§7) · ISTQB CTFL v4.0 Programa de Estudio (ES) / v4.0.1, capítulo 3 · ISO/IEC 20246:2017 · Documentación de ESLint (configuración *flat*)
+📚 **Fuentes de este archivo:** IFTS 29 — Semana 5 (completa: introducción, métodos estáticos, inspecciones, checklist de Myers, *walkthroughs*, relatos, diferencias, pruebas de escritorio, evaluación entre pares) · IFTS 29 — Semana 1 (sección 7) · ISTQB CTFL v4.0 Programa de Estudio (ES) / v4.0.1, capítulo 3 · ISO/IEC 20246:2017 · Documentación de ESLint (configuración *flat*)

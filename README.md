@@ -9,13 +9,16 @@ npm install
 npm run dev
 ```
 
-## Actualizar el contenido
+## Editar el contenido
 
-Las carpetas `docs/base/` y `docs/ejemplos/` se generan: no se editan a mano.
+Las páginas están en `docs/base/` y se editan directamente ahí. El número del
+nombre de archivo define el orden y el grupo del menú (`docs/.vitepress/config.mjs`);
+el título sale del encabezado de cada página.
+
+Los marcadores como `<rol>` fuera de bloques de código se escriben `&lt;rol>`.
 
 ```bash
-npm run sync     # copia desde ../qa-qc
 npm run build    # comprueba que compile y que no haya enlaces rotos
 ```
 
-Después, commit y push a `main`: GitHub Actions publica la web.
+Al hacer push a `main`, GitHub Actions publica la web.

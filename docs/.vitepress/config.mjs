@@ -13,7 +13,7 @@ function paginas(carpeta) {
       const titulo = readFileSync(dir + f, 'utf8').match(/^# (.+)$/m)?.[1] ?? f
       return {
         numero: f.split('-')[0],
-        text: titulo.replace(/^\w+ · /, '').replace(/`/g, ''),
+        text: titulo.replace(/[`*]/g, ''),
         link: `/${carpeta}/${f.replace(/\.md$/, '')}`,
       }
     })
@@ -34,7 +34,6 @@ const sidebar = [
   grupo('Mobile y APIs', ['14', '15']),
   grupo('Automatización', ['16', '17', '18', '19', '20', '20b']),
   grupo('Carrera y trazabilidad', ['21', '99']),
-  { text: 'Ejemplos', collapsed: false, items: paginas('ejemplos') },
 ]
 
 // Que ninguna página nueva quede fuera del menú sin avisar.
@@ -52,7 +51,6 @@ export default withMermaid(defineConfig({
     nav: [
       { text: 'Documentación', link: '/base/00-indice-y-guia' },
       { text: 'Glosario', link: '/base/01-glosario' },
-      { text: 'Ejemplos', link: '/ejemplos/tp1-login-peliculas' },
     ],
     sidebar,
     outline: { level: [2, 3], label: 'En esta página' },

@@ -1,8 +1,8 @@
-# 11 · Gestión de las actividades de prueba
+# Gestión de las actividades de prueba
 
-> **Capítulo CTFL:** 5 — Gestión de las actividades de prueba (FL-5.1.1 a FL-5.4.1; la gestión de defectos, 5.5, está en [12](12-gestion-de-defectos.md))
+> **Capítulo CTFL:** 5 — Gestión de las actividades de prueba (FL-5.1.1 a FL-5.4.1; la gestión de defectos, 5.5, está en [Gestión de defectos](12-gestion-de-defectos.md))
 > **Fuentes:** Talento Tech Clase 8 (criterios de calidad, DoD, pre-entrega), Clase 10 (preguntas para reflexionar), Clase 11 (cobertura, riesgo, *shift-left*) y Clase 12 (métricas, KPIs, informe de cierre) · Programa de estudio CTFL v4.0 (ES) / v4.0.1
-> **Convenciones:** ver [00-indice-y-guia.md](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
+> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 ---
 
@@ -22,7 +22,7 @@
 | FL-5.1.2 | K1 | Reconocer cómo agrega valor un probador a la planificación de iteraciones y versiones |
 | FL-5.1.3 | K2 | Comparar y contrastar criterios de entrada y de salida |
 | FL-5.1.4 | **K3** | Usar técnicas de estimación para calcular el esfuerzo de prueba |
-| FL-5.1.5 | **K3** | Aplicar la priorización de casos de prueba → ver [10](10-casos-de-prueba.md) §4.3 |
+| FL-5.1.5 | **K3** | Aplicar la priorización de casos de prueba → ver [Casos de prueba](10-casos-de-prueba.md), sección 4.3 |
 | FL-5.1.6 | K1 | Recordar los conceptos de la pirámide de prueba |
 | FL-5.1.7 | K2 | Resumir los cuadrantes de prueba y su relación con niveles y tipos de prueba |
 | FL-5.2.1 | K1 | Identificar el nivel de riesgo usando probabilidad e impacto |
@@ -56,11 +56,11 @@
 > | Supuestos y restricciones | Lo que se da por cierto y los límites del proyecto |
 > | Implicados | Roles, responsabilidades, relevancia para la prueba, necesidades de formación |
 > | Comunicación | Formas y frecuencia de comunicación, plantillas de documentos |
-> | Registro de riesgos | Riesgos de producto y de proyecto (§4) |
+> | Registro de riesgos | Riesgos de producto y de proyecto (sección 4) |
 > | Enfoque de prueba | Niveles, tipos, técnicas, entregables, **criterios de entrada y salida**, independencia, métricas, requisitos de datos y de entorno, desviaciones de la política organizativa |
-> | Presupuesto y calendario | Estimaciones (§2.3), hitos, dependencias |
+> | Presupuesto y calendario | Estimaciones (sección 2.3), hitos, dependencias |
 >
-> **En ágil**, el plan suele ser liviano: una página en la wiki del equipo, o directamente la estrategia de prueba de la versión más la planificación de cada iteración. El material de Talento Tech lo aborda en la pre-entrega (§8): alcance, qué queda afuera, entorno, técnicas y casos.
+> **En ágil**, el plan suele ser liviano: una página en la wiki del equipo, o directamente la estrategia de prueba de la versión más la planificación de cada iteración. El material de Talento Tech lo aborda en la pre-entrega (sección 8): alcance, qué queda afuera, entorno, técnicas y casos.
 
 ### 1.2 El aporte del probador a la planificación de iteraciones y versiones (FL-5.1.2)
 
@@ -118,14 +118,14 @@ Para evitar el caos y no trabajar de más, el proceso de prueba necesita **regla
 
 📚 *TT C8*
 
-> 🔄 **Precisión (Guía de Scrum 2020).** En Scrum, la DoD es un **compromiso del Incremento** y se aplica a **todo** lo que se entrega, no a cada historia por separado. Lo específico de cada historia son sus **criterios de aceptación**. En la práctica: una historia está terminada cuando cumple **sus criterios de aceptación y la DoD del equipo**. Los ejemplos de la galería (§1.6) mezclan ambas cosas: lo que dice "el contador del carrito suma bien" es un criterio de aceptación; lo que dice "pruebas ejecutadas y en verde" es DoD.
+> 🔄 **Precisión (Guía de Scrum 2020).** En Scrum, la DoD es un **compromiso del Incremento** y se aplica a **todo** lo que se entrega, no a cada historia por separado. Lo específico de cada historia son sus **criterios de aceptación**. En la práctica: una historia está terminada cuando cumple **sus criterios de aceptación y la DoD del equipo**. Los ejemplos de la galería (sección 1.6) mezclan ambas cosas: lo que dice "el contador del carrito suma bien" es un criterio de aceptación; lo que dice "pruebas ejecutadas y en verde" es DoD.
 
 ### 1.5 *Definition of Ready* (DoR): la definición de "preparado"
 
 > 📌 **Ampliación.** Los objetivos de TT C8 mencionan la DoR, pero la clase no la desarrolla. La **Definición de Preparado** (*Definition of Ready*) es el acuerdo del equipo sobre las condiciones que debe cumplir una historia **para entrar a un sprint**. Es el **criterio de entrada** de la historia al desarrollo. No es un artefacto oficial de la Guía de Scrum, pero es una práctica muy extendida.
 >
 > **Ejemplos de una DoR:**
-> - La historia sigue el formato Como / Quiero / Para y cumple **INVEST** ([06](06-requisitos-e-historias-de-usuario.md) §5).
+> - La historia sigue el formato Como / Quiero / Para y cumple **INVEST** ([Requisitos e historias](06-requisitos-e-historias-de-usuario.md), sección 5).
 > - Tiene **criterios de aceptación** acordados y testeables.
 > - Está **estimada** por el equipo y entra en un sprint.
 > - Las **dependencias** (otra historia, un servicio externo, un diseño) están resueltas o identificadas.
@@ -193,15 +193,15 @@ Como analistas de calidad, somos los pilotos de nuestra aplicación: no nos basa
 - **Proporciona una métrica objetiva:** reemplaza "creo que ya probamos bastante" por "cubrimos el 95% de las historias de usuario críticas".
 - **Identifica huecos** (*gaps*): muestra qué partes de la aplicación olvidamos. Si "Recuperar contraseña" no tiene ningún caso, detectamos el hueco antes de que sea tarde.
 
-**El tipo que más nos importa:** hay muchos (los desarrolladores miden la **cobertura de código**, ver [08](08-tecnicas-caja-blanca.md)), pero para los probadores funcionales la reina es la **cobertura de requisitos**:
+**El tipo que más nos importa:** hay muchos (los desarrolladores miden la **cobertura de código**, ver [Caja blanca](08-tecnicas-caja-blanca.md)), pero para los probadores funcionales la reina es la **cobertura de requisitos**:
 
 > **Cobertura de requisitos (%)** = (requisitos con al menos una prueba / total de requisitos) × 100
 
-No hace falta calcularla a mano: herramientas como Jira + Zephyr lo hacen automáticamente si vinculás los tickets de forma ordenada (ver [13](13-jira-y-zephyr.md)).
+No hace falta calcularla a mano: herramientas como Jira + Zephyr lo hacen automáticamente si vinculás los tickets de forma ordenada (ver [Jira y Zephyr](13-jira-y-zephyr.md)).
 
 **Importante: cobertura no significa ausencia de errores.** Una cobertura del 100% **no garantiza** que el sistema esté libre de defectos: indica **cuánto se probó**, no que las pruebas hayan sido efectivas.
 
-*Ejemplo:* 10 requisitos, los 10 con al menos un caso → cobertura del 100%. Pero quizás nunca se probaron datos inválidos, límites, escenarios negativos ni combinaciones de usuarios. Por eso una cobertura alta debe complementarse con **buen diseño de pruebas** (técnicas de [07](07-tecnicas-caja-negra.md)).
+*Ejemplo:* 10 requisitos, los 10 con al menos un caso → cobertura del 100%. Pero quizás nunca se probaron datos inválidos, límites, escenarios negativos ni combinaciones de usuarios. Por eso una cobertura alta debe complementarse con **buen diseño de pruebas** (técnicas de [Caja negra](07-tecnicas-caja-negra.md)).
 
 **Referencia de estándares de cobertura (orientativa):**
 
@@ -239,7 +239,7 @@ No hace falta calcularla a mano: herramientas como Jira + Zephyr lo hacen autom�
 
 ### 2.4 La pirámide de prueba (FL-5.1.6)
 
-> 📌 **Ampliación.** Ya presentada en [04-niveles-y-tipos-de-prueba.md](04-niveles-y-tipos-de-prueba.md) §5. En el contexto de la gestión, el CTFL destaca que la pirámide **ayuda a planificar la automatización**: las capas representan grupos de pruebas; cuanto más arriba, **menos granulares, menos aisladas, más lentas y más caras**. Las de abajo son pequeñas, aisladas y rápidas: conviene tener **muchas**. Las de arriba cubren flujos completos de punta a punta: conviene tener **pocas**. La cantidad y los nombres de las capas varían según el modelo (por ejemplo, *unidad – servicio – interfaz*, o *componente – integración – punta a punta*).
+> 📌 **Ampliación.** Ya presentada en [Niveles y tipos](04-niveles-y-tipos-de-prueba.md), sección 5. En el contexto de la gestión, el CTFL destaca que la pirámide **ayuda a planificar la automatización**: las capas representan grupos de pruebas; cuanto más arriba, **menos granulares, menos aisladas, más lentas y más caras**. Las de abajo son pequeñas, aisladas y rápidas: conviene tener **muchas**. Las de arriba cubren flujos completos de punta a punta: conviene tener **pocas**. La cantidad y los nombres de las capas varían según el modelo (por ejemplo, *unidad – servicio – interfaz*, o *componente – integración – punta a punta*).
 
 ### 2.5 Los cuadrantes de prueba (FL-5.1.7)
 
@@ -318,7 +318,7 @@ Un probador profesional **no ejecuta casos al azar**: usa la matriz de riesgo pa
 >
 > **Análisis del riesgo de producto (FL-5.2.3).** Tiene dos pasos:
 > 1. **Identificación del riesgo:** generar una lista completa de riesgos, con técnicas como lluvia de ideas, talleres, entrevistas o diagramas causa-efecto.
-> 2. **Evaluación del riesgo:** categorizar los riesgos, determinar probabilidad, impacto y nivel, priorizarlos y proponer formas de tratarlos. Puede ser **cuantitativa** (riesgo = probabilidad × impacto, con números) o **cualitativa** (con una matriz como la de §3.1).
+> 2. **Evaluación del riesgo:** categorizar los riesgos, determinar probabilidad, impacto y nivel, priorizarlos y proponer formas de tratarlos. Puede ser **cuantitativa** (riesgo = probabilidad × impacto, con números) o **cualitativa** (con una matriz como la de la sección 3.1).
 >
 > El análisis influye en la **minuciosidad y el alcance** de la prueba: determina el alcance, los niveles y tipos de prueba, las técnicas y la cobertura a lograr, el esfuerzo estimado para cada tarea, la **priorización** para encontrar los defectos críticos lo antes posible, y si conviene aplicar otras actividades además de la prueba para reducir el riesgo.
 >
@@ -335,7 +335,7 @@ Un error clásico: los programadores se toman toda la semana para escribir códi
 
 Es como cocinar un estofado: no esperás a servirlo a todos los invitados para darte cuenta de que le faltó sal (eso sería probar al final). Vas probando la salsa con una cucharita de madera **mientras se cocina**. Así, cuando llega a la mesa, sabés que está perfecto. En software, colaborar continuamente y probar pequeños incrementos te salva la vida.
 
-📚 *TT C11* · Desarrollo completo del *shift-left* en [03](03-testing-en-el-ciclo-de-vida.md) §8
+📚 *TT C11* · Desarrollo completo del *shift-left* en [Ciclo de vida](03-testing-en-el-ciclo-de-vida.md), sección 8
 
 ---
 
@@ -356,7 +356,7 @@ Las **métricas** son esos datos concretos que permiten diagnosticar la salud de
 > 📌 **Ampliación.**
 > - La **monitorización** de la prueba recopila información para evaluar el **avance** y medir si se cumplen los criterios de salida o las tareas asociadas (por ejemplo, cumplir los riesgos de producto, requisitos o criterios de aceptación).
 > - El **control** de la prueba usa esa información para dar **directivas de control** que hagan la prueba más eficaz y eficiente. Ejemplos: **repriorizar** las pruebas cuando un riesgo identificado se vuelve un problema; **reevaluar** si un objeto de prueba cumple los criterios de entrada o salida después de un cambio; **ajustar el calendario** por una demora en la entrega de un entorno; **agregar recursos** cuando hagan falta.
-> - La **compleción** de la prueba recopila datos de las actividades finalizadas para consolidar experiencias, productos de prueba y cualquier otra información relevante (ver [02](02-fundamentos-calidad-y-testing.md) §12.2).
+> - La **compleción** de la prueba recopila datos de las actividades finalizadas para consolidar experiencias, productos de prueba y cualquier otra información relevante (ver [Fundamentos](02-fundamentos-calidad-y-testing.md), sección 12.2).
 
 ### 4.3 La pirámide de las métricas de QA ⚠️
 
@@ -477,7 +477,7 @@ El **informe de cierre del ciclo de pruebas** (*test summary report*; en el CTFL
 >
 > **Cómo apoya a la prueba:** todos los elementos de configuración (incluidos los de prueba) se identifican unívocamente, se versionan, se rastrean los cambios y se relacionan entre sí para mantener la **trazabilidad**; todos los documentos y elementos de software identificados se referencian sin ambigüedad en la documentación de prueba.
 >
-> **En la práctica de 2026:** el código y los **guiones de prueba automatizados** viven en **Git**; los entornos se definen como código (Docker, Terraform); los *builds* tienen número de versión único (ver [03](03-testing-en-el-ciclo-de-vida.md) §11); y los casos manuales se versionan en la herramienta de gestión (Zephyr, Xray, TestRail). Cuando reportás un defecto, el **número de build** y el **entorno** son datos de configuración imprescindibles.
+> **En la práctica de 2026:** el código y los **guiones de prueba automatizados** viven en **Git**; los entornos se definen como código (Docker, Terraform); los *builds* tienen número de versión único (ver [Ciclo de vida](03-testing-en-el-ciclo-de-vida.md), sección 11); y los casos manuales se versionan en la herramienta de gestión (Zephyr, Xray, TestRail). Cuando reportás un defecto, el **número de build** y el **entorno** son datos de configuración imprescindibles.
 
 ---
 
@@ -487,7 +487,7 @@ El **informe de cierre del ciclo de pruebas** (*test summary report*; en el CTFL
 
 **En la reunión final, un programador afirma que su tarea está "hecha" porque terminó de escribir el código, pero vos todavía no pudiste ejecutar los casos de prueba formales. ¿Cómo usarías la DoD para explicar que la historia aún no está lista?**
 
-> Recordaría que la DoD es un **acuerdo del equipo**, no una opinión individual, y que incluye explícitamente "casos de prueba de QA ejecutados y en verde" (además de la revisión de código y el OK del PO). Escribir el código es **un** paso de la DoD; mientras falten los demás, la historia está "en curso", no "hecha". Es una cuestión de transparencia: si la declaramos terminada, el PO podría incluirla en el incremento con un riesgo desconocido. Propondría priorizar juntos las pruebas para cerrarla cuanto antes. *(Las otras dos preguntas de TT C8 están en [03](03-testing-en-el-ciclo-de-vida.md) §12.)*
+> Recordaría que la DoD es un **acuerdo del equipo**, no una opinión individual, y que incluye explícitamente "casos de prueba de QA ejecutados y en verde" (además de la revisión de código y el OK del PO). Escribir el código es **un** paso de la DoD; mientras falten los demás, la historia está "en curso", no "hecha". Es una cuestión de transparencia: si la declaramos terminada, el PO podría incluirla en el incremento con un riesgo desconocido. Propondría priorizar juntos las pruebas para cerrarla cuanto antes. *(Las otras dos preguntas de TT C8 están en [Ciclo de vida](03-testing-en-el-ciclo-de-vida.md), sección 12.)*
 
 ### Sobre cobertura, riesgo y *shift-left* *(TT C11; preguntas equivalentes en TT C10)*
 
@@ -580,7 +580,7 @@ Descarté **TC-REG-015** (el enlace a términos abre en otra pestaña) porque, s
 
 **1. KPI clave**
 
-Tasa de aprobación = 3 PASSED / 5 ejecutados × 100 = **60%**. Según la referencia del curso (§4.4), está en la franja de **riesgo elevado** (< 80%).
+Tasa de aprobación = 3 PASSED / 5 ejecutados × 100 = **60%**. Según la referencia del curso (sección 4.4), está en la franja de **riesgo elevado** (< 80%).
 
 **2. Análisis de riesgo pendiente**
 
@@ -710,7 +710,7 @@ Característica: Registro de postulante
 | Equipo cliente | PC con al menos 8 GB de RAM y procesador de 4 núcleos; resolución 1920 × 1080. |
 | Sistema operativo | Windows 11 (versión 24H2) y macOS 15, con la compilación exacta registrada al iniciar el ciclo. |
 | Navegadores | Google Chrome y Mozilla Firefox en su versión **estable vigente**, con el número de versión **exacto** registrado al iniciar el ciclo (en `chrome://version` y `about:support`). |
-| Datos de prueba | Emails nuevos para el camino feliz y uno **ya registrado** para el duplicado; contraseñas que cumplen y que violan **cada** regla por separado; CV en PDF y DOCX de 2 MB, y archivos en las fronteras de peso (ver §3); archivos `.jpg` y `.txt`. |
+| Datos de prueba | Emails nuevos para el camino feliz y uno **ya registrado** para el duplicado; contraseñas que cumplen y que violan **cada** regla por separado; CV en PDF y DOCX de 2 MB, y archivos en las fronteras de peso (ver la sección 3); archivos `.jpg` y `.txt`. |
 
 **3. Técnicas de caja negra**
 
@@ -770,9 +770,9 @@ Los otros tres casos siguen el mismo formato. Sus datos clave: TC-REG-004, contr
 
 > 🔄 **Revisión de esta base (además de la devolución):**
 > 1. **Sobre la observación 3 de la devolución.** La devolución la califica como "error crítico", pero los valores del trabajo **eran coherentes** con la regla de la PO: con "menor a 5 MB" y precisión de 0,01 MB, 4,99 MB es válido y 5,00 MB es inválido. Lo valioso de la observación es la **precisión** (por eso se agregó la tabla en bytes). El error real estaba en otro lugar: la **partición** válida decía "mayor a 0 y **hasta** 5 MB" (5 MB incluido) y la inválida "**supera** los 5 MB": las particiones contradecían la regla de la PO y los propios valores frontera. Se corrigieron a "menos de 5 MB" y "5 MB o más".
-> 2. **Contradicción entre fuentes.** La plantilla de Jira de la Clase 10 dice "máximo 5 MB" (5 MB incluido). Se aplicó la regla de la PO (ver 06 §12.1).
+> 2. **Contradicción entre fuentes.** La plantilla de Jira de la Clase 10 dice "máximo 5 MB" (5 MB incluido). Se aplicó la regla de la PO (ver [Requisitos e historias](06-requisitos-e-historias-de-usuario.md), sección 12.1).
 > 3. **Particiones de la contraseña:** el trabajo solo partía la **longitud**. Las reglas de composición (mayúscula, minúscula, número) son particiones inválidas propias: un sistema puede validar bien la longitud y aceptar `abcde1234`.
-> 4. **Una sola regla violada por caso:** el dato original de TC-REG-004, `prueba1`, viola **dos** reglas a la vez (tiene 7 caracteres y no tiene mayúscula). Si el sistema lo rechaza, no se sabe cuál de las dos validaciones funcionó. Se cambió por `abcde1234`, y el esquema AC2 cubre cada regla por separado (07 §2: un caso inválido por partición).
+> 4. **Una sola regla violada por caso:** el dato original de TC-REG-004, `prueba1`, viola **dos** reglas a la vez (tiene 7 caracteres y no tiene mayúscula). Si el sistema lo rechaza, no se sabe cuál de las dos validaciones funcionó. Se cambió por `abcde1234`, y el esquema AC2 cubre cada regla por separado ([Caja negra](07-tecnicas-caja-negra.md), sección 2: un caso inválido por partición).
 > 5. **Caso de CV con 6 MB:** el TC-REG-005 original usaba un archivo de 6 MB, que **no es un valor frontera**: un sistema que aceptara 5,00 MB lo pasaría igual. Se cambió por 5,00 MB exactos.
 > 6. **Datos incompletos también en TC-REG-003:** solo indicaba el email. Se completaron todos los campos.
 > 7. **Coherencia de nombres y rutas:** el trabajo usaba "Talento IT" (el portal es **Talento Lab**) y esperaba la redirección a `/login`, mientras que la PO había dicho `login.html`. En un resultado esperado, cada detalle debe salir de la especificación.

@@ -1,8 +1,8 @@
-# 14 · Testing mobile y responsividad
+# Testing mobile y responsividad
 
-> **Capítulo CTFL:** ⚠️ no tiene un capítulo propio en el CTFL de nivel básico (existe una certificación especialista: *ISTQB Mobile Application Testing*). Se relaciona con la prueba no funcional ([04](04-niveles-y-tipos-de-prueba.md) §3) y con las técnicas basadas en la experiencia ([09](09-tecnicas-basadas-en-experiencia.md)).
+> **Capítulo CTFL:** ⚠️ no tiene un capítulo propio en el CTFL de nivel básico (existe una certificación especialista: *ISTQB Mobile Application Testing*). Se relaciona con la prueba no funcional ([Niveles y tipos](04-niveles-y-tipos-de-prueba.md), sección 3) y con las técnicas basadas en la experiencia ([Basadas en la experiencia](09-tecnicas-basadas-en-experiencia.md)).
 > **Fuentes:** Talento Tech Clase 13 (completa) · Documentación de Chrome DevTools · W3C WCAG 2.2
-> **Convenciones:** ver [00-indice-y-guia.md](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
+> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 ---
 
@@ -105,7 +105,7 @@ Cuando abrís una "app" en el teléfono, tecnológicamente puede ser una de tres
 > | Rendimiento | Depende del navegador | Menor | Cercano al nativo | El mejor |
 > | Foco de prueba | Navegadores y responsividad | Puente web–nativo, rendimiento | Ambas plataformas, componentes | SO, hardware, instalación |
 >
-> **Respuesta a la pregunta 2 de §6:** para un GPS con máxima velocidad y precisión, la opción más segura es **nativa** (o multiplataforma con módulos nativos), porque una web app accede a la ubicación a través del navegador, con menos control sobre la precisión, la frecuencia de actualización y el funcionamiento en segundo plano.
+> **Respuesta a la pregunta 2 de la sección 6:** para un GPS con máxima velocidad y precisión, la opción más segura es **nativa** (o multiplataforma con módulos nativos), porque una web app accede a la ubicación a través del navegador, con menos control sobre la precisión, la frecuencia de actualización y el funcionamiento en segundo plano.
 
 ---
 
@@ -139,7 +139,7 @@ Al probar un sitio en un celular, verificá:
 
 📚 *TT C13*
 
-> 📌 **Ampliación del checklist (es una lista de comprobación en el sentido del CTFL, ver [09](09-tecnicas-basadas-en-experiencia.md) §4):**
+> 📌 **Ampliación del checklist (es una lista de comprobación en el sentido del CTFL, ver [Basadas en la experiencia](09-tecnicas-basadas-en-experiencia.md), sección 4):**
 >
 > 7. **Tamaño de los objetivos táctiles:** WCAG 2.2 (criterio 2.5.8, nivel AA) pide al menos **24 × 24 px CSS** o espacio suficiente alrededor; las guías de Apple recomiendan **44 × 44 pt** y las de Material Design (Google), **48 × 48 dp**.
 > 8. **Formularios en móvil:** el **teclado correcto** aparece según el campo (`type="email"` muestra la @, `inputmode="numeric"` muestra números); el teclado **no tapa** el campo activo ni el botón de envío; el autocompletado funciona.
@@ -177,7 +177,7 @@ No hace falta tener cientos de teléfonos sobre el escritorio para empezar a pro
 > - **Capturas** de pantalla completa (menú de la barra del dispositivo → *Capture full size screenshot*).
 > - **Lighthouse**: auditoría de rendimiento, accesibilidad y buenas prácticas en modo móvil.
 >
-> **Limitaciones de la simulación:** el navegador cambia el tamaño, la densidad de píxeles y el *user agent*, pero **sigue siendo Chrome de escritorio**. No reproduce el motor de **Safari en iOS** (WebKit), ni el teclado real, ni los gestos, ni el rendimiento del hardware, ni las interrupciones. Por eso la simulación es un **primer filtro**: después hay que probar en **dispositivos reales** o en **granjas de dispositivos en la nube** (BrowserStack, Sauce Labs, LambdaTest, AWS Device Farm, Firebase Test Lab). Para automatizar en móvil se usa **Appium**, y para web móvil, Playwright o Cypress con *viewports* y emulación de dispositivos (ver [19](19-selenium-webdriver.md), [20](20-cypress.md) y [20b](20b-comparativa-selenium-cypress-playwright.md)).
+> **Limitaciones de la simulación:** el navegador cambia el tamaño, la densidad de píxeles y el *user agent*, pero **sigue siendo Chrome de escritorio**. No reproduce el motor de **Safari en iOS** (WebKit), ni el teclado real, ni los gestos, ni el rendimiento del hardware, ni las interrupciones. Por eso la simulación es un **primer filtro**: después hay que probar en **dispositivos reales** o en **granjas de dispositivos en la nube** (BrowserStack, Sauce Labs, LambdaTest, AWS Device Farm, Firebase Test Lab). Para automatizar en móvil se usa **Appium**, y para web móvil, Playwright o Cypress con *viewports* y emulación de dispositivos (ver [Selenium WebDriver](19-selenium-webdriver.md), [Cypress](20-cypress.md) y [Comparativa de herramientas](20b-comparativa-selenium-cypress-playwright.md)).
 
 ---
 

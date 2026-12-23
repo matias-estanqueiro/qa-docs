@@ -1,8 +1,8 @@
-# 04 · Niveles y tipos de prueba
+# Niveles y tipos de prueba
 
 > **Capítulo CTFL:** 2.2 — Niveles de prueba y tipos de prueba · 2.3 — Prueba de mantenimiento (FL-2.2.1 a FL-2.3.1)
-> **Fuentes:** Talento Tech Clase 5 · IFTS 29 Semana 1 (§9 a §11) y Semana 9 (completa) · Programa de estudio CTFL v4.0 (ES) / v4.0.1
-> **Convenciones:** ver [00-indice-y-guia.md](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
+> **Fuentes:** Talento Tech Clase 5 · IFTS 29 Semana 1 (secciones 9 a 11) y Semana 9 (completa) · Programa de estudio CTFL v4.0 (ES) / v4.0.1
+> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 ---
 
@@ -62,7 +62,7 @@ Cada tipo de prueba da una perspectiva distinta para formar una opinión integra
 >
 > **Se combinan:** cualquier tipo de prueba puede hacerse en cualquier nivel. Por ejemplo, una prueba de rendimiento (no funcional) puede hacerse sobre un componente o sobre el sistema completo.
 >
-> Las pruebas de **confirmación** y de **regresión** no son "tipos" en el CTFL v4.0: se tratan como **pruebas relacionadas con cambios** (§6).
+> Las pruebas de **confirmación** y de **regresión** no son "tipos" en el CTFL v4.0: se tratan como **pruebas relacionadas con cambios** (sección 6).
 
 ---
 
@@ -155,7 +155,7 @@ assertEquals(15, sumar(a, b));
 El material aclara que es **pseudocódigo**: imita al código sin pertenecer a ningún lenguaje en particular.
 </details>
 
-Desarrollo completo (frameworks, *stubs*, *mocks*, parametrización): [17-pruebas-unitarias-y-dobles.md](17-pruebas-unitarias-y-dobles.md).
+Desarrollo completo (frameworks, *stubs*, *mocks*, parametrización): [Pruebas unitarias](17-pruebas-unitarias-y-dobles.md).
 
 📚 *IFTS S1 · TT C5*
 
@@ -285,7 +285,7 @@ flowchart BT
 > - El CTFL separa dos niveles: **prueba de integración de componentes** (interacciones e interfaces **entre componentes** de un sistema; suele hacerla desarrollo) y **prueba de integración de sistemas** (interacciones con **otros sistemas y servicios externos**: APIs de terceros, pasarelas de pago, el servicio de facturación del fisco; suele hacerla el equipo de prueba, después o en paralelo con la prueba de sistema).
 > - En arquitecturas de **microservicios** se usan además **pruebas de contrato** (por ejemplo, Pact), que verifican que proveedor y consumidor de una API respeten el mismo "contrato" sin levantar todo el sistema.
 > - Con **integración continua**, el Big Bang prácticamente desapareció: el código se integra varias veces por día y las pruebas de integración automatizadas corren en cada integración.
-> - Las pruebas de **API** son hoy la forma más común de prueba de integración que hace un probador (ver [15-testing-de-apis.md](15-testing-de-apis.md)).
+> - Las pruebas de **API** son hoy la forma más común de prueba de integración que hace un probador (ver [APIs y Postman](15-testing-de-apis.md)).
 
 ### 2.5 Prueba de sistema (*system testing*)
 
@@ -300,19 +300,19 @@ flowchart BT
 
 📚 *IFTS S1 · IFTS S9 · TT C5*
 
-> 🔄 **Actualización.** IFTS S1 afirma que, si bien las pruebas de sistema pueden automatizarse, "no es tan común hoy en día". Eso ya no refleja la práctica: en 2026 la automatización de pruebas de sistema *end-to-end* sobre la interfaz web (Selenium, Cypress, Playwright) y sobre APIs es habitual, y forma parte de los pipelines de CI/CD. Lo que sí sigue siendo cierto es que **no conviene automatizar todo** en este nivel, porque estas pruebas son lentas y frágiles: se automatizan los flujos críticos y la regresión, y se complementan con prueba manual y exploratoria (ver la pirámide en §5 y [16-fundamentos-automatizacion.md](16-fundamentos-automatizacion.md)). IFTS S9 ya lo matiza: "algunas pueden automatizarse y otras no".
+> 🔄 **Actualización.** IFTS S1 afirma que, si bien las pruebas de sistema pueden automatizarse, "no es tan común hoy en día". Eso ya no refleja la práctica: en 2026 la automatización de pruebas de sistema *end-to-end* sobre la interfaz web (Selenium, Cypress, Playwright) y sobre APIs es habitual, y forma parte de los pipelines de CI/CD. Lo que sí sigue siendo cierto es que **no conviene automatizar todo** en este nivel, porque estas pruebas son lentas y frágiles: se automatizan los flujos críticos y la regresión, y se complementan con prueba manual y exploratoria (ver la pirámide en la sección 5 y [Fundamentos de automatización](16-fundamentos-automatizacion.md)). IFTS S9 ya lo matiza: "algunas pueden automatizarse y otras no".
 
 #### 2.5.1 Tipos de pruebas de sistema más usados
 
 Existen más de 50 tipos de pruebas de sistema, pero las organizaciones suelen concentrarse en siete:
 
-1. **Funcionales** (§3.1 y [07-tecnicas-caja-negra.md](07-tecnicas-caja-negra.md)). Buscan los errores de funcionalidad, desde la interfaz de usuario hasta el impacto en la base de datos.
-2. **De regresión** (§6.2).
-3. **De carga** (§3.3).
-4. **De recuperación** (§3.4).
-5. **De migración** (§3.5).
-6. **De usabilidad** (§3.6).
-7. **De hardware/software** (§3.7).
+1. **Funcionales** (sección 3.1 y [Caja negra](07-tecnicas-caja-negra.md)). Buscan los errores de funcionalidad, desde la interfaz de usuario hasta el impacto en la base de datos.
+2. **De regresión** (sección 6.2).
+3. **De carga** (sección 3.3).
+4. **De recuperación** (sección 3.4).
+5. **De migración** (sección 3.5).
+6. **De usabilidad** (sección 3.6).
+7. **De hardware/software** (sección 3.7).
 
 📚 *IFTS S9*
 
@@ -376,7 +376,7 @@ Existen más de 50 tipos de pruebas de sistema, pero las organizaciones suelen c
 > - **Conviene empezar temprano**: muchos defectos no funcionales (por ejemplo, de arquitectura o rendimiento) son muy caros de corregir si se descubren tarde.
 > - Muchas pruebas no funcionales se derivan de **pruebas funcionales**: se usan los mismos flujos, pero se verifica una restricción no funcional (por ejemplo, que la búsqueda responda en menos de 2 segundos).
 > - Algunas requieren un **entorno específico**, como un laboratorio de usabilidad.
-> - Ver el detalle del modelo en [02-fundamentos-calidad-y-testing.md](02-fundamentos-calidad-y-testing.md) §3.2.
+> - Ver el detalle del modelo en [Fundamentos](02-fundamentos-calidad-y-testing.md), sección 3.2.
 
 ### 3.3 Pruebas de carga y rendimiento
 
@@ -501,7 +501,7 @@ Generalmente las ejecutan **usuarios reales**, no el equipo de desarrollo: quien
 
 > 🔄 **Matiz sobre el método 5.** La usabilidad, en sentido estricto, **no se puede automatizar del todo**: requiere observar a personas reales. Lo que sí se automatiza con éxito es la **accesibilidad** (con herramientas como axe-core, Lighthouse o WAVE, que detectan contraste insuficiente, imágenes sin texto alternativo o formularios sin etiquetas) y la **analítica de uso** (mapas de calor, grabaciones de sesión, embudos de conversión). En 2026 también son comunes las plataformas de **prueba con usuarios remotos no moderada**, donde participantes reales graban su pantalla y su voz mientras cumplen tareas.
 >
-> 📌 **Accesibilidad.** Es una característica de calidad en sí misma y, en muchos países, una obligación legal. La referencia es **WCAG** (*Web Content Accessibility Guidelines*), versión **2.2**, con niveles A, AA y AAA. En Argentina, la Ley 26.653 exige accesibilidad en sitios web del Estado y sus proveedores. Ver también [14-testing-mobile-y-responsive.md](14-testing-mobile-y-responsive.md).
+> 📌 **Accesibilidad.** Es una característica de calidad en sí misma y, en muchos países, una obligación legal. La referencia es **WCAG** (*Web Content Accessibility Guidelines*), versión **2.2**, con niveles A, AA y AAA. En Argentina, la Ley 26.653 exige accesibilidad en sitios web del Estado y sus proveedores. Ver también [Mobile y responsive](14-testing-mobile-y-responsive.md).
 
 ### 3.7 Pruebas de hardware/software (compatibilidad)
 
@@ -509,7 +509,7 @@ Se refieren a probar tanto el hardware como el software: las configuraciones de 
 
 📚 *IFTS S9*
 
-> 📌 **Ampliación.** En aplicaciones web y móviles, la compatibilidad se prueba sobre una **matriz** de navegadores, sistemas operativos, dispositivos y resoluciones, elegida según los datos de uso reales de los clientes (no se puede probar todo: principio 2). Se usan granjas de dispositivos en la nube (BrowserStack, Sauce Labs, LambdaTest) y la ejecución en paralelo de Selenium Grid o Playwright (ver [14-testing-mobile-y-responsive.md](14-testing-mobile-y-responsive.md) y [19-selenium-webdriver.md](19-selenium-webdriver.md)).
+> 📌 **Ampliación.** En aplicaciones web y móviles, la compatibilidad se prueba sobre una **matriz** de navegadores, sistemas operativos, dispositivos y resoluciones, elegida según los datos de uso reales de los clientes (no se puede probar todo: principio 2). Se usan granjas de dispositivos en la nube (BrowserStack, Sauce Labs, LambdaTest) y la ejecución en paralelo de Selenium Grid o Playwright (ver [Mobile y responsive](14-testing-mobile-y-responsive.md) y [Selenium WebDriver](19-selenium-webdriver.md)).
 
 ### 3.8 Otros tipos de prueba (catálogo de IFTS S1)
 
@@ -518,14 +518,14 @@ Hay muchos tipos de prueba que permiten asegurar una calidad mínima. **Ninguno 
 | Tipo (IFTS S1) | Descripción | Nombre actual habitual |
 |---|---|---|
 | **Pruebas de operación** | El tipo más común: el sistema se prueba en operación normal. Mide la confiabilidad y permite obtener mediciones estadísticas. | Prueba de fiabilidad / operación |
-| **Pruebas de performance o capacidad** | Ver §3.3 | Rendimiento, capacidad |
-| **Pruebas de escala completa** | Ver §3.3 | Carga máxima |
-| **Pruebas de sobrecarga** | Ver §3.3 | Estrés |
+| **Pruebas de performance o capacidad** | Ver la sección 3.3 | Rendimiento, capacidad |
+| **Pruebas de escala completa** | Ver la sección 3.3 | Carga máxima |
+| **Pruebas de sobrecarga** | Ver la sección 3.3 | Estrés |
 | **Pruebas negativas** | El sistema se usa de forma **sistemática e intencionalmente incorrecta**. Este "maltrato" se planea para probar casos especiales y asegurar la **tolerancia a fallos**. | Prueba negativa (sigue vigente) |
 | **Pruebas basadas en requisitos** | Se pueden **rastrear directamente** desde la especificación de requisitos. | Prueba basada en requisitos, con trazabilidad |
 | **Pruebas ergonómicas** | Muy importantes si el sistema será usado por gente inexperta. Prueban: consistencia de la interfaz, consistencia entre casos de uso, si los menús son lógicos y legibles, si se entienden los mensajes de error. | Usabilidad / capacidad de interacción |
 | **Pruebas de documentación del usuario** | Con el mismo estilo que las ergonómicas, se prueba la **documentación** del sistema. | Revisión de documentación (prueba estática) |
-| **Prueba de aceptación** | La ejecuta la organización que solicita el sistema, en un entorno real (alfa). Genera la aceptación o no. Sin un solicitante, se usan pruebas beta con clientes seleccionados. | Ver §2.6.1 |
+| **Prueba de aceptación** | La ejecuta la organización que solicita el sistema, en un entorno real (alfa). Genera la aceptación o no. Sin un solicitante, se usan pruebas beta con clientes seleccionados. | Ver la sección 2.6.1 |
 
 📚 *IFTS S1*
 
@@ -547,7 +547,7 @@ Esta clasificación se basa en el **nivel de conocimiento técnico y acceso** qu
 - **¿Cómo probamos?** Leemos el código y diseñamos pruebas técnicas para asegurar que **cada línea, cada bucle y cada decisión lógica** (los `if/else`) se ejecuten y se comporten correctamente. Requiere habilidades sólidas de programación.
 - **Ejemplo:** el técnico electrónico matriculado que desarma el microondas, lee los planos y mide el voltaje en los circuitos para asegurarse de que cada componente cumpla la especificación del fabricante.
 
-> 🔄 **Corrección.** El material dice que la caja blanca busca que cada línea se ejecute "sin errores de sintaxis". Los errores de sintaxis los detecta el compilador o el intérprete (o el análisis estático) antes de cualquier prueba. La caja blanca busca **errores de lógica**: que cada sentencia y cada rama produzcan el resultado correcto. Ver [08-tecnicas-caja-blanca.md](08-tecnicas-caja-blanca.md).
+> 🔄 **Corrección.** El material dice que la caja blanca busca que cada línea se ejecute "sin errores de sintaxis". Los errores de sintaxis los detecta el compilador o el intérprete (o el análisis estático) antes de cualquier prueba. La caja blanca busca **errores de lógica**: que cada sentencia y cada rama produzcan el resultado correcto. Ver [Caja blanca](08-tecnicas-caja-blanca.md).
 
 ### 4.3 Caja gris (*gray-box testing*)
 
@@ -557,7 +557,7 @@ Esta clasificación se basa en el **nivel de conocimiento técnico y acceso** qu
 
 📚 *TT C5*
 
-> 📌 **Ampliación — CTFL.** El CTFL v4.0 trata **caja negra** y **caja blanca** como **tipos de prueba** (basados en la especificación y en la estructura, respectivamente) y también como **categorías de técnicas de diseño** (capítulo 4). La **caja gris** no es un término del CTFL (⚠️), pero es muy usado en la industria, sobre todo en pruebas de API y de base de datos. Las técnicas concretas están en [07-tecnicas-caja-negra.md](07-tecnicas-caja-negra.md), [08-tecnicas-caja-blanca.md](08-tecnicas-caja-blanca.md) y [09-tecnicas-basadas-en-experiencia.md](09-tecnicas-basadas-en-experiencia.md).
+> 📌 **Ampliación — CTFL.** El CTFL v4.0 trata **caja negra** y **caja blanca** como **tipos de prueba** (basados en la especificación y en la estructura, respectivamente) y también como **categorías de técnicas de diseño** (capítulo 4). La **caja gris** no es un término del CTFL (⚠️), pero es muy usado en la industria, sobre todo en pruebas de API y de base de datos. Las técnicas concretas están en [Caja negra](07-tecnicas-caja-negra.md), [Caja blanca](08-tecnicas-caja-blanca.md) y [Basadas en la experiencia](09-tecnicas-basadas-en-experiencia.md).
 
 ---
 
@@ -576,7 +576,7 @@ Talento Tech ubica al probador manual funcional **en la cima**: pruebas de siste
 
 > 🔄 **Aclaración conceptual.** El material de TT presenta los **cuatro niveles de prueba** (unitaria, integración, sistema, aceptación) como si fueran la pirámide. Son dos ideas relacionadas pero distintas:
 > - Los **niveles de prueba** (CTFL 2.2) responden a *qué parte del sistema y en qué etapa*.
-> - La **pirámide de pruebas** (CTFL 5.1.6, ver [11-gestion-de-pruebas.md](11-gestion-de-pruebas.md)) es un modelo para **distribuir el esfuerzo de automatización**: muchas pruebas pequeñas y rápidas abajo, pocas grandes y lentas arriba. Las capas varían según el autor (por ejemplo, unidad / servicio / UI) y la **aceptación** no suele ser una capa de la pirámide, sino una actividad que puede apoyarse en pruebas de cualquier capa.
+> - La **pirámide de pruebas** (CTFL 5.1.6, ver [Gestión de pruebas](11-gestion-de-pruebas.md)) es un modelo para **distribuir el esfuerzo de automatización**: muchas pruebas pequeñas y rápidas abajo, pocas grandes y lentas arriba. Las capas varían según el autor (por ejemplo, unidad / servicio / UI) y la **aceptación** no suele ser una capa de la pirámide, sino una actividad que puede apoyarse en pruebas de cualquier capa.
 >
 > 📌 **Modelos complementarios.** El **antipatrón del cono de helado** es la pirámide invertida: casi todo se prueba manualmente o por la interfaz y hay pocas pruebas unitarias, lo que vuelve la regresión lenta y frágil. Otros modelos como el **"trofeo de pruebas"** (Kent C. Dodds), muy citado en el ecosistema JavaScript, ponen más peso en las pruebas de integración. Los **cuadrantes de prueba ágil** (Brian Marick, CTFL 5.1.7) clasifican las pruebas según si apoyan al equipo o critican el producto, y si están orientadas al negocio o a la tecnología.
 
@@ -631,7 +631,7 @@ Agregar y actualizar casos de regresión automatizados es una tarea engorrosa: a
 
 > 🔄 **Actualización — herramientas.** IFTS S9 (bibliografía de 2022) afirma que "la mayoría de las herramientas de regresión son de tipo grabación y reproducción" y lista: Selenium, AdventNet QEngine, vTest, "agua", actiWATE, SilkTest y TimeShiftX. Estado actual:
 > - **Grabación y reproducción** quedó como opción secundaria (Selenium IDE, el *codegen* de Playwright, el *Cypress Studio*): los guiones grabados son frágiles y difíciles de mantener. Hoy la regresión automatizada se **programa** con buenas prácticas (Page Object Model, selectores estables, datos independientes) y corre en **CI/CD**.
-> - **Vigentes y muy usadas:** **Selenium WebDriver** (ver [19-selenium-webdriver.md](19-selenium-webdriver.md)), **Cypress** (ver [20-cypress.md](20-cypress.md)) y **Playwright** (ver [20b-comparativa-selenium-cypress-playwright.md](20b-comparativa-selenium-cypress-playwright.md)) para web; **Appium** para móvil; **Postman/Newman**, **REST Assured** o el propio Playwright/Cypress para APIs.
+> - **Vigentes y muy usadas:** **Selenium WebDriver** (ver [Selenium WebDriver](19-selenium-webdriver.md)), **Cypress** (ver [Cypress](20-cypress.md)) y **Playwright** (ver [Comparativa de herramientas](20b-comparativa-selenium-cypress-playwright.md)) para web; **Appium** para móvil; **Postman/Newman**, **REST Assured** o el propio Playwright/Cypress para APIs.
 > - **"agua"** es una traducción automática errónea de **Watir** (*Web Application Testing in Ruby*), que sigue existiendo pero tiene uso marginal.
 > - **AdventNet QEngine, vTest, actiWATE**: herramientas discontinuadas o sin presencia relevante en el mercado actual.
 > - **SilkTest** (hoy *OpenText Silk Test*) sigue existiendo como producto comercial de nicho.
@@ -665,7 +665,7 @@ Agregar y actualizar casos de regresión automatizados es una tarea engorrosa: a
 >
 > **Desencadenantes** (motivos que la disparan):
 > 1. **Modificaciones**: mejoras planificadas (versiones), correcciones, *hotfixes*.
-> 2. **Mejoras o migraciones del entorno operativo**: de una plataforma a otra, que requieren pruebas del nuevo entorno y del software cambiado, o **pruebas de conversión de datos** al migrar datos de otra aplicación (ver §3.5).
+> 2. **Mejoras o migraciones del entorno operativo**: de una plataforma a otra, que requieren pruebas del nuevo entorno y del software cambiado, o **pruebas de conversión de datos** al migrar datos de otra aplicación (ver la sección 3.5).
 > 3. **Retiro**: cuando una aplicación llega al final de su vida. Puede requerir probar el **archivado de datos** y los procedimientos de **restauración y recuperación** si se necesita conservar datos por mucho tiempo.
 >
 > Incluye siempre la **evaluación del éxito del cambio** (confirmación) y la verificación de **posibles efectos secundarios** (regresión), apoyadas en un **análisis de impacto**.
@@ -681,7 +681,7 @@ Agregar y actualizar casos de regresión automatizados es una tarea engorrosa: a
 > - son **más difíciles de localizar** desde la interfaz, así que cada reporte requiere más investigación y más idas y vueltas;
 > - generan **muchos ciclos** de reporte → corrección → confirmación → regresión.
 >
-> El "tiempo ganado" se pierde varias veces: el proyecto se demora más, el costo sube (principio 3) y la confianza baja. Es el antipatrón del cono de helado (§5).
+> El "tiempo ganado" se pierde varias veces: el proyecto se demora más, el costo sube (principio 3) y la confianza baja. Es el antipatrón del cono de helado (sección 5).
 
 **2. Si el botón "Comprar" de un e-commerce procesa el pago a la perfección, pero la pantalla tarda 45 segundos en cargar y el usuario abandona la compra, ¿por qué el cliente consideraría que el software falló aunque la funcionalidad técnica sea impecable?** *(TT C5)*
 
@@ -772,4 +772,4 @@ Agregar y actualizar casos de regresión automatizados es una tarea engorrosa: a
 
 ---
 
-📚 **Fuentes de este archivo:** Talento Tech — Clase 5 (completa) · IFTS 29 — Semana 1 (§9 a §11: niveles y tipos) y Semana 9 (completa: integración, estrategias, sistema, regresión, carga, recuperación, migración, usabilidad, hardware/software, aceptación) · ISTQB CTFL v4.0 Programa de Estudio (ES) / v4.0.1, secciones 2.2 y 2.3 · ISO/IEC 25010:2023 · WCAG 2.2 (W3C)
+📚 **Fuentes de este archivo:** Talento Tech — Clase 5 (completa) · IFTS 29 — Semana 1 (secciones 9 a 11: niveles y tipos) y Semana 9 (completa: integración, estrategias, sistema, regresión, carga, recuperación, migración, usabilidad, hardware/software, aceptación) · ISTQB CTFL v4.0 Programa de Estudio (ES) / v4.0.1, secciones 2.2 y 2.3 · ISO/IEC 25010:2023 · WCAG 2.2 (W3C)

@@ -1,8 +1,8 @@
-# 03 · La prueba en el ciclo de vida del desarrollo de software
+# La prueba en el ciclo de vida del desarrollo de software
 
 > **Capítulo CTFL:** 2.1 — La prueba en el contexto de un ciclo de vida de desarrollo de software (FL-2.1.1 a FL-2.1.6)
 > **Fuentes:** Talento Tech Clase 2 (SDLC, modelos, Scrum) y Clase 8 (ambientes y ciclo de una versión) · IFTS 29 Semana 1 (entornos) · Programa de estudio CTFL v4.0 (ES) / v4.0.1 · Guía de Scrum 2020
-> **Convenciones:** ver [00-indice-y-guia.md](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
+> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 ---
 
@@ -53,7 +53,7 @@ El **SDLC** (*Software Development Life Cycle*; en el programa en español, **CV
 | 3 | **Implementación o desarrollo (codificación)** | Los desarrolladores escriben el código fuente, traduciendo los planos a un producto funcional. | Escribir código, crear bases de datos, realizar **pruebas unitarias** (las hacen ellos mismos sobre pequeños fragmentos de código) | El código fuente, la primera versión funcional | 📌 Diseñar e implementar casos; colaborar en revisiones de código y en la automatización. |
 | 4 | **Prueba** (*testing*) | Nuestra fase principal en modelos secuenciales: el equipo de QA ejecuta un proceso sistemático para encontrar defectos. | Diseñar casos de prueba, ejecutar pruebas funcionales y no funcionales, reportar bugs, verificar correcciones | Casos de prueba, reportes de defectos, informe final de pruebas | Ejecutar, reportar, confirmar correcciones, hacer regresión e informar. |
 | 5 | **Despliegue** (*deployment*) | El software, después de pasar los filtros de calidad, se instala en los servidores de producción para que los usuarios finales accedan. | Plan de despliegue, instalación, migración de datos | El software funcionando en producción | 📌 Prueba de humo (*smoke test*) posterior al despliegue; verificación de la migración. |
-| 6 | **Mantenimiento y soporte** | El ciclo no termina con el lanzamiento: el software se monitorea, actualiza y mantiene. | Corrección de bugs encontrados por usuarios, actualizaciones de seguridad, pequeñas mejoras | Nuevas versiones | 📌 **Prueba de mantenimiento**: confirmación y regresión de cada cambio (ver [04-niveles-y-tipos-de-prueba.md](04-niveles-y-tipos-de-prueba.md) §7). |
+| 6 | **Mantenimiento y soporte** | El ciclo no termina con el lanzamiento: el software se monitorea, actualiza y mantiene. | Corrección de bugs encontrados por usuarios, actualizaciones de seguridad, pequeñas mejoras | Nuevas versiones | 📌 **Prueba de mantenimiento**: confirmación y regresión de cada cambio (ver [Niveles y tipos](04-niveles-y-tipos-de-prueba.md), sección 7). |
 
 📚 *TT C2* (las celdas marcadas con 📌 son ampliación)
 
@@ -68,7 +68,7 @@ Existen diferentes estrategias o "modelos" para organizar las fases del SDLC. Ca
 > - **Iterativos:** modelo en espiral, prototipado.
 > - **Incrementales:** Proceso Unificado (RUP).
 > - **Ágiles** (métodos y prácticas): Scrum, Kanban, Programación Extrema (XP), Lean IT.
-> - **Prácticas de desarrollo guiadas por la prueba:** TDD, ATDD, BDD (ver §5).
+> - **Prácticas de desarrollo guiadas por la prueba:** TDD, ATDD, BDD (ver la sección 5).
 > - **Otros enfoques:** diseño guiado por el dominio (DDD), desarrollo guiado por características (FDD).
 
 ### 3.1 Modelo en cascada (*waterfall*)
@@ -157,10 +157,10 @@ El mundo del software cambia muy rápido y los modelos tradicionales resultan de
 > | **Sprint Planning** | Se elige qué entra al sprint y cómo se hará | Estima el esfuerzo de prueba, señala riesgos y dependencias de datos/entornos |
 > | **Daily Scrum** (diaria) | Sincronización diaria de 15 minutos | Avance de pruebas, bloqueos (entorno caído, bug bloqueante) |
 > | **Sprint Review** | Se muestra el incremento a los interesados | Estado de calidad, riesgos conocidos |
-> | **Sprint Retrospective** | El equipo revisa cómo trabajó y acuerda mejoras | Propone mejoras de proceso de prueba (ver §8) |
-> | *Refinamiento del backlog* (actividad continua, no evento formal) | Se aclaran y dividen historias | **Clave para QA:** detectar ambigüedades y acordar criterios de aceptación (ver [06-requisitos-e-historias-de-usuario.md](06-requisitos-e-historias-de-usuario.md)) |
+> | **Sprint Retrospective** | El equipo revisa cómo trabajó y acuerda mejoras | Propone mejoras de proceso de prueba (ver la sección 8) |
+> | *Refinamiento del backlog* (actividad continua, no evento formal) | Se aclaran y dividen historias | **Clave para QA:** detectar ambigüedades y acordar criterios de aceptación (ver [Requisitos e historias](06-requisitos-e-historias-de-usuario.md)) |
 >
-> Artefactos: **Product Backlog** (lista priorizada de todo lo que se quiere), **Sprint Backlog** (lo elegido para el sprint) e **Incremento** (lo terminado, que cumple la Definición de Terminado). Ver DoR y DoD en [11-gestion-de-pruebas.md](11-gestion-de-pruebas.md).
+> Artefactos: **Product Backlog** (lista priorizada de todo lo que se quiere), **Sprint Backlog** (lo elegido para el sprint) e **Incremento** (lo terminado, que cumple la Definición de Terminado). Ver DoR y DoD en [Gestión de pruebas](11-gestion-de-pruebas.md).
 
 ---
 
@@ -184,11 +184,11 @@ El mundo del software cambia muy rápido y los modelos tradicionales resultan de
 > 1. **Cada actividad de desarrollo tiene su actividad de prueba correspondiente**, para que todo producto de trabajo pase por control de calidad.
 > 2. **Cada nivel de prueba tiene objetivos específicos y diferentes**, para que la prueba sea lo bastante completa **sin redundancias**.
 > 3. **El análisis y el diseño de la prueba de un nivel empiezan durante la fase de desarrollo correspondiente**, respetando el principio de prueba temprana.
-> 4. **Los probadores participan en la revisión de los productos de trabajo en cuanto hay borradores disponibles**, para apoyar el *shift-left* (§7).
+> 4. **Los probadores participan en la revisión de los productos de trabajo en cuanto hay borradores disponibles**, para apoyar el *shift-left* (sección 7).
 
 ## 6. Enfoques de desarrollo guiados por la prueba (FL-2.1.3)
 
-> 📌 **Ampliación (resumen; desarrollo completo en [18-tdd-atdd-bdd.md](18-tdd-atdd-bdd.md)).** Son enfoques donde **las pruebas se escriben antes que el código** y guían su desarrollo:
+> 📌 **Ampliación (resumen; desarrollo completo en [TDD, ATDD y BDD](18-tdd-atdd-bdd.md)).** Son enfoques donde **las pruebas se escriben antes que el código** y guían su desarrollo:
 >
 > | Enfoque | Qué guía | Quién escribe las pruebas | Formato típico |
 > |---|---|---|---|
@@ -264,7 +264,7 @@ Estos espacios separados y con propósitos distintos son exactamente análogos a
 
 ### 10.2 ¿Qué es un ambiente y por qué tener varios?
 
-Un **ambiente** (o **entorno**) es un servidor o conjunto de servidores donde se instala y ejecuta una versión del software. En un sentido más amplio, es el contexto y conjunto de condiciones (hardware, software de base y configuración) bajo los cuales se desarrolla, prueba y usa el software (ver [02-fundamentos-calidad-y-testing.md](02-fundamentos-calidad-y-testing.md) §9.2).
+Un **ambiente** (o **entorno**) es un servidor o conjunto de servidores donde se instala y ejecuta una versión del software. En un sentido más amplio, es el contexto y conjunto de condiciones (hardware, software de base y configuración) bajo los cuales se desarrolla, prueba y usa el software (ver [Fundamentos](02-fundamentos-calidad-y-testing.md), sección 9.2).
 
 La razón fundamental para tener varios es el **aislamiento**: las pruebas creativas y experimentales de los programadores no deben interferir con la prueba formal de QA, y las pruebas de QA **jamás** deben afectar a los usuarios reales.
 
@@ -335,7 +335,7 @@ Los probadores **nunca** "prueban" ni rompen cosas libremente en producción. Cu
 > - **Entornos efímeros** (*preview environments*): en muchos equipos con CI/CD, cada *pull request* levanta un entorno temporal automático (con contenedores) para probar ese cambio aislado y se destruye al cerrarse.
 > - **Contenedores e infraestructura como código** (Docker, Kubernetes, Terraform) reducen la diferencia entre entornos ("en mi máquina funciona").
 > - **Datos de prueba:** usar datos sintéticos o **enmascarados/anonimizados**; copiar datos reales de clientes a QA puede violar leyes de protección de datos (en Argentina, la Ley 25.326).
-> - **Virtualización de servicios y *mocks*:** cuando un servicio externo no tiene entorno de pruebas, se simula (ver [17-pruebas-unitarias-y-dobles.md](17-pruebas-unitarias-y-dobles.md) y [15-testing-de-apis.md](15-testing-de-apis.md)).
+> - **Virtualización de servicios y *mocks*:** cuando un servicio externo no tiene entorno de pruebas, se simula (ver [Pruebas unitarias](17-pruebas-unitarias-y-dobles.md) y [APIs y Postman](15-testing-de-apis.md)).
 > - La prueba de aceptación operativa y algunas prácticas de *shift-right* (monitorización, *feature flags*) sí ocurren en producción, pero **de forma controlada y planificada**.
 
 ---
@@ -364,7 +364,7 @@ flowchart LR
 > - **Release notes / changelog:** lista de cambios de una versión. Es una **base de prueba** valiosa: dice qué cambió y, por lo tanto, qué confirmar y dónde enfocar la regresión.
 > - **Hotfix:** corrección urgente que se despliega a producción fuera del ciclo normal. Requiere confirmación y una **regresión acotada pero cuidadosa**.
 > - **Rollback:** volver a la versión anterior si el release falla.
-> - **Smoke test** (prueba de humo): verificación rápida de las funciones críticas después de cada deploy, para decidir si el build merece pruebas más profundas. Suele ser un **criterio de entrada** (ver [11-gestion-de-pruebas.md](11-gestion-de-pruebas.md)).
+> - **Smoke test** (prueba de humo): verificación rápida de las funciones críticas después de cada deploy, para decidir si el build merece pruebas más profundas. Suele ser un **criterio de entrada** (ver [Gestión de pruebas](11-gestion-de-pruebas.md)).
 > - **Separar deploy de release:** con *feature flags* se puede desplegar código a producción **apagado** y "lanzarlo" (encenderlo) después, incluso para un porcentaje de usuarios.
 
 ---
@@ -387,7 +387,7 @@ flowchart LR
 
 > Porque probar un build roto **desperdicia el tiempo de todos**: los casos no se pueden ejecutar, los "bugs" que se reporten serán ruido y la versión correcta se demora más. Rechazarlo rápido, con evidencia clara (captura del error, log, número de build), le da al desarrollador **retroalimentación inmediata** para corregir y protege el cronograma del equipo. Es aplicar un acuerdo del equipo (el criterio de entrada), no una decisión personal.
 
-*(La pregunta de TT C8 sobre la Definición de Terminado está en [11-gestion-de-pruebas.md](11-gestion-de-pruebas.md).)*
+*(La pregunta de TT C8 sobre la Definición de Terminado está en [Gestión de pruebas](11-gestion-de-pruebas.md).)*
 
 ---
 
@@ -410,7 +410,7 @@ flowchart LR
 
 **Se espera** que contrastes el "probar al final" de cascada con la "prueba continua e incremental" de ágil, usando el vocabulario de la unidad.
 
-> Nota: la consigna original incluía un tercer punto sobre estructurar un reporte con pasos, resultado esperado y resultado obtenido, que corresponde al ejercicio de la Clase 1 (ver [02-fundamentos-calidad-y-testing.md](02-fundamentos-calidad-y-testing.md) §15).
+> Nota: la consigna original incluía un tercer punto sobre estructurar un reporte con pasos, resultado esperado y resultado obtenido, que corresponde al ejercicio de la Clase 1 (ver [Fundamentos](02-fundamentos-calidad-y-testing.md), sección 15).
 
 ### Resolución modelo
 
@@ -434,4 +434,4 @@ flowchart LR
 
 ---
 
-📚 **Fuentes de este archivo:** Talento Tech — Clase 2 (SDLC, modelos, ágil/Scrum, ejercicio), Clase 1 (roles Scrum en Talento Lab), Clase 8 (introducción, ambientes, ciclo de una versión, preguntas 1 y 2) · IFTS 29 — Semana 1 (§8: escenario y entornos de desarrollo, prueba, pre-producción y producción) · ISTQB CTFL v4.0 Programa de Estudio (ES) / v4.0.1, sección 2.1 · [Guía de Scrum 2020](https://scrumguides.org/) · Manifiesto Ágil (agilemanifesto.org)
+📚 **Fuentes de este archivo:** Talento Tech — Clase 2 (SDLC, modelos, ágil/Scrum, ejercicio), Clase 1 (roles Scrum en Talento Lab), Clase 8 (introducción, ambientes, ciclo de una versión, preguntas 1 y 2) · IFTS 29 — Semana 1 (sección 8: escenario y entornos de desarrollo, prueba, pre-producción y producción) · ISTQB CTFL v4.0 Programa de Estudio (ES) / v4.0.1, sección 2.1 · [Guía de Scrum 2020](https://scrumguides.org/) · Manifiesto Ágil (agilemanifesto.org)

@@ -1,8 +1,8 @@
-# 10 · Diseño y documentación de casos de prueba
+# Diseño y documentación de casos de prueba
 
 > **Capítulo CTFL:** 1.4.3 (productos de prueba), 1.4.4 (trazabilidad), 4 (diseño de pruebas) y 5.1.5 (priorización de casos)
-> **Fuentes:** Talento Tech Clase 4 (completa) · IFTS 29 Semana 2 (§8.2: definición de los casos de prueba) · IFTS 29 Semana 3 (§4.4: casos de prueba de caja blanca) · Programa de estudio CTFL v4.0 (ES) / v4.0.1
-> **Convenciones:** ver [00-indice-y-guia.md](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
+> **Fuentes:** Talento Tech Clase 4 (completa) · IFTS 29 Semana 2 (sección 8.2: definición de los casos de prueba) · IFTS 29 Semana 3 (sección 4.4: casos de prueba de caja blanca) · Programa de estudio CTFL v4.0 (ES) / v4.0.1
+> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 ---
 
@@ -42,7 +42,7 @@ Un **caso de prueba** es un documento que especifica un conjunto de **pasos**, c
 
 > *"¿Cómo vamos a confirmar que este criterio de aceptación se cumple en la realidad?"*
 
-Aunque existen técnicas más libres (como la prueba exploratoria, ver [09](09-tecnicas-basadas-en-experiencia.md)), los casos formales son **indispensables** en los equipos profesionales:
+Aunque existen técnicas más libres (como la prueba exploratoria, ver [Basadas en la experiencia](09-tecnicas-basadas-en-experiencia.md)), los casos formales son **indispensables** en los equipos profesionales:
 
 - **Repetibilidad:** cualquier miembro del equipo (vos, un colega o alguien que recién ingresa) puede tomar el caso, ejecutarlo paso a paso y obtener siempre el mismo resultado verificable.
 - **Cobertura y trazabilidad:** asegura que cada criterio de aceptación tenga **al menos una prueba**. Permite medir qué porcentaje de los requisitos ya se probó (**cobertura**) y trazar una línea directa entre un resultado de prueba y la necesidad original del cliente (**trazabilidad**).
@@ -59,7 +59,7 @@ Aunque existen técnicas más libres (como la prueba exploratoria, ver [09](09-t
 > | **Caso de prueba** | Precondiciones, entradas, acciones, resultados esperados y postcondiciones que ejercitan una o más condiciones | Diseño |
 > | **Procedimiento de prueba** | Una **secuencia** de casos en orden de ejecución, con las acciones de preparación y cierre necesarias | Implementación |
 > | **Guion de prueba** (*test script*) | Un procedimiento automatizado | Implementación |
-> | **Juego de prueba** (*test suite*) | Un conjunto de procedimientos o guiones que se ejecutan juntos (el *test set* de TT, §6) | Implementación |
+> | **Juego de prueba** (*test suite*) | Un conjunto de procedimientos o guiones que se ejecutan juntos (el *test set* de TT, sección 6) | Implementación |
 > | **Registro de prueba** (*test log*) | El registro de lo que se ejecutó y su resultado | Ejecución |
 >
 > Un caso puede ser **de alto nivel** (lógico, sin datos concretos: "registrar un usuario con email válido") o **de bajo nivel** (concreto, con datos exactos: "registrar `ana@ejemplo.com` con contraseña `Segura#2026`"). Los de alto nivel son más flexibles y se adaptan a los cambios; los de bajo nivel son repetibles y no dejan nada a la interpretación. Talento Tech e IFTS piden casos de **bajo nivel**.
@@ -76,7 +76,7 @@ Un caso de prueba robusto tiene varios **campos obligatorios**:
 |---|---|---|
 | **ID del caso de prueba** (*test case ID*) | Identificador **único que nunca cambia**: el "DNI" de la prueba. **TC** significa *test case*, luego el módulo y un número secuencial | `TC-LOGIN-001` |
 | **Título** (o resumen) | Descripción **corta, clara y específica** de lo que se valida. Debe entenderse el objetivo de un vistazo, sin leer los pasos | *Verificar el inicio de sesión exitoso ingresando credenciales válidas de un usuario estándar* |
-| **Prioridad** | Urgencia o importancia para el negocio (§4) | Alta |
+| **Prioridad** | Urgencia o importancia para el negocio (sección 4) | Alta |
 | **Precondiciones** | El **estado exacto** del sistema y del entorno **antes** del primer paso. Fundamental para que la prueba se repita en las mismas condiciones | 1. El usuario `standard_user` existe y está activo. 2. No hay sesión iniciada. 3. El usuario está en la pantalla de login |
 | **Pasos de ejecución** (*steps*) | Secuencia **ordenada y numerada** de acciones. Cada paso es **una acción simple**, en modo imperativo o infinitivo, **sin ambigüedad** | 1. Introducir `standard_user` en el campo "Email". 2. Introducir `clave_secreta123` en "Contraseña". 3. Hacer clic en "Iniciar sesión" |
 | **Resultado esperado** (*expected result*) | La consecuencia **observable, medible y verificable** si la funcionalidad anda bien. **No puede ser subjetivo** | 1. Redirige a la pantalla de perfil. 2. La URL cambia a `/perfil`. 3. Se muestra "Hola, Standard User" |
@@ -90,7 +90,7 @@ Un caso de prueba robusto tiene varios **campos obligatorios**:
 
 > 🔄 **Nota de edición.** En la tabla de ejemplo del material de TT, el caso `TC-LOGIN-001` figura con **Estado: PASSED** y a la vez con un **Resultado real** que describe un fallo ("permaneció en la página de login y mostró un error genérico"). Es una inconsistencia: con ese resultado real, el estado debería ser **FAILED** (y se reportaría un defecto). Según la propia regla del material, si el caso pasa, el resultado real se deja vacío.
 >
-> 🔄 **Severidad en el caso de prueba.** La tabla de TT incluye un campo **Severidad: Crítica**. En la práctica, la **prioridad** sí es un atributo habitual del caso de prueba (qué tan importante es ejecutarlo), pero la **severidad** es un atributo del **defecto** (qué tan grave es el impacto del fallo encontrado). Algunas herramientas permiten registrar en el caso la "criticidad" de la funcionalidad cubierta, que se usa para priorizar. Ver la diferencia completa en [12-gestion-de-defectos.md](12-gestion-de-defectos.md).
+> 🔄 **Severidad en el caso de prueba.** La tabla de TT incluye un campo **Severidad: Crítica**. En la práctica, la **prioridad** sí es un atributo habitual del caso de prueba (qué tan importante es ejecutarlo), pero la **severidad** es un atributo del **defecto** (qué tan grave es el impacto del fallo encontrado). Algunas herramientas permiten registrar en el caso la "criticidad" de la funcionalidad cubierta, que se usa para priorizar. Ver la diferencia completa en [Gestión de defectos](12-gestion-de-defectos.md).
 
 ### 3.2 Bien y mal escrito
 
@@ -127,11 +127,11 @@ Además, IFTS pide que los casos sean **agnósticos a la tecnología**: describe
 | Número de caso | Precondiciones | Caso de prueba (valores) | Resultado esperado (si lo hubiera) |
 |---|---|---|---|
 
-Ejemplo completo en [08-tecnicas-caja-blanca.md](08-tecnicas-caja-blanca.md) §5.5.
+Ejemplo completo en [Caja blanca](08-tecnicas-caja-blanca.md), sección 5.5.
 
 📚 *IFTS S2 · IFTS S3*
 
-> 📌 **Ampliación — campos que suelen agregar las herramientas.** Además de los anteriores, en Jira/Zephyr, Xray, TestRail o similares es común encontrar: **requisito o historia vinculada** (trazabilidad), **componente/módulo**, **tipo** (funcional, regresión, humo, no funcional), **datos de prueba** (separados de los pasos, para reutilizar el caso con distintos datos), **postcondiciones** (estado en que queda el sistema, por ejemplo "el usuario queda logueado"), **autor**, **versión**, **etiquetas** y **automatizado sí/no**. Ver [13-jira-y-zephyr.md](13-jira-y-zephyr.md).
+> 📌 **Ampliación — campos que suelen agregar las herramientas.** Además de los anteriores, en Jira/Zephyr, Xray, TestRail o similares es común encontrar: **requisito o historia vinculada** (trazabilidad), **componente/módulo**, **tipo** (funcional, regresión, humo, no funcional), **datos de prueba** (separados de los pasos, para reutilizar el caso con distintos datos), **postcondiciones** (estado en que queda el sistema, por ejemplo "el usuario queda logueado"), **autor**, **versión**, **etiquetas** y **automatizado sí/no**. Ver [Jira y Zephyr](13-jira-y-zephyr.md).
 
 ### 3.4 Plantilla
 
@@ -161,8 +161,8 @@ Ejemplo completo en [08-tecnicas-caja-blanca.md](08-tecnicas-caja-blanca.md) §5
 > - **Independencia:** cada caso debería poder ejecutarse sin depender de que otro se haya ejecutado antes (las dependencias van a las precondiciones).
 > - **Datos explícitos y reutilizables:** usar datos de prueba identificables (`qa+001@ejemplo.com`) y evitar datos que cambian solos (fechas "de hoy" escritas a mano).
 > - **Sin detalles de implementación innecesarios** (selectores CSS, nombres de tablas), salvo en casos de caja gris o automatizados.
-> - **Mantenerlos:** cuando cambia la funcionalidad, se actualizan; los casos obsoletos se archivan (ver regresión en [04](04-niveles-y-tipos-de-prueba.md) §6.2).
-> - **Revisarlos:** los casos también son productos de trabajo y se pueden revisar (prueba estática, ver [05](05-pruebas-estaticas.md)).
+> - **Mantenerlos:** cuando cambia la funcionalidad, se actualizan; los casos obsoletos se archivan (ver regresión en [Niveles y tipos](04-niveles-y-tipos-de-prueba.md), sección 6.2).
+> - **Revisarlos:** los casos también son productos de trabajo y se pueden revisar (prueba estática, ver [Pruebas estáticas](05-pruebas-estaticas.md)).
 
 ---
 
@@ -206,7 +206,7 @@ La **severidad** representa el **grado de impacto técnico o funcional** que tie
 | Baja | Un texto aparece cortado |
 | Baja | Un logo está desalineado |
 
-📚 *TT C4* · Desarrollo completo (escalas de IFTS, combinaciones y casos límite como "severidad baja y prioridad alta") en [12-gestion-de-defectos.md](12-gestion-de-defectos.md).
+📚 *TT C4* · Desarrollo completo (escalas de IFTS, combinaciones y casos límite como "severidad baja y prioridad alta") en [Gestión de defectos](12-gestion-de-defectos.md).
 
 ### 4.3 Priorización de casos de prueba (FL-5.1.5)
 
@@ -231,13 +231,13 @@ La **severidad** representa el **grado de impacto técnico o funcional** que tie
 >
 > Orden de ejecución: **TC1 → TC2 → TC3 → TC4**. TC3 es el más prioritario, pero necesita TC2, que a su vez necesita TC1. Una vez ejecutado TC3, queda TC4.
 
-Ver gestión del riesgo en [11-gestion-de-pruebas.md](11-gestion-de-pruebas.md).
+Ver gestión del riesgo en [Gestión de pruebas](11-gestion-de-pruebas.md).
 
 ---
 
 ## 5. De los criterios de aceptación al caso de prueba
 
-Acá ocurre la conexión lógica entre el **análisis de requisitos** ([06](06-requisitos-e-historias-de-usuario.md)) y el **diseño de la prueba**. El proceso es directo y estructurado.
+Acá ocurre la conexión lógica entre el **análisis de requisitos** ([Requisitos e historias](06-requisitos-e-historias-de-usuario.md)) y el **diseño de la prueba**. El proceso es directo y estructurado.
 
 > 📌 **La regla de oro:** por cada criterio de aceptación (AC), creá **como mínimo un caso de prueba**. Si el criterio tiene mucha lógica de negocio o es complejo, va a requerir **varios casos** para cubrir todos los escenarios (caminos felices, alternativos y de error).
 
@@ -264,7 +264,7 @@ Así se traduce una necesidad de negocio en un guion de prueba **exacto y repeti
 
 📚 *TT C4*
 
-> 📌 **Ampliación — un AC, varios casos.** El mismo AC-1, aplicando técnicas de [07](07-tecnicas-caja-negra.md), genera más casos:
+> 📌 **Ampliación — un AC, varios casos.** El mismo AC-1, aplicando técnicas de [Caja negra](07-tecnicas-caja-negra.md), genera más casos:
 >
 > | ID | Título | Técnica |
 > |---|---|---|
@@ -297,7 +297,7 @@ No escuchás toda la biblioteca de tu celular mezclada: armás playlists para ca
 
 1. **Test set por funcionalidad.** La agrupación más básica: todas las pruebas de una misma característica.
    *Ejemplo:* la playlist "Módulo de Login" (TC-LOGIN-001, TC-LOGIN-002, TC-LOGIN-003...).
-2. **Test set de regresión** (*regression suite*). La playlist **más grande e importante**: una selección de las pruebas **más críticas** de todo el sistema. Se ejecuta cada vez que hay un cambio en el código, para asegurar que lo nuevo no haya **roto ("hecho retroceder")** cosas esenciales que antes andaban (ver [04](04-niveles-y-tipos-de-prueba.md) §6.2).
+2. **Test set de regresión** (*regression suite*). La playlist **más grande e importante**: una selección de las pruebas **más críticas** de todo el sistema. Se ejecuta cada vez que hay un cambio en el código, para asegurar que lo nuevo no haya **roto ("hecho retroceder")** cosas esenciales que antes andaban (ver [Niveles y tipos](04-niveles-y-tipos-de-prueba.md), sección 6.2).
 3. **Test set de humo** (*smoke test*). Una playlist **súper corta** (generalmente entre **5 y 10 casos** fundamentales) que verifica que las funciones vitales "enciendan". Responde rápido: *"¿La aplicación está lo suficientemente estable para que QA empiece a probarla a fondo?"*. Se corre apenas desarrollo entrega una versión en el entorno de pruebas; **si falla, se rechaza la entrega de inmediato** y no se pierde tiempo.
 
 📚 *TT C4*
@@ -307,7 +307,7 @@ No escuchás toda la biblioteca de tu celular mezclada: armás playlists para ca
 > - **Por sprint o por versión:** los casos de las historias del sprint actual.
 > - **Por tipo o plataforma:** "Compatibilidad Safari iOS", "Accesibilidad", "API".
 > - **Por prioridad:** "P1 críticos" para cuando el tiempo es escaso.
-> - En herramientas como Zephyr, los conjuntos se organizan como **ciclos de prueba** (*test cycles*) o **planes de prueba**, que agrupan casos para una ejecución concreta (ver [13](13-jira-y-zephyr.md)).
+> - En herramientas como Zephyr, los conjuntos se organizan como **ciclos de prueba** (*test cycles*) o **planes de prueba**, que agrupan casos para una ejecución concreta (ver [Jira y Zephyr](13-jira-y-zephyr.md)).
 
 ---
 
@@ -315,7 +315,7 @@ No escuchás toda la biblioteca de tu celular mezclada: armás playlists para ca
 
 **1. Si descubrís que un botón tiene un tono de azul distinto al del diseño original, ¿su prioridad de negocio y su severidad técnica deberían ser altas o bajas?** *(TT C4)*
 
-> En general, **ambas bajas**: no afecta el funcionamiento (severidad baja) y puede esperar (prioridad baja). **Excepción:** si es el botón principal de una campaña de marca o el color incumple una norma de accesibilidad (contraste), la **prioridad** podría subir aunque la severidad siga siendo baja. Ver casos límite en [12](12-gestion-de-defectos.md).
+> En general, **ambas bajas**: no afecta el funcionamiento (severidad baja) y puede esperar (prioridad baja). **Excepción:** si es el botón principal de una campaña de marca o el color incumple una norma de accesibilidad (contraste), la **prioridad** podría subir aunque la severidad siga siendo baja. Ver casos límite en [Gestión de defectos](12-gestion-de-defectos.md).
 
 **2. ¿En qué campo detallás el estado exacto del sistema y la pantalla antes del primer clic?** *(TT C4)*
 
@@ -337,7 +337,7 @@ No escuchás toda la biblioteca de tu celular mezclada: armás playlists para ca
 
 > **Dado** que el postulante está en el formulario de registro y completó sus datos obligatorios con información válida, **cuando** hace clic en el botón "Registrarse", **entonces** el sistema crea la cuenta con éxito y lo redirige automáticamente a la pantalla de inicio de sesión (`login.html`).
 
-(La especificación completa de los campos está en la ficha de TL-01, [06](06-requisitos-e-historias-de-usuario.md) §12.1.)
+(La especificación completa de los campos está en la ficha de TL-01, [Requisitos e historias](06-requisitos-e-historias-de-usuario.md), sección 12.1.)
 
 **Tarea:** escribí el caso de prueba formal del **camino feliz** con:
 
@@ -385,4 +385,4 @@ No escuchás toda la biblioteca de tu celular mezclada: armás playlists para ca
 
 ---
 
-📚 **Fuentes de este archivo:** Talento Tech — Clase 4 (completa: checklist del piloto, qué es un caso, estructura, prioridad y severidad, de los AC al caso, test sets, preguntas, ejercicio) · IFTS 29 — Semana 2 (§8.2 Definición de casos de prueba) · IFTS 29 — Semana 3 (§4.4 Casos de prueba de caja blanca) · ISTQB CTFL v4.0 Programa de Estudio (ES) / v4.0.1, secciones 1.4.3, 1.4.4 y 5.1.5
+📚 **Fuentes de este archivo:** Talento Tech — Clase 4 (completa: checklist del piloto, qué es un caso, estructura, prioridad y severidad, de los AC al caso, test sets, preguntas, ejercicio) · IFTS 29 — Semana 2 (sección 8.2 Definición de casos de prueba) · IFTS 29 — Semana 3 (sección 4.4 Casos de prueba de caja blanca) · ISTQB CTFL v4.0 Programa de Estudio (ES) / v4.0.1, secciones 1.4.3, 1.4.4 y 5.1.5

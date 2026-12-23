@@ -1,8 +1,8 @@
-# 16 · Fundamentos de la automatización de pruebas
+# Fundamentos de la automatización de pruebas
 
 > **Capítulo CTFL:** 6 — Herramientas de prueba (6.1 apoyo de las herramientas; **6.2 beneficios y riesgos de la automatización**).
-> **Fuentes:** IFTS 29 Semana 10 ("S11. Pruebas automatizadas con Selenium", §1: introducción y errores comunes) · IFTS 29 Semana 6 (objetivo "Automatización de pruebas: introducción y tipos de frameworks de automatización") · Talento Tech Clase 16 ("El futuro es ahora: una introducción a la automatización") · Programa de estudio CTFL v4.0 (ES) / v4.0.1
-> **Convenciones:** ver [00-indice-y-guia.md](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
+> **Fuentes:** IFTS 29 Semana 10 ("S11. Pruebas automatizadas con Selenium", sección 1: introducción y errores comunes) · IFTS 29 Semana 6 (objetivo "Automatización de pruebas: introducción y tipos de frameworks de automatización") · Talento Tech Clase 16 ("El futuro es ahora: una introducción a la automatización") · Programa de estudio CTFL v4.0 (ES) / v4.0.1
+> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 ---
 
@@ -11,15 +11,15 @@
 **De las cursadas**
 
 - Enumerar los beneficios de las pruebas automatizadas, como la mejora de la velocidad de ejecución y la repetibilidad. *(IFTS S10)*
-- Reconocer los tipos de frameworks de automatización. *(IFTS S6: figura en los contenidos de la semana, pero no se desarrolla en el PDF; se desarrolla aquí en §5)*
+- Reconocer los tipos de frameworks de automatización. *(IFTS S6: figura en los contenidos de la semana, pero no se desarrolla en el PDF; se desarrolla aquí en la sección 5)*
 - Comprender el aporte de la automatización dentro de una carrera de calidad de software. *(TT C16)*
 
 **Relación con el CTFL v4.0**
 
 | Código | Objetivo del programa | Nivel K | Dónde |
 |---|---|---|---|
-| FL-6.1.1 | Explicar cómo los distintos tipos de herramientas de prueba apoyan la prueba | K2 | §6 · [13](13-jira-y-zephyr.md) §7 |
-| FL-6.2.1 | Recordar los beneficios y riesgos de la automatización de la prueba | K1 | §2, §3 |
+| FL-6.1.1 | Explicar cómo los distintos tipos de herramientas de prueba apoyan la prueba | K2 | Sección 6 · [Jira y Zephyr](13-jira-y-zephyr.md), sección 7 |
+| FL-6.2.1 | Recordar los beneficios y riesgos de la automatización de la prueba | K1 | Secciones 2, 3 |
 
 ---
 
@@ -33,7 +33,7 @@ En el software pasa lo mismo:
 
 | Se le deja al "robot" (automatización) | Queda para el humano |
 |---|---|
-| Pruebas **aburridas, repetitivas y estables** | Pruebas **exploratorias** ([09](09-tecnicas-basadas-en-experiencia.md) §3) |
+| Pruebas **aburridas, repetitivas y estables** | Pruebas **exploratorias** ([Basadas en la experiencia](09-tecnicas-basadas-en-experiencia.md), sección 3) |
 | Pruebas basadas en **cargar miles de datos** | Pruebas de **usabilidad** (y gran parte de la accesibilidad) |
 | **Regresión** en cada versión | Funcionalidades **nuevas e inestables**, que todavía cambian |
 
@@ -41,7 +41,7 @@ Esas tareas humanas requieren **creatividad, intuición y empatía**, que ningun
 
 📚 *TT C16*
 
-La automatización tiene **amplios beneficios** como parte de una **estrategia de prueba más grande**, pensada para aumentar la calidad **manteniendo la velocidad de entrega**: facilita descubrir errores **antes** en el ciclo de vida. Un aspecto de esa estrategia son las **pruebas unitarias** que se escriben mientras se desarrollan los componentes y que el desarrollador ejecuta dentro del proceso de construcción ([17](17-pruebas-unitarias-y-dobles.md)). Otro es integrar pruebas automatizadas **más complejas** en la **integración continua**: a medida que se confirman cambios en el código, la funcionalidad nueva y la existente se **validan continuamente**.
+La automatización tiene **amplios beneficios** como parte de una **estrategia de prueba más grande**, pensada para aumentar la calidad **manteniendo la velocidad de entrega**: facilita descubrir errores **antes** en el ciclo de vida. Un aspecto de esa estrategia son las **pruebas unitarias** que se escriben mientras se desarrollan los componentes y que el desarrollador ejecuta dentro del proceso de construcción ([Pruebas unitarias](17-pruebas-unitarias-y-dobles.md)). Otro es integrar pruebas automatizadas **más complejas** en la **integración continua**: a medida que se confirman cambios en el código, la funcionalidad nueva y la existente se **validan continuamente**.
 
 Cuando los problemas se identifican **antes**, suelen ser **menos costosos** de resolver: probablemente vienen de un **cambio reciente** y quien lo hizo puede corregirlo rápido. Hay menos probabilidad de que errores graves lleguen al final del proceso y, por lo tanto, **menos riesgo para el cronograma** de entrega.
 
@@ -60,7 +60,7 @@ El programa CTFL enumera estos **beneficios potenciales**:
 - **Reducción de los tiempos de ejecución**, para detectar defectos antes, dar retroalimentación más rápida y salir al mercado antes.
 - **Más tiempo para que los probadores diseñen pruebas nuevas, más profundas y más eficaces.**
 
-📚 *Programa CTFL v4.0, §6.2*
+📚 *Programa CTFL v4.0, sección 6.2*
 
 > 📌 **Beneficios que se ven en el día a día:** ejecutar la regresión **en cada cambio** (no solo antes de una versión); ejecutar en **varios navegadores y dispositivos** en paralelo; ejecutar **fuera del horario** laboral; y tener **documentación ejecutable** del comportamiento esperado.
 
@@ -79,9 +79,9 @@ El programa CTFL también enumera **riesgos potenciales**:
 - Que la herramienta de automatización **no sea compatible** con la plataforma de desarrollo.
 - Elegir una herramienta **inadecuada que no cumple** los requisitos normativos o de seguridad.
 
-📚 *Programa CTFL v4.0, §6.2*
+📚 *Programa CTFL v4.0, sección 6.2*
 
-> 📌 **Ejemplos reales de esta base:** la dependencia del proveedor y el abandono no son teóricos. **Atlassian Crucible** dejó de venderse en 2025 ([05](05-pruebas-estaticas.md)); **SpecFlow** llegó al fin de su vida útil en diciembre de 2024 y la comunidad continuó con **Reqnroll** ([18](18-tdd-atdd-bdd.md) §4.3); las herramientas de **Zephyr** cambiaron de nombre y de modelo de licencia ([13](13-jira-y-zephyr.md)). Elegir herramientas con comunidad amplia y **estándares abiertos** (como el protocolo W3C WebDriver) reduce este riesgo.
+> 📌 **Ejemplos reales de esta base:** la dependencia del proveedor y el abandono no son teóricos. **Atlassian Crucible** dejó de venderse en 2025 ([Pruebas estáticas](05-pruebas-estaticas.md)); **SpecFlow** llegó al fin de su vida útil en diciembre de 2024 y la comunidad continuó con **Reqnroll** ([TDD, ATDD y BDD](18-tdd-atdd-bdd.md), sección 4.3); las herramientas de **Zephyr** cambiaron de nombre y de modelo de licencia ([Jira y Zephyr](13-jira-y-zephyr.md)). Elegir herramientas con comunidad amplia y **estándares abiertos** (como el protocolo W3C WebDriver) reduce este riesgo.
 
 ---
 
@@ -94,10 +94,10 @@ Con todos los beneficios de una automatización efectiva, queda claro que **"val
 | Desafío | Qué significa | Cómo mitigarlo |
 |---|---|---|
 | **Falta de experiencia** en el equipo | Automatizar requiere saber **programar**, diseñar *frameworks* mantenibles y conocer la herramienta. Sin esa experiencia se escriben *scripts* frágiles que nadie puede mantener | Capacitación; empezar con un piloto pequeño; programación en pareja entre QA y desarrollo; buenas prácticas desde el inicio (Page Object, localizadores estables) |
-| **Generar tiempo de desarrollo** para la automatización | La automatización es **desarrollo de software**: lleva tiempo escribirla y **mantenerla**. Si se la trata como tarea "de relleno", nunca se termina | Planificarla como trabajo del *sprint*; incluirla en la **definición de terminado** ([11](11-gestion-de-pruebas.md) §1.4); medir el tiempo ahorrado para justificarla |
-| **Falta de infraestructura** adecuada | Faltan ambientes estables, servidores de integración continua, navegadores o dispositivos, datos de prueba | Ambientes de prueba dedicados ([03](03-testing-en-el-ciclo-de-vida.md) §10); CI/CD; contenedores (Docker); granjas de dispositivos en la nube |
+| **Generar tiempo de desarrollo** para la automatización | La automatización es **desarrollo de software**: lleva tiempo escribirla y **mantenerla**. Si se la trata como tarea "de relleno", nunca se termina | Planificarla como trabajo del *sprint*; incluirla en la **definición de terminado** ([Gestión de pruebas](11-gestion-de-pruebas.md), sección 1.4); medir el tiempo ahorrado para justificarla |
+| **Falta de infraestructura** adecuada | Faltan ambientes estables, servidores de integración continua, navegadores o dispositivos, datos de prueba | Ambientes de prueba dedicados ([Ciclo de vida](03-testing-en-el-ciclo-de-vida.md), sección 10); CI/CD; contenedores (Docker); granjas de dispositivos en la nube |
 | **Metas poco realistas** | "Automatizar el 100%", "eliminar la prueba manual", esperar resultados en semanas | Fijar objetivos medibles y graduales; seguir la **pirámide**; aceptar que lo exploratorio y la usabilidad siguen siendo manuales |
-| **Dependencia de los datos** | Las pruebas fallan porque los datos cambiaron, se compartieron entre pruebas o quedaron "sucios" de una ejecución anterior | Cada prueba **crea sus propios datos** (por API o *seeding*) o usa datos **únicos** por ejecución; restablecer el ambiente; simular respuestas cuando corresponde ([20](20-cypress.md) §8.4) |
+| **Dependencia de los datos** | Las pruebas fallan porque los datos cambiaron, se compartieron entre pruebas o quedaron "sucios" de una ejecución anterior | Cada prueba **crea sus propios datos** (por API o *seeding*) o usa datos **únicos** por ejecución; restablecer el ambiente; simular respuestas cuando corresponde ([Cypress](20-cypress.md), sección 8.4) |
 
 📚 *IFTS S10 (títulos)*
 
@@ -111,25 +111,25 @@ Un **framework de automatización** es el conjunto de **pautas, estructura de c�
 
 | Tipo | Idea | Ventajas | Desventajas | Ejemplo |
 |---|---|---|---|---|
-| **Lineal** (grabar y reproducir, *record & playback*) | Se graba una secuencia de pasos y se reproduce tal cual | Muy rápido para empezar; no requiere programar | **Frágil**, datos fijos, código duplicado, casi imposible de mantener | Selenium IDE, grabadores ([18](18-tdd-atdd-bdd.md) §7.3) |
-| **Modular** | La aplicación se divide en módulos (pantallas, funciones) con funciones o clases reutilizables | Menos duplicación; un cambio se corrige en un lugar | Requiere diseño inicial | **Page Object** ([19](19-selenium-webdriver.md) §11) |
-| **Guiado por datos** (*data-driven*) | La **lógica** de la prueba se separa de los **datos**, que vienen de tablas, CSV, JSON o bases | Una prueba cubre muchas particiones y fronteras | Los datos hay que mantenerlos | `test.each` ([17](17-pruebas-unitarias-y-dobles.md) §4.8), Postman con archivo de datos ([15](15-testing-de-apis.md) §9) |
+| **Lineal** (grabar y reproducir, *record & playback*) | Se graba una secuencia de pasos y se reproduce tal cual | Muy rápido para empezar; no requiere programar | **Frágil**, datos fijos, código duplicado, casi imposible de mantener | Selenium IDE, grabadores ([TDD, ATDD y BDD](18-tdd-atdd-bdd.md), sección 7.3) |
+| **Modular** | La aplicación se divide en módulos (pantallas, funciones) con funciones o clases reutilizables | Menos duplicación; un cambio se corrige en un lugar | Requiere diseño inicial | **Page Object** ([Selenium WebDriver](19-selenium-webdriver.md), sección 11) |
+| **Guiado por datos** (*data-driven*) | La **lógica** de la prueba se separa de los **datos**, que vienen de tablas, CSV, JSON o bases | Una prueba cubre muchas particiones y fronteras | Los datos hay que mantenerlos | `test.each` ([Pruebas unitarias](17-pruebas-unitarias-y-dobles.md), sección 4.8), Postman con archivo de datos ([APIs y Postman](15-testing-de-apis.md), sección 9) |
 | **Guiado por palabras clave** (*keyword-driven*) | Las pruebas se escriben como tablas de **palabras clave** ("Abrir navegador", "Ingresar texto", "Verificar mensaje") implementadas en código | Personas sin conocimientos de programación pueden escribir pruebas | Implementar y mantener las palabras clave es costoso | Robot Framework |
-| **Guiado por el comportamiento** (BDD) | Escenarios en lenguaje del negocio (Gherkin) vinculados a código | Comunicación con el negocio; especificación ejecutable | Una capa más que mantener | Cucumber ([18](18-tdd-atdd-bdd.md) §4.3) |
+| **Guiado por el comportamiento** (BDD) | Escenarios en lenguaje del negocio (Gherkin) vinculados a código | Comunicación con el negocio; especificación ejecutable | Una capa más que mantener | Cucumber ([TDD, ATDD y BDD](18-tdd-atdd-bdd.md), sección 4.3) |
 | **Híbrido** | Combinación de los anteriores | Lo mejor de cada uno; es lo **habitual** en la práctica | Más complejo de diseñar | Page Object + datos en JSON + Gherkin |
 
-> 📌 **En el ISTQB.** La versión anterior del programa (CTFL v3.1) mencionaba explícitamente las técnicas de automatización **guiadas por datos** y **guiadas por palabras clave**; en la v4.0 el nivel básico se limita a beneficios y riesgos (§2 y §3). El diseño de *frameworks* y la **arquitectura de automatización de pruebas** (TAA, *Test Automation Architecture*) se estudian en la certificación especialista **ISTQB Test Automation Engineering** (CT-TAE).
+> 📌 **En el ISTQB.** La versión anterior del programa (CTFL v3.1) mencionaba explícitamente las técnicas de automatización **guiadas por datos** y **guiadas por palabras clave**; en la v4.0 el nivel básico se limita a beneficios y riesgos (secciones 2 y 3). El diseño de *frameworks* y la **arquitectura de automatización de pruebas** (TAA, *Test Automation Architecture*) se estudian en la certificación especialista **ISTQB Test Automation Engineering** (CT-TAE).
 
 ---
 
 ## 6. Cómo apoyan las herramientas a la prueba (FL-6.1.1)
 
-Las herramientas de prueba apoyan y facilitan muchas actividades. El CTFL las agrupa así (ver también [13](13-jira-y-zephyr.md) §7):
+Las herramientas de prueba apoyan y facilitan muchas actividades. El CTFL las agrupa así (ver también [Jira y Zephyr](13-jira-y-zephyr.md), sección 7):
 
 | Tipo de herramienta | Apoya a... | Ejemplos de esta base |
 |---|---|---|
-| **De gestión** | La gestión del proceso, la documentación, los requisitos, los defectos y la trazabilidad | Jira, Zephyr ([13](13-jira-y-zephyr.md)) |
-| **De prueba estática** | Revisiones y análisis estático | ESLint, SonarQube ([05](05-pruebas-estaticas.md)) |
+| **De gestión** | La gestión del proceso, la documentación, los requisitos, los defectos y la trazabilidad | Jira, Zephyr ([Jira y Zephyr](13-jira-y-zephyr.md)) |
+| **De prueba estática** | Revisiones y análisis estático | ESLint, SonarQube ([Pruebas estáticas](05-pruebas-estaticas.md)) |
 | **De diseño e implementación** | La generación de casos, datos y procedimientos | Generadores de datos, *test.each*, Gherkin |
 | **De ejecución y cobertura** | La ejecución automatizada y la medición de la cobertura | Jest, NUnit, Selenium, Cypress, Playwright, Postman/Newman |
 | **De prueba no funcional** | Pruebas difíciles o imposibles a mano (rendimiento, carga, seguridad, accesibilidad) | JMeter, k6, OWASP ZAP, Lighthouse |
@@ -138,7 +138,7 @@ Las herramientas de prueba apoyan y facilitan muchas actividades. El CTFL las ag
 | **De escalabilidad y estandarización del despliegue** | Ambientes reproducibles | Máquinas virtuales, contenedores (Docker) |
 | **Cualquier otra herramienta** que ayude a la prueba | — | Una hoja de cálculo también es una herramienta de prueba |
 
-📚 *Programa CTFL v4.0, §6.1*
+📚 *Programa CTFL v4.0, sección 6.1*
 
 ---
 
@@ -154,7 +154,7 @@ Las herramientas de prueba apoyan y facilitan muchas actividades. El CTFL las ag
 - Pruebas con **muchas combinaciones de datos** (guiadas por datos).
 - Pruebas **en varios navegadores o dispositivos**.
 - Pruebas **difíciles o imposibles a mano** (carga con 1.000 usuarios simultáneos).
-- Verificaciones a nivel de **API** (rápidas y estables, [15](15-testing-de-apis.md)).
+- Verificaciones a nivel de **API** (rápidas y estables, [APIs y Postman](15-testing-de-apis.md)).
 
 **Malos candidatos:**
 
@@ -173,7 +173,7 @@ Las herramientas de prueba apoyan y facilitan muchas actividades. El CTFL las ag
 
 **Ejemplo:** una regresión manual de 4 horas que se ejecuta cada dos semanas (26 veces por año) cuesta 104 horas por año. Si automatizarla lleva 40 horas y mantenerla, 20 horas por año, el primer año ya se ahorran 44 horas, y cada año siguiente, alrededor de 84. Si la misma prueba se ejecutara solo 2 veces por año (8 horas), **no** convendría automatizarla.
 
-**La pirámide manda** ([04](04-niveles-y-tipos-de-prueba.md) §5, [11](11-gestion-de-pruebas.md) §2.4): muchas pruebas **unitarias**, bastantes de **API/servicio** y **pocas de interfaz** de punta a punta, que son las más lentas y frágiles. Un antipatrón frecuente es el **"cono de helado"**: casi todo automatizado por la interfaz y casi nada en las capas bajas.
+**La pirámide manda** ([Niveles y tipos](04-niveles-y-tipos-de-prueba.md), sección 5, [Gestión de pruebas](11-gestion-de-pruebas.md), sección 2.4): muchas pruebas **unitarias**, bastantes de **API/servicio** y **pocas de interfaz** de punta a punta, que son las más lentas y frágiles. Un antipatrón frecuente es el **"cono de helado"**: casi todo automatizado por la interfaz y casi nada en las capas bajas.
 
 ---
 
@@ -183,7 +183,7 @@ Las herramientas de prueba apoyan y facilitan muchas actividades. El CTFL las ag
 
 | Causa frecuente | Solución |
 |---|---|
-| **Esperas fijas** o falta de sincronización con la aplicación | Esperas **por condición** ([19](19-selenium-webdriver.md) §5) o herramientas con espera automática |
+| **Esperas fijas** o falta de sincronización con la aplicación | Esperas **por condición** ([Selenium WebDriver](19-selenium-webdriver.md), sección 5) o herramientas con espera automática |
 | **Datos compartidos** entre pruebas o que dependen del orden | Cada prueba prepara sus datos; pruebas **independientes** |
 | **Localizadores frágiles** (XPath absolutos, textos que cambian) | `data-testid`, id estables, localizadores por rol |
 | **Dependencias externas** (APIs de terceros, red) | *Stubs* o simulación de respuestas para la mayoría de los casos |
@@ -196,7 +196,7 @@ Las herramientas de prueba apoyan y facilitan muchas actividades. El CTFL las ag
 
 ## 9. Automatización en el *pipeline* (CI/CD)
 
-> 📌 **Ampliación.** La automatización rinde de verdad cuando se ejecuta **sola** en cada cambio. Un *pipeline* típico, conectado con [03](03-testing-en-el-ciclo-de-vida.md) §8–§11:
+> 📌 **Ampliación.** La automatización rinde de verdad cuando se ejecuta **sola** en cada cambio. Un *pipeline* típico, conectado con [Ciclo de vida](03-testing-en-el-ciclo-de-vida.md), secciones 8 a 11:
 
 ```mermaid
 flowchart LR
@@ -211,7 +211,7 @@ flowchart LR
   H -- no --> J[Se bloquea el cambio<br/>y se notifica al equipo]
 ```
 
-Principios: **lo más rápido primero** (fallar pronto y barato); cada etapa es una **puerta de calidad** (criterio de salida, [11](11-gestion-de-pruebas.md) §1.3); los resultados y la **evidencia** (capturas, *traces*, videos) quedan publicados para el análisis.
+Principios: **lo más rápido primero** (fallar pronto y barato); cada etapa es una **puerta de calidad** (criterio de salida, [Gestión de pruebas](11-gestion-de-pruebas.md), sección 1.3); los resultados y la **evidencia** (capturas, *traces*, videos) quedan publicados para el análisis.
 
 ---
 
@@ -236,8 +236,8 @@ Principios: **lo más rápido primero** (fallar pronto y barato); cada etapa es 
 
 | # | Decisión | Nivel | Justificación |
 |---|---|---|---|
-| 1 | ✅ **Automatizar** (prioridad 1) | **Unitario** (`test.each`, como en [18](18-tdd-atdd-bdd.md) §1.3) y una verificación por **API** | Regla estable, muchas combinaciones de datos, se ejecuta en cada cambio; en el nivel unitario tarda milisegundos. Costo: ~2 h |
-| 3 | ✅ **Automatizar** | **API** (código de estado y cuerpo) + **un** caso de interfaz con respuesta simulada ([20](20-cypress.md) §10) | Estable y crítico; en API es rápido y robusto. Costo: ~3 h |
+| 1 | ✅ **Automatizar** (prioridad 1) | **Unitario** (`test.each`, como en [TDD, ATDD y BDD](18-tdd-atdd-bdd.md), sección 1.3) y una verificación por **API** | Regla estable, muchas combinaciones de datos, se ejecuta en cada cambio; en el nivel unitario tarda milisegundos. Costo: ~2 h |
+| 3 | ✅ **Automatizar** | **API** (código de estado y cuerpo) + **un** caso de interfaz con respuesta simulada ([Cypress](20-cypress.md), sección 10) | Estable y crítico; en API es rápido y robusto. Costo: ~3 h |
 | 8 | ✅ **Automatizar** | **API** o unitario, **guiado por datos** (tabla de 30 países) | Repetitivo y propenso a errores humanos (30 comparaciones). Costo: ~3 h |
 | 2 | ✅ **Automatizar** (una sola prueba E2E) | **Interfaz** E2E, con el correo verificado mediante un buzón de prueba o el *backend* | Flujo crítico de negocio: es la prueba de humo de cada versión. Es la más cara y frágil, por eso **solo una**. Costo: ~12 h |
 | 4 | 🟡 **Automatizar parcialmente** | **Interfaz** con *viewports* (sin *scroll* horizontal, botón visible) en 3 tamaños; revisión **visual manual** antes de cada versión mayor | La verificación objetiva se automatiza; el "¿se ve bien?" es subjetivo. Las pruebas de **regresión visual** (comparación de capturas) son una opción futura. Costo: ~6 h |
@@ -261,4 +261,4 @@ Principios: **lo más rápido primero** (fallar pronto y barato); cada etapa es 
 
 ---
 
-📚 **Fuentes de este archivo:** IFTS 29 — Semana 10 ("S11", §1: introducción a las pruebas automatizadas y títulos de los errores comunes; contenido reconstruido) · Semana 6 (objetivo sobre tipos de *frameworks* de automatización; desarrollado como ampliación) · Talento Tech — Clase 16 ("El futuro es ahora: una introducción a la automatización") · Programa de estudio CTFL v4.0 (ES) / v4.0.1, §6.1 y §6.2
+📚 **Fuentes de este archivo:** IFTS 29 — Semana 10 ("S11", sección 1: introducción a las pruebas automatizadas y títulos de los errores comunes; contenido reconstruido) · Semana 6 (objetivo sobre tipos de *frameworks* de automatización; desarrollado como ampliación) · Talento Tech — Clase 16 ("El futuro es ahora: una introducción a la automatización") · Programa de estudio CTFL v4.0 (ES) / v4.0.1, secciones 6.1 y 6.2

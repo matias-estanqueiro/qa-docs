@@ -1,8 +1,8 @@
-# 02 · Fundamentos: calidad, prueba y el rol del probador
+# Fundamentos: calidad, prueba y el rol del probador
 
 > **Capítulo CTFL:** 1 — Fundamentos de la prueba (FL-1.1 a FL-1.5)
 > **Fuentes:** Talento Tech Clase 1 y Clase 2 (principios y STLC) · IFTS 29 Semana 1 · Programa de estudio CTFL v4.0 (ES) / v4.0.1
-> **Convenciones:** ver [00-indice-y-guia.md](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
+> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 ---
 
@@ -40,7 +40,7 @@
 | FL-1.5.2 | K1 | Recordar las ventajas del enfoque de equipo completo |
 | FL-1.5.3 | K2 | Distinguir los beneficios y desventajas de la independencia de la prueba |
 
-> Los niveles K indican profundidad: **K1** recordar, **K2** comprender, **K3** aplicar. Ver [21-carrera-y-certificacion.md](21-carrera-y-certificacion.md).
+> Los niveles K indican profundidad: **K1** recordar, **K2** comprender, **K3** aplicar. Ver [Carrera y certificación](21-carrera-y-certificacion.md).
 
 ---
 
@@ -67,15 +67,15 @@ Dos ideas clave de esta definición:
 1. **Probar no es solo ejecutar.** También es planificar, analizar requisitos, diseñar casos, revisar documentos, preparar datos, informar resultados y cerrar el ciclo.
 2. **Se prueba mucho más que código.** Requisitos, historias de usuario, diseños, manuales y el propio código son productos de trabajo que se pueden (y deben) probar.
 
-La prueba incluye tanto **verificación** (¿se cumplen los requisitos especificados?) como **validación** (¿el sistema satisface las necesidades de usuarios y otros implicados en su entorno real?). Ver §8.
+La prueba incluye tanto **verificación** (¿se cumplen los requisitos especificados?) como **validación** (¿el sistema satisface las necesidades de usuarios y otros implicados en su entorno real?). Ver la sección 8.
 
-Puede ser **dinámica** (se ejecuta el software) o **estática** (se revisan productos de trabajo sin ejecutarlos; incluye revisiones y análisis estático). Ver §9 y [05-pruebas-estaticas.md](05-pruebas-estaticas.md).
+Puede ser **dinámica** (se ejecuta el software) o **estática** (se revisan productos de trabajo sin ejecutarlos; incluye revisiones y análisis estático). Ver la sección 9 y [Pruebas estáticas](05-pruebas-estaticas.md).
 
 ### 2.2 La mirada del material IFTS (Myers)
 
 El testing de software es un proceso, o una serie de procesos, diseñado para asegurarse de que el código (de una computadora, un celular, una cámara de fotos, un router, un sensor o cualquier dispositivo electrónico) **haga lo que debe hacer y no haga nada que no debería hacer**. El software debe ser predecible y consistente, sin esconder sorpresas para los usuarios.
 
-En un mundo ideal querríamos probar cada escenario y cada permutación de datos de un programa. En la mayoría de los casos no es posible por la cantidad de combinaciones de entradas y salidas: crear casos para cada escenario es poco práctico, requiere muchísimo tiempo y recursos económicos que harían inviable el proyecto (ver principio 2, §10).
+En un mundo ideal querríamos probar cada escenario y cada permutación de datos de un programa. En la mayoría de los casos no es posible por la cantidad de combinaciones de entradas y salidas: crear casos para cada escenario es poco práctico, requiere muchísimo tiempo y recursos económicos que harían inviable el proyecto (ver principio 2, sección 10).
 
 Cuando probamos no solo queremos "verificar que no haya errores": queremos **agregar valor** al producto. Agregar valor mediante las pruebas implica aumentar la fiabilidad del software, y eso conlleva encontrar y eliminar sus errores y defectos. Es decir: **no probamos un software para ver que funcione, sino asumiendo que SÍ tiene errores y queriendo encontrarlos.**
 
@@ -85,9 +85,9 @@ De allí la definición clásica de Glenford Myers (*The Art of Software Testing
 
 > 🔄 **Actualización.** La definición de Myers sigue siendo útil como **actitud** (buscar fallas activamente, no confirmar que "anda"), pero quedó **incompleta** frente al CTFL v4.0:
 > - limita la prueba a **ejecutar un programa** (deja afuera la prueba estática: revisar requisitos, diseños y código sin ejecutar);
-> - reduce el objetivo a **encontrar errores**, cuando hoy también se busca evaluar la calidad, reducir riesgos, generar confianza y dar información para decidir (ver §4).
+> - reduce el objetivo a **encontrar errores**, cuando hoy también se busca evaluar la calidad, reducir riesgos, generar confianza y dar información para decidir (ver la sección 4).
 >
-> En un examen ISTQB, la respuesta correcta es la definición amplia de §2.1.
+> En un examen ISTQB, la respuesta correcta es la definición amplia de la sección 2.1.
 
 ### 2.3 El caso de prueba como herramienta
 
@@ -98,7 +98,7 @@ Para encontrar errores y defectos utilizamos una herramienta llamada **caso de p
 - **pasos** de ejecución;
 - **resultados esperados**.
 
-Los casos de prueba se desarrollan para probar el software en ciertas condiciones específicas, sirven para establecer una ruta a seguir al probar y permiten evaluar si se cumple un requisito en particular. Se desarrollan en profundidad en [10-casos-de-prueba.md](10-casos-de-prueba.md).
+Los casos de prueba se desarrollan para probar el software en ciertas condiciones específicas, sirven para establecer una ruta a seguir al probar y permiten evaluar si se cumple un requisito en particular. Se desarrollan en profundidad en [Casos de prueba](10-casos-de-prueba.md).
 
 📚 *IFTS S1 · CTFL 1.1*
 
@@ -149,7 +149,7 @@ La calidad, entonces, es un **balance** de todos estos atributos para cumplir de
 > | Flexibilidad | Adaptabilidad, escalabilidad, instalabilidad, reemplazabilidad. **Antes se llamaba "portabilidad".** | — |
 > | Protección (*safety*) | Evitar daños a personas, bienes o el ambiente. **Característica nueva en 2023.** | — |
 >
-> En la industria vas a seguir escuchando "usabilidad" y "portabilidad"; ambos nombres son correctos en la conversación diaria. El CTFL no te pide memorizar el modelo, pero sí entender que **las pruebas no funcionales evalúan estas características** (ver [04-niveles-y-tipos-de-prueba.md](04-niveles-y-tipos-de-prueba.md)).
+> En la industria vas a seguir escuchando "usabilidad" y "portabilidad"; ambos nombres son correctos en la conversación diaria. El CTFL no te pide memorizar el modelo, pero sí entender que **las pruebas no funcionales evalúan estas características** (ver [Niveles y tipos](04-niveles-y-tipos-de-prueba.md)).
 
 ---
 
@@ -174,7 +174,7 @@ Probar no es solo una "caza de bugs". Es una actividad profesional con objetivos
 > 8. Generar confianza en la calidad del objeto de prueba.
 > 9. Validar si el objeto de prueba está completo y funciona como esperan los implicados.
 >
-> **Los objetivos varían según el contexto:** el producto, los riesgos, el ciclo de vida, las restricciones de negocio, el nivel de prueba. En una prueba de componente el foco es encontrar defectos; en una prueba de aceptación el foco es generar confianza (ver [04-niveles-y-tipos-de-prueba.md](04-niveles-y-tipos-de-prueba.md)).
+> **Los objetivos varían según el contexto:** el producto, los riesgos, el ciclo de vida, las restricciones de negocio, el nivel de prueba. En una prueba de componente el foco es encontrar defectos; en una prueba de aceptación el foco es generar confianza (ver [Niveles y tipos](04-niveles-y-tipos-de-prueba.md)).
 
 ### 4.1 ¿Por qué es necesario probar? (FL-1.2.1)
 
@@ -200,7 +200,7 @@ Probar no es solo una "caza de bugs". Es una actividad profesional con objetivos
 >
 > El ciclo típico después de que la prueba dinámica provoca un fallo es: **reproducir** el fallo → **diagnosticarlo** (encontrar la causa raíz) → **corregir** la causa. Luego vienen dos pruebas posteriores:
 > - **Prueba de confirmación** (*re-test*): verifica que la corrección resolvió el problema.
-> - **Prueba de regresión**: verifica que la corrección no rompió otra cosa (ver [04-niveles-y-tipos-de-prueba.md](04-niveles-y-tipos-de-prueba.md)).
+> - **Prueba de regresión**: verifica que la corrección no rompió otra cosa (ver [Niveles y tipos](04-niveles-y-tipos-de-prueba.md)).
 >
 > Cuando la prueba estática detecta un defecto, la depuración consiste directamente en eliminarlo: no hace falta reproducir ni diagnosticar, porque no hubo un fallo.
 
@@ -245,7 +245,7 @@ El **ISTQB** (*International Software Testing Qualifications Board*) es la organ
 
 Imaginalo como la "Real Academia Española" del testing o el reglamento oficial de un deporte: **estandariza el idioma**. Gracias al ISTQB, si un probador en Japón, un programador en Alemania y vos acá en Argentina dicen la palabra "defecto", los tres están hablando exactamente de lo mismo. Conocer y usar su vocabulario es lo que nos separa de ser "usuarios que hacen clics" para convertirnos en profesionales.
 
-📚 *TT C1* · Certificación: ver [21-carrera-y-certificacion.md](21-carrera-y-certificacion.md)
+📚 *TT C1* · Certificación: ver [Carrera y certificación](21-carrera-y-certificacion.md)
 
 ### 7.2 La cadena del defecto
 
@@ -369,7 +369,7 @@ ajustar_temperatura(25, 20)
 - **Error:** el programador escribió las llamadas equivocadas en la rama `else` (por distracción o por copiar y pegar).
 - **Defecto:** la rama `else` contiene `encenderCalentador(); encenderEnfriador();`.
 - **Fallo:** con `ajustarTemperatura(20, 20)`, el sistema enciende los dos equipos a la vez y gasta energía (o daña el equipo) sin necesidad.
-- **Observación:** con `ajustarTemperatura(25, 20)` **no hay fallo**, aunque el defecto sigue ahí. Un defecto solo se manifiesta si se ejecuta el camino que lo contiene: por eso hay que diseñar casos que recorran todas las ramas (ver [08-tecnicas-caja-blanca.md](08-tecnicas-caja-blanca.md)).
+- **Observación:** con `ajustarTemperatura(25, 20)` **no hay fallo**, aunque el defecto sigue ahí. Un defecto solo se manifiesta si se ejecuta el camino que lo contiene: por eso hay que diseñar casos que recorran todas las ramas (ver [Caja blanca](08-tecnicas-caja-blanca.md)).
 
 📚 *IFTS S1*
 
@@ -401,7 +401,7 @@ Es importante **validar los requisitos al inicio**. Es fácil cometer errores y 
 
 📚 *IFTS S1 · CTFL 1.1.1*
 
-> 📌 **Ampliación.** En el modelo en V (ver [03-testing-en-el-ciclo-de-vida.md](03-testing-en-el-ciclo-de-vida.md)), el lado izquierdo concentra la verificación de documentos (revisiones) y el lado derecho combina verificación (pruebas de componente, integración y sistema contra especificaciones) con validación (prueba de aceptación contra necesidades reales). En ágil, la validación se adelanta: el cliente o el *Product Owner* ven un incremento funcionando al final de cada *sprint*.
+> 📌 **Ampliación.** En el modelo en V (ver [Ciclo de vida](03-testing-en-el-ciclo-de-vida.md)), el lado izquierdo concentra la verificación de documentos (revisiones) y el lado derecho combina verificación (pruebas de componente, integración y sistema contra especificaciones) con validación (prueba de aceptación contra necesidades reales). En ágil, la validación se adelanta: el cliente o el *Product Owner* ven un incremento funcionando al final de cada *sprint*.
 
 ---
 
@@ -425,7 +425,7 @@ En el caso del código, el material menciona herramientas de **revisión colabor
 
 Implica la **ejecución real** del software bajo condiciones de prueba específicas, usando casos y escenarios para evaluar su comportamiento y rendimiento. Para ejecutar necesitamos un **entorno de trabajo**: el contexto y conjunto de condiciones bajo las cuales se desarrolla, prueba y usa el software. Incluye el hardware (memoria, procesador, hardware específico como una máquina expendedora), el software de base (sistema operativo, navegadores, paquetes de desarrollo, SDK, aplicaciones de monitoreo, otros programas que corren en la misma máquina) y la configuración de ambos.
 
-Cuando programamos, lo hacemos en nuestras computadoras, que tienen características distintas a las del lugar donde se usará el software. **El entorno donde desarrollamos es distinto del entorno donde se usará la aplicación**, y por eso se definen varios entornos de trabajo (ver [03-testing-en-el-ciclo-de-vida.md](03-testing-en-el-ciclo-de-vida.md) §6).
+Cuando programamos, lo hacemos en nuestras computadoras, que tienen características distintas a las del lugar donde se usará el software. **El entorno donde desarrollamos es distinto del entorno donde se usará la aplicación**, y por eso se definen varios entornos de trabajo (ver [Ciclo de vida](03-testing-en-el-ciclo-de-vida.md), sección 6).
 
 ### 9.3 Diferencias
 
@@ -438,7 +438,7 @@ Cuando programamos, lo hacemos en nuestras computadoras, que tienen característ
 
 **En resumen:** el enfoque estático revisa y analiza sin ejecutar; el dinámico ejecuta para evaluar el comportamiento. **Son complementarios** y se usan en distintas etapas para garantizar la calidad y la fiabilidad del producto final.
 
-📚 *IFTS S1* · Desarrollo completo: [05-pruebas-estaticas.md](05-pruebas-estaticas.md)
+📚 *IFTS S1* · Desarrollo completo: [Pruebas estáticas](05-pruebas-estaticas.md)
 
 ---
 
@@ -456,7 +456,7 @@ Probar cada combinación de datos de entrada, cada ruta de navegación en cada n
 
 ### Principio 3 — La prueba temprana ahorra tiempo y dinero
 
-Encontrar un error de lógica en una reunión de planificación cuesta minutos; encontrarlo después del lanzamiento puede costar miles de dólares y la confianza de los clientes. Los defectos que se eliminan temprano **no generan defectos derivados** en productos posteriores (un requisito mal escrito produce un diseño mal hecho, que produce código defectuoso). Este principio justifica nuestro rol en ágil y la idea de *shift-left* (ver [03-testing-en-el-ciclo-de-vida.md](03-testing-en-el-ciclo-de-vida.md)).
+Encontrar un error de lógica en una reunión de planificación cuesta minutos; encontrarlo después del lanzamiento puede costar miles de dólares y la confianza de los clientes. Los defectos que se eliminan temprano **no generan defectos derivados** en productos posteriores (un requisito mal escrito produce un diseño mal hecho, que produce código defectuoso). Este principio justifica nuestro rol en ágil y la idea de *shift-left* (ver [Ciclo de vida](03-testing-en-el-ciclo-de-vida.md)).
 
 ### Principio 4 — Los defectos se agrupan (*defect clustering*)
 
@@ -579,7 +579,7 @@ else:
 > });
 > ```
 >
-> Se ejecuta con `npx jest`. Ver [17-pruebas-unitarias-y-dobles.md](17-pruebas-unitarias-y-dobles.md).
+> Se ejecuta con `npx jest`. Ver [Pruebas unitarias](17-pruebas-unitarias-y-dobles.md).
 
 ### Principio 2: Evitar
 
@@ -591,7 +591,7 @@ Además de la psicología, muchos defectos surgen de **un mal entendimiento del 
 
 Por eso existe este principio: una persona que programa **puede** probar su propio código, pero no lo hará de manera tan efectiva ni eficiente como otra persona. Una vez encontrados los errores y defectos, **lo mejor es que quien escribió el programa sea quien los arregle**.
 
-> 📌 **Matiz actual.** Esto no significa que los desarrolladores no prueben: hoy escriben pruebas de componente (unitarias), muchas veces con TDD (ver [18-tdd-atdd-bdd.md](18-tdd-atdd-bdd.md)). El principio apunta a que **no sean la única mirada**. El CTFL lo trata como **independencia de la prueba** (ver §14).
+> 📌 **Matiz actual.** Esto no significa que los desarrolladores no prueben: hoy escriben pruebas de componente (unitarias), muchas veces con TDD (ver [TDD, ATDD y BDD](18-tdd-atdd-bdd.md)). El principio apunta a que **no sean la única mirada**. El CTFL lo trata como **independencia de la prueba** (ver la sección 14).
 
 ### Principio 3: Probar
 
@@ -623,7 +623,7 @@ Si se hacen muchas rondas de pruebas, es probable que las últimas encuentren de
 
 Hay una tendencia natural a concentrarse en lo válido y esperado y a evitar las condiciones inválidas e inesperadas (por ejemplo, evitar probar lo que dará mensajes de error).
 
-Si el usuario debe ingresar un número entre 1 y 10, hay que probar una entrada válida (un número del 1 al 10) **y también** entradas inválidas (un número negativo, un número mayor a 10). Muchos defectos aparecen cuando los usuarios usan el software de formas incorrectas que no se nos ocurrieron durante el desarrollo. Un probador experto busca esas formas y procura pensar como los usuarios. Técnica formal: [07-tecnicas-caja-negra.md](07-tecnicas-caja-negra.md).
+Si el usuario debe ingresar un número entre 1 y 10, hay que probar una entrada válida (un número del 1 al 10) **y también** entradas inválidas (un número negativo, un número mayor a 10). Muchos defectos aparecen cuando los usuarios usan el software de formas incorrectas que no se nos ocurrieron durante el desarrollo. Un probador experto busca esas formas y procura pensar como los usuarios. Técnica formal: [Caja negra](07-tecnicas-caja-negra.md).
 
 ### Principio 6: Examinar
 
@@ -649,7 +649,7 @@ Redefinir casos lleva mucho esfuerzo, así que los nuevos suelen ser menos exhau
 
 **Guardar los casos de prueba y volver a ejecutarlos completos después de cada cambio** es lo que llamamos **pruebas de regresión**: se vuelven a ejecutar todos los casos, incluso los que antes no habían fallado.
 
-> 📌 **Matiz actual.** Este principio apunta a la prueba **improvisada sin registro**, no a la **prueba exploratoria**, que es una técnica reconocida por el CTFL: se diseña y ejecuta en simultáneo pero con un objetivo (*charter*), tiempo acotado y registro de lo hecho (ver [09-tecnicas-basadas-en-experiencia.md](09-tecnicas-basadas-en-experiencia.md)). Además, hoy la regresión no siempre re-ejecuta "todo": se seleccionan y priorizan casos (ver [04-niveles-y-tipos-de-prueba.md](04-niveles-y-tipos-de-prueba.md) §6.3).
+> 📌 **Matiz actual.** Este principio apunta a la prueba **improvisada sin registro**, no a la **prueba exploratoria**, que es una técnica reconocida por el CTFL: se diseña y ejecuta en simultáneo pero con un objetivo (*charter*), tiempo acotado y registro de lo hecho (ver [Basadas en la experiencia](09-tecnicas-basadas-en-experiencia.md)). Además, hoy la regresión no siempre re-ejecuta "todo": se seleccionan y priorizan casos (ver [Niveles y tipos](04-niveles-y-tipos-de-prueba.md), sección 6.3).
 
 ### Principio 8: Asumir
 
@@ -695,15 +695,15 @@ Probar va más allá de seguir pasos predefinidos: requiere un enfoque creativo 
 | Principio de Myers (IFTS) | Concepto ISTQB relacionado |
 |---|---|
 | 1 Definir el resultado esperado | Caso de prueba y **oráculo de prueba** (fuente del resultado esperado) |
-| 2 Evitar probar el propio programa | **Independencia de la prueba** (§14); sesgo de confirmación |
+| 2 Evitar probar el propio programa | **Independencia de la prueba** (sección 14); sesgo de confirmación |
 | 3 Una organización no debería probar sus programas | Independencia de la prueba (niveles de independencia) |
-| 4 Inspeccionar los resultados | Actividad de **ejecución**: analizar resultados y anomalías (§12) |
+| 4 Inspeccionar los resultados | Actividad de **ejecución**: analizar resultados y anomalías (sección 12) |
 | 5 Casos inválidos e inesperados | **Partición de equivalencia** con particiones inválidas; **predicción de errores** |
 | 6 Que no haga lo que no debe | Prueba negativa; seguridad; validación |
 | 7 No improvisar | **Productos de prueba** reutilizables; **prueba de regresión** |
 | 8 No asumir que no habrá errores | Principio 1 (presencia, no ausencia); gestión del riesgo |
 | 9 Los errores se agrupan | **Principio 4: los defectos se agrupan** |
-| 10 Ser creativos | Habilidades del probador (§13); prueba exploratoria |
+| 10 Ser creativos | Habilidades del probador (sección 13); prueba exploratoria |
 
 📚 *IFTS S1*
 
@@ -768,14 +768,14 @@ flowchart LR
 ### 12.4 Productos de prueba y trazabilidad (FL-1.4.3, FL-1.4.4)
 
 > 📌 **Ampliación.**
-> - **Productos de prueba** (*testware*): todo lo que produce el proceso de prueba (ver la columna "Productos típicos" de la tabla de §12.2). Deben gestionarse con **control de configuración** (versiones, ubicación) para que sean reutilizables.
+> - **Productos de prueba** (*testware*): todo lo que produce el proceso de prueba (ver la columna "Productos típicos" de la tabla de la sección 12.2). Deben gestionarse con **control de configuración** (versiones, ubicación) para que sean reutilizables.
 > - **Trazabilidad:** mantener vínculos entre elementos de la base de prueba (por ejemplo, una historia de usuario), los productos de prueba asociados (condiciones, casos), los resultados y los defectos. Sirve para:
 >   - **evaluar la cobertura** (¿qué requisitos tienen pruebas? ¿cuáles pasaron?);
 >   - **analizar el impacto** de un cambio (si cambia el requisito X, ¿qué casos hay que actualizar y re-ejecutar?);
 >   - **hacer auditorías** y cumplir normas;
 >   - **informar en lenguaje del negocio** ("la historia de pagos está cubierta al 100% y tiene 2 defectos abiertos") en lugar de "pasaron 87 casos".
 >
-> Herramientas como Jira + Zephyr o Xray mantienen esta trazabilidad (ver [13-jira-y-zephyr.md](13-jira-y-zephyr.md)).
+> Herramientas como Jira + Zephyr o Xray mantienen esta trazabilidad (ver [Jira y Zephyr](13-jira-y-zephyr.md)).
 
 ---
 
@@ -791,7 +791,7 @@ Adoptar la mentalidad correcta es la habilidad más importante. Un usuario y un 
 La mentalidad del probador se compone de **tres pilares**:
 
 1. **Curiosidad extrema.** La pregunta constante: *"¿Qué pasa si...?"*
-   **Ejemplo:** un formulario con un campo "Edad" que espera un entero entre 18 y 99. Un usuario común ingresa "25" y avanza. Un probador profesional prueba: **17** (límite inferior inválido), **18** (límite inferior válido), **100** (límite superior inválido), **99** (límite superior válido), **0**, negativos como **−5**, decimales como **30.5**, texto como **"hola"**, caracteres especiales (**#@**) y deja el campo **vacío** para ver cómo reacciona el sistema. (Técnica formal: [07-tecnicas-caja-negra.md](07-tecnicas-caja-negra.md).)
+   **Ejemplo:** un formulario con un campo "Edad" que espera un entero entre 18 y 99. Un usuario común ingresa "25" y avanza. Un probador profesional prueba: **17** (límite inferior inválido), **18** (límite inferior válido), **100** (límite superior inválido), **99** (límite superior válido), **0**, negativos como **−5**, decimales como **30.5**, texto como **"hola"**, caracteres especiales (**#@**) y deja el campo **vacío** para ver cómo reacciona el sistema. (Técnica formal: [Caja negra](07-tecnicas-caja-negra.md).)
 2. **Escepticismo constructivo.** No asume que algo funciona solo porque "debería" o porque le dijeron que ya lo arreglaron. Todo se verifica con hechos y pruebas reales. No se trata de desconfiar del equipo de desarrollo, sino de **validar el producto de forma objetiva**.
 3. **Atención al detalle y comunicación clara.** Un buen probador nota el texto desalineado un píxel, la falta de ortografía en un mensaje de alerta o esa fracción de segundo extra que tarda una imagen. Pero de nada sirve tener ojo de halcón si después no sabés explicar el problema de forma **simple, concisa y respetuosa** para que el programador lo entienda y lo solucione.
 
@@ -807,7 +807,7 @@ La mentalidad del probador se compone de **tres pilares**:
 > - **Conocimiento técnico**: para usar herramientas y entender la tecnología del producto.
 > - **Conocimiento del dominio**: para entender y comunicarse con usuarios finales y representantes del negocio.
 >
-> **Sobre la comunicación:** los probadores suelen ser portadores de malas noticias, y existe un **sesgo de confirmación** que hace difícil aceptar información que contradice nuestras creencias (por ejemplo, que nuestro código tiene un defecto). Hay quien percibe la prueba como una actividad destructiva, aunque contribuye enormemente al éxito del proyecto. Por eso la información sobre defectos debe comunicarse **de forma constructiva**, centrada en el producto y no en las personas. Ver *Bug Advocacy* en [12-gestion-de-defectos.md](12-gestion-de-defectos.md).
+> **Sobre la comunicación:** los probadores suelen ser portadores de malas noticias, y existe un **sesgo de confirmación** que hace difícil aceptar información que contradice nuestras creencias (por ejemplo, que nuestro código tiene un defecto). Hay quien percibe la prueba como una actividad destructiva, aunque contribuye enormemente al éxito del proyecto. Por eso la información sobre defectos debe comunicarse **de forma constructiva**, centrada en el producto y no en las personas. Ver *Bug Advocacy* en [Gestión de defectos](12-gestion-de-defectos.md).
 
 ### 13.3 Roles en la prueba (FL-1.4.5)
 
@@ -829,7 +829,7 @@ La mentalidad del probador se compone de **tres pilares**:
 
 ### 13.5 Independencia de la prueba (FL-1.5.3)
 
-> 📌 **Ampliación.** Formaliza los principios 2 y 3 de Myers (§11). Hay distintos **grados de independencia**, de menor a mayor:
+> 📌 **Ampliación.** Formaliza los principios 2 y 3 de Myers (sección 11). Hay distintos **grados de independencia**, de menor a mayor:
 > 1. **Ninguna:** el autor prueba su propio trabajo.
 > 2. **Algo de independencia:** prueba un colega del mismo equipo.
 > 3. **Alta:** prueban personas de otro equipo dentro de la organización.
@@ -916,7 +916,7 @@ Ejemplo del material: *"Estaba subiendo una historia a Instagram y quise añadir
 - Generaliza con cuidado (probó otro caso con tilde) sin afirmar más de lo que vio.
 - Es neutral: describe el comportamiento, no culpa a nadie.
 
-En [12-gestion-de-defectos.md](12-gestion-de-defectos.md) se completa la estructura con severidad, prioridad, entorno y estados.
+En [Gestión de defectos](12-gestion-de-defectos.md) se completa la estructura con severidad, prioridad, entorno y estados.
 
 ---
 
@@ -933,4 +933,4 @@ En [12-gestion-de-defectos.md](12-gestion-de-defectos.md) se completa la estruct
 
 ---
 
-📚 **Fuentes de este archivo:** Talento Tech — Clase 1 (completa), Clase 2 (STLC y siete principios) · IFTS 29 — Semana 1 (§1 a §7: código con errores, introducción, principios, procesos, V&V, enfoques) · ISTQB CTFL v4.0 Programa de Estudio en español (SSTQB/HASTQB) y v4.0.1 · ISO/IEC 25010:2023 · [Atlassian — Fisheye and Crucible end of support](https://www.atlassian.com/licensing/fisheye-and-crucible)
+📚 **Fuentes de este archivo:** Talento Tech — Clase 1 (completa), Clase 2 (STLC y siete principios) · IFTS 29 — Semana 1 (secciones 1 a 7: código con errores, introducción, principios, procesos, V&V, enfoques) · ISTQB CTFL v4.0 Programa de Estudio en español (SSTQB/HASTQB) y v4.0.1 · ISO/IEC 25010:2023 · [Atlassian — Fisheye and Crucible end of support](https://www.atlassian.com/licensing/fisheye-and-crucible)
