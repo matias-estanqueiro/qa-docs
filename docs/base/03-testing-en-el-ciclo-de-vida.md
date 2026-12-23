@@ -2,7 +2,6 @@
 
 > **Capítulo CTFL:** 2.1 — La prueba en el contexto de un ciclo de vida de desarrollo de software (FL-2.1.1 a FL-2.1.6)
 > **Fuentes:** Talento Tech Clase 2 (SDLC, modelos, Scrum) y Clase 8 (ambientes y ciclo de una versión) · IFTS 29 Semana 1 (entornos) · Programa de estudio CTFL v4.0 (ES) / v4.0.1 · Guía de Scrum 2020
-> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 ---
 

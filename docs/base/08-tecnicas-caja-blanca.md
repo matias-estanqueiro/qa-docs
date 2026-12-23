@@ -2,7 +2,6 @@
 
 > **Capítulo CTFL:** 4.3 — Técnicas de prueba de caja blanca (FL-4.3.1 a FL-4.3.3)
 > **Fuentes:** IFTS 29 Semana 2 (sección 3: estrategia de caja blanca, fallas 1 y 2) · IFTS 29 Semana 3 (secciones 1 a 9: diagramas de flujo, camino básico, coberturas) · Programa de estudio CTFL v4.0 (ES) / v4.0.1
-> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 ---
 

@@ -2,7 +2,6 @@
 
 > **Capítulo CTFL:** 1.4.3 (productos de prueba), 1.4.4 (trazabilidad), 4 (diseño de pruebas) y 5.1.5 (priorización de casos)
 > **Fuentes:** Talento Tech Clase 4 (completa) · IFTS 29 Semana 2 (sección 8.2: definición de los casos de prueba) · IFTS 29 Semana 3 (sección 4.4: casos de prueba de caja blanca) · Programa de estudio CTFL v4.0 (ES) / v4.0.1
-> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 ---
 

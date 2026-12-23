@@ -2,7 +2,6 @@
 
 > **Capítulo CTFL:** 2.2 — Niveles de prueba y tipos de prueba · 2.3 — Prueba de mantenimiento (FL-2.2.1 a FL-2.3.1)
 > **Fuentes:** Talento Tech Clase 5 · IFTS 29 Semana 1 (secciones 9 a 11) y Semana 9 (completa) · Programa de estudio CTFL v4.0 (ES) / v4.0.1
-> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 ---
 

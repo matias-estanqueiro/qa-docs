@@ -2,7 +2,6 @@
 
 > **Capítulo CTFL:** se relaciona con la **prueba de componente** (FL-2.2.1, ver [Niveles y tipos](04-niveles-y-tipos-de-prueba.md), sección 2.3), con el enfoque de **pruebas primero** (FL-2.1.3, ver [TDD, ATDD y BDD](18-tdd-atdd-bdd.md)) y con las herramientas de prueba (FL-6.1.1). ⚠️ El detalle de frameworks, *stubs* y *mocks* excede el nivel básico.
 > **Fuentes:** IFTS 29 Semana 6 ("S6. Frameworks para automatizar pruebas unitarias", completa) · IFTS 29 Semana 7 ("S7. Herramientas de pruebas unitarias", completa) · Osherove, *The Art of Unit Testing* · Meszaros, *xUnit Test Patterns* · documentación de Jest y NUnit
-> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 > **Sobre el código.** El material original usa **C# con NUnit y NSubstitute**. Como acordamos, la versión principal está en **JavaScript con Jest**; el código original se conserva, transcripto de las imágenes del PDF, en los bloques desplegables "Ver versión original del material". Los conceptos (estructura AAA, aserciones, parametrización, *stubs*, *mocks*, inyección de dependencias) son idénticos en ambos lenguajes.
 

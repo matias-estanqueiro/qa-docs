@@ -2,7 +2,6 @@
 
 > **Capítulo CTFL:** 6 — Herramientas de prueba (6.1 apoyo de las herramientas; **6.2 beneficios y riesgos de la automatización**).
 > **Fuentes:** IFTS 29 Semana 10 ("S11. Pruebas automatizadas con Selenium", sección 1: introducción y errores comunes) · IFTS 29 Semana 6 (objetivo "Automatización de pruebas: introducción y tipos de frameworks de automatización") · Talento Tech Clase 16 ("El futuro es ahora: una introducción a la automatización") · Programa de estudio CTFL v4.0 (ES) / v4.0.1
-> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 ---
 

@@ -2,7 +2,6 @@
 
 > **Capítulo CTFL:** 5 — Gestión de las actividades de prueba (FL-5.1.1 a FL-5.4.1; la gestión de defectos, 5.5, está en [Gestión de defectos](12-gestion-de-defectos.md))
 > **Fuentes:** Talento Tech Clase 8 (criterios de calidad, DoD, pre-entrega), Clase 10 (preguntas para reflexionar), Clase 11 (cobertura, riesgo, *shift-left*) y Clase 12 (métricas, KPIs, informe de cierre) · Programa de estudio CTFL v4.0 (ES) / v4.0.1
-> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 ---
 

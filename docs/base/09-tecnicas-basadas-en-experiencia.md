@@ -2,7 +2,6 @@
 
 > **Capítulo CTFL:** 4.4 — Técnicas de prueba basadas en la experiencia (FL-4.4.1 a FL-4.4.3)
 > **Fuentes:** IFTS 29 Semana 2 (sección 11: adivinación de defectos) · Talento Tech Clase 4 y Clase 16 (menciones a la prueba exploratoria) · Programa de estudio CTFL v4.0 (ES) / v4.0.1
-> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 >
 > **Nota:** las cursadas tratan este tema de forma breve (IFTS solo desarrolla la adivinación de defectos; Talento Tech menciona la prueba exploratoria como técnica "más libre" y como tarea donde el humano sigue siendo insustituible frente a la automatización). La mayor parte de este archivo es **ampliación** para cubrir el capítulo 4.4 del CTFL.
 

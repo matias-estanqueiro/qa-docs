@@ -2,7 +2,6 @@
 
 > **Capítulo CTFL:** ⚠️ las herramientas concretas no forman parte del CTFL; el marco general está en el capítulo 6 (herramientas de prueba y automatización, ver [Fundamentos de automatización](16-fundamentos-automatizacion.md)).
 > **Fuentes:** IFTS 29 Semana 10 ("S11. Pruebas automatizadas con Selenium", secciones 2 a 4) · Semana 11 ("S12. Gestión de esperas y elementos con WebDriver", completa) · Semana 12 ("S13. Selenium Web Driver Interactions", completa) · [Documentación oficial de Selenium](https://www.selenium.dev/documentation/)
-> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 > **Sobre el código.** El material usa **C#** (el texto de las semanas 11 y 12 es, en gran parte, una traducción de la documentación oficial de Selenium). La versión principal de este archivo usa **JavaScript con el paquete oficial `selenium-webdriver` para Node.js**; el código C# original se conserva en los bloques desplegables. En JavaScript **todas las operaciones de WebDriver son asíncronas**: cada comando devuelve una promesa y se usa `await`.
 >

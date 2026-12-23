@@ -2,7 +2,6 @@
 
 > **Capítulo CTFL:** 5.5 — Gestión de defectos (FL-5.5.1)
 > **Fuentes:** Talento Tech Clase 9 (completa) y Clase 4 (prioridad y severidad) · IFTS 29 Semana 3 (sección 10: registro y seguimiento de fallas) · IFTS 29 Semana 4 (completa: reporte de errores y *Bug Advocacy*) · Programa de estudio CTFL v4.0 (ES) / v4.0.1
-> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 ---
 

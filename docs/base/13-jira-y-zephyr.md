@@ -2,7 +2,6 @@
 
 > **Capítulo CTFL:** 6.1 — Herramientas de apoyo a la prueba (herramientas de gestión) · relacionado con 1.4.4 (trazabilidad) y 5.5 (gestión de defectos)
 > **Fuentes:** Talento Tech Clase 10 (completa) · Documentación de Atlassian y SmartBear (verificada en noviembre de 2026)
-> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 ---
 

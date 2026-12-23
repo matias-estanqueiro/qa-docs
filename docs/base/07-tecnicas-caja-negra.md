@@ -2,7 +2,6 @@
 
 > **Capítulo CTFL:** 4.1 — Visión general de las técnicas de prueba · 4.2 — Técnicas de prueba de caja negra (FL-4.1.1, FL-4.2.1 a FL-4.2.4)
 > **Fuentes:** Talento Tech Clase 6 y Clase 7 (completas) · IFTS 29 Semana 2 (secciones 1, 2, 7 a 10 y 12) · Programa de estudio CTFL v4.0 (ES) / v4.0.1
-> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 ---
 

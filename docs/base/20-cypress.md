@@ -2,7 +2,6 @@
 
 > **Capítulo CTFL:** ⚠️ las herramientas concretas no forman parte del CTFL; el marco general está en el capítulo 6 (ver [Fundamentos de automatización](16-fundamentos-automatizacion.md)).
 > **Fuentes:** IFTS 29 Semana 13 ("Características de la herramienta Cypress", completa; basada en la documentación oficial de Cypress 10) · [Documentación de Cypress](https://docs.cypress.io)
-> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 > **Sobre el código.** Cypress se escribe **en JavaScript** (o TypeScript), así que aquí el código del material ya está en el lenguaje principal de esta base: se transcribió de las imágenes del PDF con los comentarios traducidos al español. Las imágenes del material muestran **Cypress 10**; las diferencias con la versión actual (**Cypress 16**, septiembre de 2026) se marcan con 🔄.
 

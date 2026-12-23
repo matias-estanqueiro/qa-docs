@@ -2,7 +2,6 @@
 
 > **Capítulo CTFL:** 3 — Prueba estática (FL-3.1.1 a FL-3.2.5)
 > **Fuentes:** IFTS 29 Semana 5 (completa) · IFTS 29 Semana 1 (sección 7, enfoque estático) · Programa de estudio CTFL v4.0 (ES) / v4.0.1 · ISO/IEC 20246:2017
-> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 ---
 

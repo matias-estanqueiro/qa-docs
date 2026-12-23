@@ -2,7 +2,6 @@
 
 > **Capítulo CTFL:** ⚠️ no tiene un capítulo propio en el CTFL de nivel básico. Se relaciona con la prueba de integración de componentes y de sistemas ([Niveles y tipos](04-niveles-y-tipos-de-prueba.md), sección 2.4), con el *shift-left* ([Ciclo de vida](03-testing-en-el-ciclo-de-vida.md), sección 8) y con el cuadrante Q2 ([Gestión de pruebas](11-gestion-de-pruebas.md), sección 2.5).
 > **Fuentes:** Talento Tech Clase 14 y Clase 15 (completas, incluido el proyecto integrador final) · Documentación de Postman · RFC 9110 (semántica de HTTP)
-> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 ---
 

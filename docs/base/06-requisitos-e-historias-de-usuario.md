@@ -2,7 +2,6 @@
 
 > **Capítulo CTFL:** 4.5 — Enfoques de prueba basados en la colaboración (FL-4.5.1 a FL-4.5.3) · también 3.2.1 (retroalimentación temprana)
 > **Fuentes:** Talento Tech Clase 3 (completa) · IFTS 29 Semana 2 (secciones 4 a 6: historias de usuario, plantilla, pruebas de usuario) · Programa de estudio CTFL v4.0 (ES) / v4.0.1
-> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 ---
 

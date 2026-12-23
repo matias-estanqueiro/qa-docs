@@ -2,7 +2,6 @@
 
 > **Capítulo CTFL:** ⚠️ fuera del CTFL (herramientas concretas). Se relaciona con la **selección de herramientas** y los beneficios y riesgos de la automatización (FL-6.2.1, ver [Fundamentos de automatización](16-fundamentos-automatizacion.md)).
 > **Fuentes:** 📌 **ampliación** (no proviene de las cursadas): documentación oficial de [Selenium](https://www.selenium.dev/documentation/), [Cypress](https://docs.cypress.io) y [Playwright](https://playwright.dev). Complementa [Selenium WebDriver](19-selenium-webdriver.md) y [Cypress](20-cypress.md).
-> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md).
 
 ---
 

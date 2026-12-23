@@ -2,7 +2,6 @@
 
 > **Capítulo CTFL:** — (orientación profesional). Incluye una **guía de estudio para el examen CTFL v4.0** que remite a cada archivo de esta base.
 > **Fuentes:** Talento Tech Clase 16 ("Tu carrera como profesional de QA", completa) · [ISTQB — CTFL v4.0](https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0) · [ISTQB — Exam Structure and Rules Tables v1.18 (mayo de 2026)](https://istqb.org/wp-content/uploads/2026/05/ISTQB_Exam-Structure-and-Rules-Tables_v1.18.pdf)
-> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 ---
 

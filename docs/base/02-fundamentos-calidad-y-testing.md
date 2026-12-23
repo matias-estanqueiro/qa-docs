@@ -2,7 +2,6 @@
 
 > **Capítulo CTFL:** 1 — Fundamentos de la prueba (FL-1.1 a FL-1.5)
 > **Fuentes:** Talento Tech Clase 1 y Clase 2 (principios y STLC) · IFTS 29 Semana 1 · Programa de estudio CTFL v4.0 (ES) / v4.0.1
-> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 ---
 

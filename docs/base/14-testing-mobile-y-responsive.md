@@ -2,7 +2,6 @@
 
 > **Capítulo CTFL:** ⚠️ no tiene un capítulo propio en el CTFL de nivel básico (existe una certificación especialista: *ISTQB Mobile Application Testing*). Se relaciona con la prueba no funcional ([Niveles y tipos](04-niveles-y-tipos-de-prueba.md), sección 3) y con las técnicas basadas en la experiencia ([Basadas en la experiencia](09-tecnicas-basadas-en-experiencia.md)).
 > **Fuentes:** Talento Tech Clase 13 (completa) · Documentación de Chrome DevTools · W3C WCAG 2.2
-> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 ---
 

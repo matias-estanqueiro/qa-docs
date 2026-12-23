@@ -2,7 +2,6 @@
 
 > **Capítulo CTFL:** 2.1.3 — Desarrollo guiado por pruebas (enfoques "pruebas primero"); 4.5.3 — ATDD (ver también [Requisitos e historias](06-requisitos-e-historias-de-usuario.md), sección 9).
 > **Fuentes:** IFTS 29 Semana 8 ("S8. Test-Driven Development", completa) · Talento Tech Clase 3 (Gherkin, ya desarrollado en [Requisitos e historias](06-requisitos-e-historias-de-usuario.md)) · Programa de estudio CTFL v4.0 (ES) / v4.0.1 · Documentación de Cucumber
-> **Convenciones:** ver [Índice y guía](00-indice-y-guia.md). 📌 = ampliación · 🔄 = actualización · ⚠️ = fuera del CTFL
 
 ---
 
