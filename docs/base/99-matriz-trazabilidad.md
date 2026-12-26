@@ -23,8 +23,8 @@ Leyenda: ✅ incorporado · ⏳ pendiente (bloque futuro) · ✂️ omitido a pr
 | Preguntas para reflexionar | [Fundamentos](02-fundamentos-calidad-y-testing.md), sección 14 (1 a 3, con respuestas) | ✅ |
 | Próximos pasos | — | ✂️ (transición entre clases) |
 | Storytelling / ¡Bienvenido a Talento Lab! / roles del equipo / tareas | Roles Scrum → [Ciclo de vida](03-testing-en-el-ciclo-de-vida.md), sección 3.3 · narrativa | ✅ / ✂️ |
-| Ejercicio práctico "Mi primera mirada como Tester" | [Fundamentos](02-fundamentos-calidad-y-testing.md), sección 15 (enunciado + resolución) | ✅ |
-| Resumen de la clase | [Fundamentos](02-fundamentos-calidad-y-testing.md), sección 16 | ✅ |
+| Ejercicio práctico "Mi primera mirada como Tester" | — | ✂️ (ejercicio quitado; el reporte de hallazgos se cubre en [Gestión de defectos](12-gestion-de-defectos.md), sección 4) |
+| Resumen de la clase | [Fundamentos](02-fundamentos-calidad-y-testing.md), sección 15 | ✅ |
 
 ### Clase 2 — El proceso de desarrollo y el rol del QA
 
@@ -39,7 +39,7 @@ Leyenda: ✅ incorporado · ⏳ pendiente (bloque futuro) · ✂️ omitido a pr
 | Preguntas para reflexionar | [Ciclo de vida](03-testing-en-el-ciclo-de-vida.md), sección 12 (1) · [Fundamentos](02-fundamentos-calidad-y-testing.md), sección 14 (4, 5) | ✅ |
 | Próximos pasos | — | ✂️ |
 | Ejercicio práctico (cascada vs. Scrum) | [Ciclo de vida](03-testing-en-el-ciclo-de-vida.md), sección 13 (enunciado + resolución) | ✅ |
-| Resumen | [Ciclo de vida](03-testing-en-el-ciclo-de-vida.md), sección 14 · [Fundamentos](02-fundamentos-calidad-y-testing.md), sección 16 | ✅ |
+| Resumen | [Ciclo de vida](03-testing-en-el-ciclo-de-vida.md), sección 14 · [Fundamentos](02-fundamentos-calidad-y-testing.md), sección 15 | ✅ |
 
 ### Clase 3 — Requerimientos ágiles: historias de usuario
 
@@ -436,7 +436,7 @@ Leyenda: ✅ incorporado · ⏳ pendiente (bloque futuro) · ✂️ omitido a pr
 | QA vs. QC | TT C1 | [Fundamentos](02-fundamentos-calidad-y-testing.md), sección 6 | ✅ |
 | Mentalidad del tester | TT C1 | [Fundamentos](02-fundamentos-calidad-y-testing.md), sección 13.1 | ✅ |
 | Error, defecto, fallo | TT C1 · IFTS S1 | [Fundamentos](02-fundamentos-calidad-y-testing.md), sección 7 | ✅ |
-| Reportar un hallazgo preliminar | TT C1 | [Fundamentos](02-fundamentos-calidad-y-testing.md), sección 15 | ✅ |
+| Reportar un hallazgo preliminar | TT C1 | [Gestión de defectos](12-gestion-de-defectos.md), sección 4 | ✅ |
 | Integración del tester en metodologías | TT C2 | [Ciclo de vida](03-testing-en-el-ciclo-de-vida.md), secciones 3, 4, 13 | ✅ |
 | Fases del SDLC y participación temprana | TT C2 | [Ciclo de vida](03-testing-en-el-ciclo-de-vida.md), secciones 2, 8 | ✅ |
 | Cascada y V vs. ágil/Scrum | TT C2 | [Ciclo de vida](03-testing-en-el-ciclo-de-vida.md), sección 3 | ✅ |

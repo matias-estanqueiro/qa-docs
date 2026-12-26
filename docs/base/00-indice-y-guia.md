@@ -56,7 +56,7 @@ Cada ejercicio conserva el **enunciado técnico** (sin narrativa ni fechas de en
 
 ### Preparar el CTFL
 
-- [Fundamentos: calidad, prueba y el rol del probador](02-fundamentos-calidad-y-testing.md)
+- [Fundamentos: calidad, prueba y el rol del tester](02-fundamentos-calidad-y-testing.md)
 - [La prueba en el ciclo de vida del desarrollo de software](03-testing-en-el-ciclo-de-vida.md)
 - [Niveles y tipos de prueba](04-niveles-y-tipos-de-prueba.md)
 - [Pruebas estáticas: revisiones, inspecciones y análisis estático](05-pruebas-estaticas.md)
@@ -73,7 +73,7 @@ Cada ejercicio conserva el **enunciado técnico** (sin narrativa ni fechas de en
 
 ### QA manual para el trabajo
 
-- [Fundamentos: calidad, prueba y el rol del probador](02-fundamentos-calidad-y-testing.md)
+- [Fundamentos: calidad, prueba y el rol del tester](02-fundamentos-calidad-y-testing.md)
 - [La prueba en el ciclo de vida del desarrollo de software](03-testing-en-el-ciclo-de-vida.md)
 - [Requisitos, historias de usuario y criterios de aceptación](06-requisitos-e-historias-de-usuario.md)
 - [Diseño y documentación de casos de prueba](10-casos-de-prueba.md)

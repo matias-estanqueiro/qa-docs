@@ -409,7 +409,7 @@ flowchart LR
 
 **Se espera** que contrastes el "probar al final" de cascada con la "prueba continua e incremental" de ágil, usando el vocabulario de la unidad.
 
-> Nota: la consigna original incluía un tercer punto sobre estructurar un reporte con pasos, resultado esperado y resultado obtenido, que corresponde al ejercicio de la Clase 1 (ver [Fundamentos](02-fundamentos-calidad-y-testing.md), sección 15).
+> Nota: la consigna original incluía un tercer punto sobre estructurar un reporte con pasos, resultado esperado y resultado obtenido, que se trata en [Gestión de defectos](12-gestion-de-defectos.md), sección 4.
 
 ### Resolución modelo
 

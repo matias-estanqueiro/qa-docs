@@ -1,4 +1,4 @@
-# Fundamentos: calidad, prueba y el rol del probador
+# Fundamentos: calidad, prueba y el rol del tester
 
 > **Capítulo CTFL:** 1 — Fundamentos de la prueba (FL-1.1 a FL-1.5)
 > **Fuentes:** Talento Tech Clase 1 y Clase 2 (principios y STLC) · IFTS 29 Semana 1 · Programa de estudio CTFL v4.0 (ES) / v4.0.1
@@ -13,7 +13,6 @@
 - Diferenciar de forma técnica las actividades de QA (orientadas al proceso) frente a QC/Testing (enfocado en el producto). *(TT C1)*
 - Adoptar la mentalidad analítica, escéptica y detallista que distingue a un tester calificado de un usuario promedio. *(TT C1)*
 - Diferenciar con precisión los conceptos de Error, Defecto y Fallo según ISTQB. *(TT C1)*
-- Aprender a reportar un hallazgo preliminar documentando pasos de reproducción, resultado esperado y resultado real. *(TT C1)*
 - Apropiar los 7 principios del testing de ISTQB como brújula conceptual. *(TT C2)*
 - Reconocer los principios fundamentales del testing y su importancia en el proceso de pruebas. *(IFTS S1)*
 - Distinguir entre errores y defectos en el contexto del desarrollo de software. *(IFTS S1)*
@@ -120,7 +119,7 @@ La definición formal establece que la calidad es **el grado en que un producto 
 
 ### 3.2 Los atributos de la calidad del software
 
-Para medir la calidad de forma más objetiva, la industria define características llamadas **atributos**. Como probadores, evaluamos el software basándonos en ellos:
+Para medir la calidad de forma más objetiva, la industria define características llamadas **atributos**. Como testers, evaluamos el software basándonos en ellos:
 
 | # | Atributo | Pregunta | Ejemplo |
 |---|---|---|---|
@@ -180,7 +179,7 @@ Probar no es solo una "caza de bugs". Es una actividad profesional con objetivos
 > 📌 **Ampliación.** La prueba es una forma de **control de la calidad** que ayuda a alcanzar los objetivos acordados dentro del alcance, tiempo, calidad y presupuesto. Sus contribuciones concretas:
 > - **Detecta defectos de forma rentable.** Los defectos encontrados pueden eliminarse (por depuración) antes de llegar a producción.
 > - **Evalúa la calidad en distintas etapas** del ciclo de vida y alimenta decisiones como "¿pasamos a la siguiente etapa?" o "¿liberamos?".
-> - **Representa indirectamente a los usuarios.** Los probadores llevan la mirada del usuario al proyecto, cuando involucrar usuarios reales en todo momento sería caro o imposible.
+> - **Representa indirectamente a los usuarios.** Los testers llevan la mirada del usuario al proyecto, cuando involucrar usuarios reales en todo momento sería caro o imposible.
 > - **Cumple requisitos externos.** Algunas pruebas son obligatorias por contrato, por ley o por normas del sector (salud, aviación, finanzas).
 
 📚 *CTFL 1.2.1*
@@ -194,7 +193,7 @@ Probar no es solo una "caza de bugs". Es una actividad profesional con objetivos
 > | | Prueba (*testing*) | Depuración (*debugging*) |
 > |---|---|---|
 > | Qué hace | **Provoca fallos** (prueba dinámica) o **encuentra defectos directamente** (prueba estática) | **Encuentra la causa** del fallo, la **analiza** y la **elimina** |
-> | Quién suele hacerla | Probador (aunque cualquiera puede probar) | Desarrollador |
+> | Quién suele hacerla | Tester (aunque cualquiera puede probar) | Desarrollador |
 > | Resultado | Evidencia de que algo no funciona como se espera | Código corregido |
 >
 > El ciclo típico después de que la prueba dinámica provoca un fallo es: **reproducir** el fallo → **diagnosticarlo** (encontrar la causa raíz) → **corregir** la causa. Luego vienen dos pruebas posteriores:
@@ -223,13 +222,13 @@ Es un conjunto de actividades **reactivas** enfocadas en el **producto**. El obj
 
 ### 6.3 ¿Y nosotros dónde estamos?
 
-Como probadores, **somos la actividad principal del control de calidad**. Aunque en el mercado laboral a menudo se use el término "QA" para referirse a nuestro puesto, es técnicamente importante saber que nuestra función principal en el día a día es **inspeccionar el producto (QC)**.
+Como testers, **somos la actividad principal del control de calidad**. Aunque en el mercado laboral a menudo se use el término "QA" para referirse a nuestro puesto, es técnicamente importante saber que nuestra función principal en el día a día es **inspeccionar el producto (QC)**.
 
 📚 *TT C1*
 
 > 📌 **Ampliación — la relación según el CTFL (FL-1.2.2).**
 > - El **control de la calidad** es un enfoque **orientado al producto y correctivo**. Las actividades de prueba son una forma importante de QC; también lo son, por ejemplo, los métodos formales (verificación de modelos y prueba de corrección), la simulación y el prototipado.
-> - El **aseguramiento de la calidad** es un enfoque **orientado al proceso y preventivo**. Parte de la idea de que si se sigue un buen proceso, este produce un buen producto. Se aplica tanto al desarrollo como a la prueba, y **es responsabilidad de todos** en el proyecto, no solo de los probadores.
+> - El **aseguramiento de la calidad** es un enfoque **orientado al proceso y preventivo**. Parte de la idea de que si se sigue un buen proceso, este produce un buen producto. Se aplica tanto al desarrollo como a la prueba, y **es responsabilidad de todos** en el proyecto, no solo de los testers.
 > - Los **resultados de las pruebas** sirven a los dos: en QC se usan para **corregir defectos**; en QA dan **información sobre qué tan bien funcionan los procesos** de desarrollo y prueba (por ejemplo, para retrospectivas y mejora continua).
 >
 > En el mercado argentino y latinoamericano es habitual que el título del puesto sea "QA Analyst", "QA Tester" o "QA Engineer" aunque el trabajo sea mayoritariamente de control de calidad. Usá el término del aviso laboral para buscar trabajo, y la distinción técnica para hablar con precisión.
@@ -240,9 +239,9 @@ Como probadores, **somos la actividad principal del control de calidad**. Aunque
 
 ### 7.1 ¿Qué es el ISTQB?
 
-El **ISTQB** (*International Software Testing Qualifications Board*) es la organización internacional de referencia en la profesión. Es una organización sin fines de lucro que se encarga de crear el plan de estudios oficial (*syllabus*), definir terminología estándar y emitir las certificaciones para probadores en todo el mundo. En Hispanoamérica, la traducción oficial del programa la realizan las juntas locales (SSTQB en España, HASTQB en Hispanoamérica).
+El **ISTQB** (*International Software Testing Qualifications Board*) es la organización internacional de referencia en la profesión. Es una organización sin fines de lucro que se encarga de crear el plan de estudios oficial (*syllabus*), definir terminología estándar y emitir las certificaciones para testers en todo el mundo. En Hispanoamérica, la traducción oficial del programa la realizan las juntas locales (SSTQB en España, HASTQB en Hispanoamérica).
 
-Imaginalo como la "Real Academia Española" del testing o el reglamento oficial de un deporte: **estandariza el idioma**. Gracias al ISTQB, si un probador en Japón, un programador en Alemania y vos acá en Argentina dicen la palabra "defecto", los tres están hablando exactamente de lo mismo. Conocer y usar su vocabulario es lo que nos separa de ser "usuarios que hacen clics" para convertirnos en profesionales.
+Imaginalo como la "Real Academia Española" del testing o el reglamento oficial de un deporte: **estandariza el idioma**. Gracias al ISTQB, si un tester en Japón, un programador en Alemania y vos acá en Argentina dicen la palabra "defecto", los tres están hablando exactamente de lo mismo. Conocer y usar su vocabulario es lo que nos separa de ser "usuarios que hacen clics" para convertirnos en profesionales.
 
 📚 *TT C1* · Certificación: ver [Carrera y certificación](21-carrera-y-certificacion.md)
 
@@ -259,7 +258,7 @@ flowchart LR
 
 - **Error** (equivocación; *error*, *mistake*): es una **acción humana equivocada** que comete un profesional (desarrollador, diseñador, analista). Es el origen del problema.
 - **Defecto** (bug, falta; *defect*, *bug*, *fault*): es el **resultado de ese error**, que queda guardado dentro del código, del diseño, de los requisitos o de la documentación. El software está "roto" por dentro aunque nadie lo note todavía.
-- **Fallo** (falla; *failure*): es la **manifestación visible del defecto**. Ocurre cuando un usuario (o un probador) ejecuta el código defectuoso y el sistema no hace lo que debería o hace algo que no debería.
+- **Fallo** (falla; *failure*): es la **manifestación visible del defecto**. Ocurre cuando un usuario (o un tester) ejecuta el código defectuoso y el sistema no hace lo que debería o hace algo que no debería.
 
 | Evento | Ejemplo de la vida real | Ejemplo de software |
 |---|---|---|
@@ -267,7 +266,7 @@ flowchart LR
 | **Defecto** | La masa del pastel contiene diez veces más sal de la debida. La composición es incorrecta. | El código de la función "aplicar cupón" calcula incorrectamente el precio final. |
 | **Fallo** | Un cliente prueba el pastel y el sabor es terriblemente salado. La experiencia es mala. | Un usuario aplica un cupón del 10% a un producto de $100 y el carrito muestra $10 en lugar de $90. |
 
-**Regla general para tu carrera:** los probadores observamos y descubrimos **fallos** en la pantalla para poder investigar, aislar y reportar los **defectos** que fueron causados originalmente por **errores** humanos.
+**Regla general para tu carrera:** los testers observamos y descubrimos **fallos** en la pantalla para poder investigar, aislar y reportar los **defectos** que fueron causados originalmente por **errores** humanos.
 
 📚 *TT C1*
 
@@ -465,7 +464,7 @@ Un pequeño número de componentes suele concentrar la mayoría de los defectos 
 
 Si las mismas pruebas se repiten muchas veces, se vuelven cada vez menos eficaces para detectar defectos nuevos. Hay que modificar las pruebas y los datos existentes, y escribir pruebas nuevas.
 
-**Analogía:** si un agricultor siempre usa el mismo pesticida, los insectos se vuelven resistentes. Si como probadores siempre ejecutamos las mismas pruebas de la misma manera, el sistema se "inmuniza" y no encontramos nuevos tipos de defectos.
+**Analogía:** si un agricultor siempre usa el mismo pesticida, los insectos se vuelven resistentes. Si como testers siempre ejecutamos las mismas pruebas de la misma manera, el sistema se "inmuniza" y no encontramos nuevos tipos de defectos.
 
 **Excepción importante:** repetir las mismas pruebas **sí es beneficioso** en la **prueba de regresión automatizada**, cuyo objetivo es justamente confirmar que lo que andaba sigue andando.
 
@@ -490,9 +489,18 @@ Podemos lanzar un software técnicamente perfecto, sin un solo bug, pero si es d
 Se pueden establecer diez principios que deberían guiar la disciplina de prueba en una organización o proyecto:
 
 ```mermaid
-flowchart LR
-    P1["1 Definir<br/>el resultado esperado"] --> P2["2 Evitar<br/>probar el propio programa"] --> P3["3 Probar<br/>con otra organización"] --> P4["4 Inspeccionar<br/>los resultados"] --> P5["5 Escribir<br/>casos inválidos e inesperados"]
-    P5 --> P6["6 Examinar<br/>lo que NO debe hacer"] --> P7["7 No improvisar"] --> P8["8 No asumir<br/>que no habrá errores"] --> P9["9 Encontrar<br/>donde ya hubo errores"] --> P10["10 Ser creativos"]
+flowchart TB
+    subgraph F1[" "]
+        direction LR
+        P1["1 Definir<br/>el resultado esperado"] --> P2["2 Evitar<br/>probar el propio programa"] --> P3["3 Probar<br/>con otra organización"] --> P4["4 Inspeccionar<br/>los resultados"] --> P5["5 Escribir<br/>casos inválidos e inesperados"]
+    end
+    subgraph F2[" "]
+        direction LR
+        P6["6 Examinar<br/>lo que NO debe hacer"] --> P7["7 No improvisar"] --> P8["8 No asumir<br/>que no habrá errores"] --> P9["9 Encontrar<br/>donde ya hubo errores"] --> P10["10 Ser creativos"]
+    end
+    F1 --> F2
+    style F1 fill:none,stroke:none
+    style F2 fill:none,stroke:none
 ```
 
 ### Principio 1: Definir
@@ -600,7 +608,7 @@ Es similar al anterior: una organización tiene los mismos problemas psicológic
 
 Si los objetivos de una organización no están orientados a la fiabilidad ni a la calidad, es probable que no haga pruebas que realmente encuentren errores, porque encontrar errores retrasa las entregas y aumenta los costos.
 
-> 📌 **Matiz actual.** Hoy es muy común que la misma empresa desarrolle y pruebe, con probadores integrados en equipos ágiles. La idea de fondo sigue vigente: hace falta **algún grado de independencia** y que la calidad tenga peso real en los objetivos. Para software crítico o regulado, se contratan **pruebas independientes externas**.
+> 📌 **Matiz actual.** Hoy es muy común que la misma empresa desarrolle y pruebe, con testers integrados en equipos ágiles. La idea de fondo sigue vigente: hace falta **algún grado de independencia** y que la calidad tenga peso real en los objetivos. Para software crítico o regulado, se contratan **pruebas independientes externas**.
 
 ### Principio 4: Inspeccionar
 
@@ -622,7 +630,7 @@ Si se hacen muchas rondas de pruebas, es probable que las últimas encuentren de
 
 Hay una tendencia natural a concentrarse en lo válido y esperado y a evitar las condiciones inválidas e inesperadas (por ejemplo, evitar probar lo que dará mensajes de error).
 
-Si el usuario debe ingresar un número entre 1 y 10, hay que probar una entrada válida (un número del 1 al 10) **y también** entradas inválidas (un número negativo, un número mayor a 10). Muchos defectos aparecen cuando los usuarios usan el software de formas incorrectas que no se nos ocurrieron durante el desarrollo. Un probador experto busca esas formas y procura pensar como los usuarios. Técnica formal: [Caja negra](07-tecnicas-caja-negra.md).
+Si el usuario debe ingresar un número entre 1 y 10, hay que probar una entrada válida (un número del 1 al 10) **y también** entradas inválidas (un número negativo, un número mayor a 10). Muchos defectos aparecen cuando los usuarios usan el software de formas incorrectas que no se nos ocurrieron durante el desarrollo. Un tester experto busca esas formas y procura pensar como los usuarios. Técnica formal: [Caja negra](07-tecnicas-caja-negra.md).
 
 ### Principio 6: Examinar
 
@@ -702,7 +710,7 @@ Probar va más allá de seguir pasos predefinidos: requiere un enfoque creativo 
 | 7 No improvisar | **Productos de prueba** reutilizables; **prueba de regresión** |
 | 8 No asumir que no habrá errores | Principio 1 (presencia, no ausencia); gestión del riesgo |
 | 9 Los errores se agrupan | **Principio 4: los defectos se agrupan** |
-| 10 Ser creativos | Habilidades del probador (sección 13); prueba exploratoria |
+| 10 Ser creativos | Habilidades del tester (sección 13); prueba exploratoria |
 
 📚 *IFTS S1*
 
@@ -710,7 +718,7 @@ Probar va más allá de seguir pasos predefinidos: requiere un enfoque creativo 
 
 ## 12. El proceso de prueba
 
-Independientemente del modelo de desarrollo, los probadores seguimos un proceso propio para trabajar de forma ordenada y completa.
+Independientemente del modelo de desarrollo, los testers seguimos un proceso propio para trabajar de forma ordenada y completa.
 
 ### 12.1 El ciclo de vida de las pruebas (STLC) según Talento Tech
 
@@ -722,8 +730,6 @@ Independientemente del modelo de desarrollo, los probadores seguimos un proceso 
 6. **Cierre del ciclo de pruebas:** analizamos resultados, creamos informes y métricas, y participamos en la decisión de si la calidad es suficiente para el lanzamiento.
 
 📚 *TT C2*
-
-> 🔄 **Nota de edición — IFTS S1, sección "4. Proceso de Testing".** En el PDF de IFTS esa sección figura en el índice pero su contenido era un recurso interactivo que **no se imprimió** (la página está en blanco). Se completa con el proceso del CTFL.
 
 ### 12.2 Las actividades de prueba según el CTFL v4.0 (FL-1.4.1)
 
@@ -778,21 +784,20 @@ flowchart LR
 
 ---
 
-## 13. El probador: mentalidad, habilidades y roles
+## 13. El tester: mentalidad, habilidades y roles
 
-### 13.1 La mentalidad del tester: usuario vs. probador profesional
+### 13.1 La mentalidad del tester: usuario vs. tester profesional
 
-Adoptar la mentalidad correcta es la habilidad más importante. Un usuario y un probador pueden usar el mismo producto, pero sus mentes trabajan en lugares completamente distintos:
+Adoptar la mentalidad correcta es la habilidad más importante. Un usuario y un tester pueden usar el mismo producto, pero sus mentes trabajan en lugares completamente distintos:
 
 - **Un usuario quiere que el software funcione.** Su objetivo es completar una tarea rápida (pedir un taxi, mandar un mensaje). Sigue siempre el **"camino feliz"** y se frustra si algo se lo impide.
-- **Un probador investiga activamente cómo podría fallar el software.** Su objetivo es encontrar debilidades ocultas. Explora el **"camino difícil"** y se siente exitoso cuando encuentra un fallo que puede corregirse a tiempo.
+- **Un tester investiga activamente cómo podría fallar el software.** Su objetivo es encontrar debilidades ocultas. Explora el **"camino difícil"** y se siente exitoso cuando encuentra un fallo que puede corregirse a tiempo.
 
-La mentalidad del probador se compone de **tres pilares**:
+La mentalidad del tester se compone de **tres pilares**:
 
-1. **Curiosidad extrema.** La pregunta constante: *"¿Qué pasa si...?"*
-   **Ejemplo:** un formulario con un campo "Edad" que espera un entero entre 18 y 99. Un usuario común ingresa "25" y avanza. Un probador profesional prueba: **17** (límite inferior inválido), **18** (límite inferior válido), **100** (límite superior inválido), **99** (límite superior válido), **0**, negativos como **−5**, decimales como **30.5**, texto como **"hola"**, caracteres especiales (**#@**) y deja el campo **vacío** para ver cómo reacciona el sistema. (Técnica formal: [Caja negra](07-tecnicas-caja-negra.md).)
+1. **Curiosidad extrema.** La pregunta constante: *"¿Qué pasa si...?"* **Ejemplo:** un formulario con un campo "Edad" que espera un entero entre 18 y 99. Un usuario común ingresa "25" y avanza. Un tester profesional prueba: **17** (límite inferior inválido), **18** (límite inferior válido), **100** (límite superior inválido), **99** (límite superior válido), **0**, negativos como **−5**, decimales como **30.5**, texto como **"hola"**, caracteres especiales (**#@**) y deja el campo **vacío** para ver cómo reacciona el sistema. (Técnica formal: [Caja negra](07-tecnicas-caja-negra.md).)
 2. **Escepticismo constructivo.** No asume que algo funciona solo porque "debería" o porque le dijeron que ya lo arreglaron. Todo se verifica con hechos y pruebas reales. No se trata de desconfiar del equipo de desarrollo, sino de **validar el producto de forma objetiva**.
-3. **Atención al detalle y comunicación clara.** Un buen probador nota el texto desalineado un píxel, la falta de ortografía en un mensaje de alerta o esa fracción de segundo extra que tarda una imagen. Pero de nada sirve tener ojo de halcón si después no sabés explicar el problema de forma **simple, concisa y respetuosa** para que el programador lo entienda y lo solucione.
+3. **Atención al detalle y comunicación clara.** Un buen tester nota el texto desalineado un píxel, la falta de ortografía en un mensaje de alerta o esa fracción de segundo extra que tarda una imagen. Pero de nada sirve tener ojo de halcón si después no sabés explicar el problema de forma **simple, concisa y respetuosa** para que el programador lo entienda y lo solucione.
 
 📚 *TT C1*
 
@@ -806,7 +811,7 @@ La mentalidad del probador se compone de **tres pilares**:
 > - **Conocimiento técnico**: para usar herramientas y entender la tecnología del producto.
 > - **Conocimiento del dominio**: para entender y comunicarse con usuarios finales y representantes del negocio.
 >
-> **Sobre la comunicación:** los probadores suelen ser portadores de malas noticias, y existe un **sesgo de confirmación** que hace difícil aceptar información que contradice nuestras creencias (por ejemplo, que nuestro código tiene un defecto). Hay quien percibe la prueba como una actividad destructiva, aunque contribuye enormemente al éxito del proyecto. Por eso la información sobre defectos debe comunicarse **de forma constructiva**, centrada en el producto y no en las personas. Ver *Bug Advocacy* en [Gestión de defectos](12-gestion-de-defectos.md).
+> **Sobre la comunicación:** los testers suelen ser portadores de malas noticias, y existe un **sesgo de confirmación** que hace difícil aceptar información que contradice nuestras creencias (por ejemplo, que nuestro código tiene un defecto). Hay quien percibe la prueba como una actividad destructiva, aunque contribuye enormemente al éxito del proyecto. Por eso la información sobre defectos debe comunicarse **de forma constructiva**, centrada en el producto y no en las personas. Ver *Bug Advocacy* en [Gestión de defectos](12-gestion-de-defectos.md).
 
 ### 13.3 Roles en la prueba (FL-1.4.5)
 
@@ -816,7 +821,7 @@ La mentalidad del probador se compone de **tres pilares**:
 > |---|---|
 > | Responsabilidad general del proceso, del equipo y de dirigir las actividades | Aspecto técnico y de ingeniería de la prueba |
 > | Se concentra en **planificación, monitorización y control, compleción** | Se concentra en **análisis, diseño, implementación y ejecución** |
-> | En ágil, algunas tareas las absorbe el equipo; las que abarcan varios equipos o la organización pueden quedar en un gestor de pruebas fuera del equipo | Lo asume el probador o cualquier miembro del equipo que pruebe |
+> | En ágil, algunas tareas las absorbe el equipo; las que abarcan varios equipos o la organización pueden quedar en un gestor de pruebas fuera del equipo | Lo asume el tester o cualquier miembro del equipo que pruebe |
 >
 > En el mercado: el **rol de gestión** suele llamarse *QA Lead*, *Test Manager* o *QA Manager*; el **rol de prueba**, *QA Analyst*, *QA Tester*, *QA Engineer* o *SDET* (si es fuertemente técnico/automatización).
 
@@ -824,7 +829,7 @@ La mentalidad del probador se compone de **tres pilares**:
 
 > 📌 **Ampliación.** El *whole team approach*, nacido en la Programación Extrema (XP), plantea que **cualquier miembro del equipo con los conocimientos necesarios puede realizar cualquier tarea**, y que **todos son responsables de la calidad**. Los miembros comparten espacio de trabajo (físico o virtual) y se comunican mucho. Ventajas: mejor comunicación y colaboración, aprovechamiento de las distintas habilidades del equipo, y la calidad como responsabilidad compartida.
 >
-> Los probadores trabajan con: **representantes del negocio** (para crear pruebas de aceptación adecuadas), **desarrolladores** (para acordar la estrategia de prueba y el enfoque de automatización) y transfieren conocimiento de prueba al resto del equipo. Según el contexto (por ejemplo, software crítico para la seguridad), puede requerirse además un alto nivel de independencia.
+> Los testers trabajan con: **representantes del negocio** (para crear pruebas de aceptación adecuadas), **desarrolladores** (para acordar la estrategia de prueba y el enfoque de automatización) y transfieren conocimiento de prueba al resto del equipo. Según el contexto (por ejemplo, software crítico para la seguridad), puede requerirse además un alto nivel de independencia.
 
 ### 13.5 Independencia de la prueba (FL-1.5.3)
 
@@ -838,9 +843,9 @@ La mentalidad del probador se compone de **tres pilares**:
 >
 > | Beneficios | Desventajas |
 > |---|---|
-> | Los probadores independientes encuentran **otros tipos de fallos**, porque tienen otra formación, otra perspectiva técnica y otros sesgos | **Aislamiento** del equipo de desarrollo: falta de colaboración, problemas de comunicación, relación conflictiva |
+> | Los testers independientes encuentran **otros tipos de fallos**, porque tienen otra formación, otra perspectiva técnica y otros sesgos | **Aislamiento** del equipo de desarrollo: falta de colaboración, problemas de comunicación, relación conflictiva |
 > | Pueden **verificar, cuestionar o refutar** las suposiciones de los implicados durante la especificación y la implementación | Los desarrolladores pueden **perder el sentido de responsabilidad** por la calidad ("para eso está QA") |
-> | | Los probadores pueden ser vistos como un **cuello de botella** o culpados por los retrasos |
+> | | Los testers pueden ser vistos como un **cuello de botella** o culpados por los retrasos |
 
 ---
 
@@ -868,58 +873,7 @@ La mentalidad del probador se compone de **tres pilares**:
 
 ---
 
-## 15. Ejercicio práctico: mi primera mirada como tester
-
-> **Origen:** TT Clase 1. Se conserva el enunciado técnico.
-
-**Objetivo:** entrenar la observación crítica y documentar un hallazgo con la estructura mínima de un reporte.
-
-**Consigna:**
-
-1. Elegí una aplicación que uses con mucha frecuencia (LinkedIn, Instagram, Mercado Libre, Spotify, la app de tu banco, etc.).
-2. **Explorá con intención** durante 10 minutos: ya no sos un usuario común, sos un detective de software. Realizá acciones rápidas, tocá botones que normalmente ignorás, ingresá datos extraños en los buscadores o intentá interrumpir los procesos de carga.
-3. **Encontrá un comportamiento inesperado:** algo confuso, lento, que se vea mal o que no funcione como lógicamente debería.
-4. **Documentá tu hallazgo** respondiendo las tres preguntas básicas de cualquier observador de calidad:
-   - ¿Qué estaba intentando hacer de forma exacta? → **Pasos para reproducir** (*steps to reproduce*).
-   - ¿Qué esperaba que sucediera según la lógica del negocio? → **Resultado esperado** (*expected result*).
-   - ¿Qué sucedió realmente? → **Resultado real u obtenido** (*actual result*).
-
-Ejemplo del material: *"Estaba subiendo una historia a Instagram y quise añadir un sticker de música... esperaba que la lista de canciones se cargara en un par de segundos... la pantalla se quedó bloqueada con el ícono de 'cargando' por más de un minuto y nunca mostró los temas, forzándome a cerrar y reiniciar la app."*
-
-### Resolución modelo
-
-> La consigna es abierta (cada persona elige su app). Este es un ejemplo de cómo debería verse una buena respuesta.
-
-**Aplicación:** app de un supermercado con compra online (Android 14, versión de la app 5.12.0, conexión 4G).
-
-**Título:** El buscador muestra "Sin resultados" al buscar un producto con tilde, aunque existe sin tilde.
-
-**Pasos para reproducir:**
-1. Abrir la app con una sesión iniciada.
-2. Tocar la barra de búsqueda de la pantalla principal.
-3. Escribir `jamón` (con tilde) y tocar la lupa.
-4. Volver atrás, escribir `jamon` (sin tilde) y tocar la lupa.
-
-**Resultado esperado:** en ambos casos se listan los mismos productos de jamón. Un usuario no debería tener que adivinar si el catálogo está cargado con o sin tildes.
-
-**Resultado real:** en el paso 3 aparece "No encontramos resultados para *jamón*". En el paso 4 se listan 23 productos.
-
-**Frecuencia:** 3 de 3 intentos. También ocurre con `azúcar` / `azucar`.
-
-**Evidencia:** captura de pantalla de cada búsqueda.
-
-**Por qué es un buen hallazgo:**
-- Es **reproducible** y los pasos son exactos (texto ingresado, pantalla de origen).
-- Deja claro el **esperado** con una justificación de negocio (el usuario abandona la compra si "no hay" el producto).
-- Incluye **contexto** (dispositivo, sistema operativo, versión, red) y **frecuencia**.
-- Generaliza con cuidado (probó otro caso con tilde) sin afirmar más de lo que vio.
-- Es neutral: describe el comportamiento, no culpa a nadie.
-
-En [Gestión de defectos](12-gestion-de-defectos.md) se completa la estructura con severidad, prioridad, entorno y estados.
-
----
-
-## 16. Resumen
+## 15. Resumen
 
 - La **calidad** es el grado en que un producto satisface necesidades explícitas e implícitas; depende del propósito y se evalúa con atributos (funcionalidad, fiabilidad, usabilidad, rendimiento, seguridad; modelo completo en ISO/IEC 25010).
 - **Probar** es un conjunto de actividades (no solo ejecutar) para descubrir defectos y evaluar la calidad. Incluye prueba **estática** y **dinámica**, **verificación** y **validación**.
@@ -928,7 +882,7 @@ En [Gestión de defectos](12-gestion-de-defectos.md) se completa la estructura c
 - Los **7 principios ISTQB**: presencia y no ausencia · exhaustiva imposible · temprana ahorra · los defectos se agrupan · las pruebas se desgastan · depende del contexto · falacia de la ausencia de defectos.
 - Los **10 principios de Myers** complementan con buenas prácticas.
 - El **proceso de prueba** tiene siete actividades: planificación, monitorización y control, análisis, diseño, implementación, ejecución, compleción.
-- El probador combina **curiosidad, escepticismo constructivo, detalle y comunicación**, trabaja en **equipo completo** y aporta **independencia**.
+- El tester combina **curiosidad, escepticismo constructivo, detalle y comunicación**, trabaja en **equipo completo** y aporta **independencia**.
 
 ---
 
